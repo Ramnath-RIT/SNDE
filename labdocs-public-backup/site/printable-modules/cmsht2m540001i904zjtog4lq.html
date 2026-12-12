@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Geospatial Functions &amp; Boundaries</title>
+<style>
+@page {
+  size: A4;
+  margin: 20mm 18mm 20mm 18mm;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  color: #1a1a2e;
+  line-height: 1.6;
+  font-size: 11pt;
+}
+
+/* ── Sharp edges everywhere in the PDF ── */
+*, *::before, *::after {
+  border-radius: 0 !important;
+}
+
+/* ── Print overlay bar: visible on screen, hidden when printing ── */
+.print-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background: #0284c7;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  padding: 0.6em 1.5em;
+  font-size: 0.85em;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.print-bar button {
+  background: #fff;
+  color: #0284c7;
+  border: none;
+  border-radius: 6px;
+  padding: 0.4em 1.2em;
+  font-size: 0.85em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.print-bar button:hover { opacity: 0.85; }
+.print-bar .close-btn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.5);
+  padding: 0.3em 0.8em;
+  font-weight: 500;
+}
+
+@media print {
+  .print-bar { display: none !important; }
+  body { padding-top: 0 !important; }
+}
+
+.rich-content { line-height: 1.7; }
+.rich-content p { margin: 0.5em 0; }
+.rich-content h1 { font-size: 1.6em; margin: 0.8em 0 0.4em; font-weight: 700; }
+.rich-content h2 { font-size: 1.3em; margin: 0.6em 0 0.3em; font-weight: 600; }
+.rich-content h3 { font-size: 1.1em; margin: 0.5em 0 0.3em; font-weight: 600; }
+.rich-content ul, .rich-content ol { margin: 0.5em 0; padding-left: 1.5em; }
+.rich-content li { margin: 0.2em 0; }
+.rich-content blockquote { border-left: 3px solid #0284c7; margin: 0.8em 0; padding: 0.4em 1em; background: #0284c711; font-style: italic; }
+.rich-content code { background: #f1f3f5; padding: 0.15em 0.4em; border-radius: 0; font-size: 0.9em; font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace; }
+.rich-content pre { background: #282c34; color: #abb2bf; padding: 1em 1.25em; border-radius: 0; overflow-x: auto; margin: 0.8em 0; font-size: 0.85em; line-height: 1.5; }
+.rich-content pre code { background: transparent; padding: 0; color: inherit; }
+.rich-content a { color: #0284c7; text-decoration: underline; }
+.rich-content strong { font-weight: 700; }
+.rich-content em { font-style: italic; }
+.rich-content img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.5em 0; }
+.rich-content table { width: 100%; border-collapse: collapse; margin: 0.8em 0; }
+.rich-content th, .rich-content td { border: 1px solid #d1d5db; padding: 0.5em 0.75em; text-align: left; }
+.rich-content th { background: #f3f4f6; font-weight: 600; }
+
+.page { max-width: 100%; padding: 0; }
+body { padding-top: 3em; } /* room for the print bar */
+.cover { background: linear-gradient(135deg, #0284c718, #0284c708); border-radius: 12px; padding: 2em 2.5em; margin-bottom: 2em; border: 1px solid #0284c730; }
+.cover h1 { font-size: 1.8em; font-weight: 800; color: #0284c7; margin: 0 0 0.5em; }
+.cover .breadcrumb { display: flex; align-items: center; gap: 0.5em; font-size: 0.85em; color: #6b7280; margin-bottom: 0.8em; }
+.cover .breadcrumb span { background: #f3f4f6; padding: 0.2em 0.6em; border-radius: 4px; }
+.cover .breadcrumb .arrow { background: none; padding: 0; color: #9ca3af; }
+.section-tag { display: inline-flex; align-items: center; gap: 0.5em; background: #0284c715; border: 1px solid #0284c730; color: #6b7280; padding: 0.3em 0.8em; border-radius: 20px; font-size: 0.75em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1em; }
+.step-section { margin: 2em 0; page-break-inside: avoid; }
+.step-header { display: flex; align-items: center; gap: 0.8em; margin-bottom: 1em; }
+.step-number { display: inline-flex; align-items: center; justify-content: center; width: 2.2em; height: 2.2em; border-radius: 50%; background: #0284c7; color: #fff; font-weight: 700; font-size: 0.9em; flex-shrink: 0; }
+.step-title { font-size: 1.2em; font-weight: 700; color: #0284c7; }
+.step-body { background: #f8fafc; border-radius: 8px; padding: 1em 1.5em; border: 1px solid #e5e7eb; }
+.code-block { background: #282c34; border-radius: 8px; overflow: hidden; margin: 0.8em 0; page-break-inside: avoid; }
+.code-block-header { display: flex; align-items: center; justify-content: space-between; background: #1e222a; padding: 0.5em 1em; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.code-block-header .dots { display: flex; gap: 0.4em; }
+.code-block-header .dot { width: 0.75em; height: 0.75em; border-radius: 50%; }
+.code-block-header .dot-red { background: #ff5f56; }
+.code-block-header .dot-yellow { background: #ffbd2e; }
+.code-block-header .dot-green { background: #27c93f; }
+.code-block-header .lang-label { color: #abb2bf; font-size: 0.8em; margin-left: 1em; font-weight: 500; }
+.code-block-body { padding: 1em 1.25em; overflow-x: auto; font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace; font-size: 0.8em; line-height: 1.5; color: #abb2bf; white-space: pre-wrap; word-break: break-word; }
+.code-label { display: flex; align-items: center; gap: 0.5em; font-size: 0.8em; font-weight: 600; color: #6b7280; margin-bottom: 0.5em; }
+.step-image { margin: 1em 0; page-break-inside: avoid; }
+.step-image img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e5e7eb; }
+.step-image .caption { text-align: center; font-size: 0.8em; color: #6b7280; margin-top: 0.3em; }
+.image-label { display: flex; align-items: center; gap: 0.5em; font-size: 0.8em; font-weight: 600; color: #6b7280; margin-bottom: 0.5em; }
+.flow-section { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1em 1.5em; margin: 1em 0; }
+.flow-section h4 { font-size: 0.8em; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.8em; }
+.flow-diagram { display: flex; flex-direction: column; align-items: center; gap: 0.5em; }
+.flow-node { display: inline-flex; align-items: center; justify-content: center; padding: 0.5em 1.5em; border-radius: 8px; font-size: 0.85em; font-weight: 600; min-width: 6em; }
+.flow-node.start { background: #0284c7; color: #fff; border-radius: 20px; }
+.flow-node.end { background: #ef4444; color: #fff; border-radius: 20px; }
+.flow-node.process { background: #f3f4f6; color: #1a1a2e; border: 1px solid #d1d5db; }
+.flow-node.decision { background: #fef3c7; color: #92400e; border: 1px solid #fbbf24; }
+.flow-node.io { background: #dbeafe; color: #1e40af; border: 1px solid #3b82f6; }
+.flow-arrow { color: #9ca3af; font-size: 1.2em; }
+.output-section { margin: 2em 0; page-break-inside: avoid; }
+.explanation-section { margin: 1.5em 0; padding-left: 1.5em; border-left: 3px solid #0284c766; }
+</style>
+</head>
+<body>
+
+<!-- Print / Save-as-PDF overlay bar (hidden when printing) -->
+<div class="print-bar">
+  <span>Save as PDF:</span>
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <button class="close-btn" onclick="this.parentElement.remove(); document.body.style.paddingTop='0';">Close bar</button>
+</div>
+
+<div class="page">
+
+<div class="cover">
+  <div class="breadcrumb">
+    <span>Data Lake</span>
+    <span class="arrow">→</span>
+    <span>DATA LAKE 2</span>
+  </div>
+  <h1>Geospatial Functions &amp; Boundaries</h1>
+  <div class="explanation-section"><div class="rich-content"><p>Geospatial data represents geographical locations, shapes, and boundaries using latitude and longitude coordinates. Snowflake provides geospatial functions to process and analyse geographical information stored in databases. These functions help calculate trail lengths, determine geographical boundaries, and generate spatial representations. In this experiment, geospatial functions are applied to trail data to calculate distances, create views, combine trail information, and generate bounding box polygons using SQL queries.</p></div></div>
+</div>
+
+
+<div style="margin: 2em 0; page-break-inside: avoid;">
+  <div class="section-tag">📋 Overview &amp; Flow</div>
+  <div class="rich-content"><p>The geospatial trail data was processed using Snowflake SQL functions to calculate trail lengths, determine geographical boundaries, create database views, and generate bounding box polygons. The experiment can be verified using the <code>DLKW07</code> validation query.</p></div>
+  
+  <div class="flow-section">
+    <h4>Flow Diagram</h4>
+    <div class="flow-diagram">
+      <div class="flow-node start">Prerequisites</div><div class="flow-arrow">↓</div><div class="flow-node process">Verify Existing Objects</div><div class="flow-arrow">↓</div><div class="flow-node process">Snowflake Geospatial Functions</div><div class="flow-arrow">↓</div><div class="flow-node process">Calculate Trail Length</div><div class="flow-arrow">↓</div><div class="flow-node process">Update DENVER_AREA_TRAILS View</div><div class="flow-arrow">↓</div><div class="flow-node process">Create DENVER_AREA_TRAILS_2</div><div class="flow-arrow">↓</div><div class="flow-node process">Combine All Trails</div><div class="flow-arrow">↓</div><div class="flow-node process">Calculate Trail Boundaries</div><div class="flow-arrow">↓</div><div class="flow-node process">Create TRAILS_AND_BOUNDARIES View</div><div class="flow-arrow">↓</div><div class="flow-node process">Generate Bounding Box Polygon</div><div class="flow-arrow">↓</div><div class="flow-node process">Final Verification</div>
+    </div>
+  </div>
+  
+</div>
+
+
+<div class="section-tag">📝 Lab Procedure</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">1</div>
+    <div class="step-title">Prerequisites</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Environment Setup</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">USE ROLE SYSADMIN;
+ USE DATABASE MELS_SMOOTHIE_CHALLENGE_DB;
+ USE SCHEMA TRAILS;
+</div>
+    </div><div class="rich-content"><p>The Snowflake environment is initialized by selecting the required role, database, and schema. The <code>SYSADMIN</code> role is used to access database objects, while <code>MELS_SMOOTHIE_CHALLENGE_DB</code> and the <code>TRAILS</code> schema provide the environment for executing geospatial queries.</p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">2</div>
+    <div class="step-title">Verify Existing Objects</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p><span style="color: rgb(0, 0, 0);">Confirm the required stages, file formats, and views exist before proceeding.</span></p><p>The existing database objects are verified using SQL commands. Stages, file formats, and views are checked to ensure that the required data sources and database structures are available before performing geospatial operations.</p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SHOW STAGES;
+ SHOW FILE FORMATS;
+ SHOW VIEWS;</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1792483243637_Verify_Existing_Objects_vCcz-9dU_.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">3</div>
+    <div class="step-title">Snowflake Geospatial Functions</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p><span style="color: rgb(0, 0, 0);">Functions used in this lab:</span></p><table style="width: 589px;"><colgroup><col style="width: 295px;"><col style="width: 294px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="295"><p><span style="color: rgb(0, 0, 0);">Function</span></p></td><td colspan="1" rowspan="1" colwidth="294"><p><span style="color: rgb(0, 0, 0);">Purpose</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="295"><p><span style="color: rgb(0, 0, 0);">TO_GEOGRAPHY()</span></p></td><td colspan="1" rowspan="1" colwidth="294"><p><span style="color: rgb(0, 0, 0);">Convert WKT/GeoJSON text into GEOGRAPHY.</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="295"><p><span style="color: rgb(0, 0, 0);">ST_LENGTH()</span></p></td><td colspan="1" rowspan="1" colwidth="294"><p><span style="color: rgb(0, 0, 0);">Return the length of a LINESTRING in meters.</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="295"><p><span style="color: rgb(0, 0, 0);">ST_XMIN()</span></p></td><td colspan="1" rowspan="1" colwidth="294"><p><span style="color: rgb(0, 0, 0);">Western-most longitude.</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="295"><p><span style="color: rgb(0, 0, 0);">ST_XMAX()</span></p></td><td colspan="1" rowspan="1" colwidth="294"><p><span style="color: rgb(0, 0, 0);">Eastern-most longitude.</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="295"><p><span style="color: rgb(0, 0, 0);">ST_YMIN()</span></p></td><td colspan="1" rowspan="1" colwidth="294"><p><span style="color: rgb(0, 0, 0);">Southern-most latitude.</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="295"><p><span style="color: rgb(0, 0, 0);">ST_YMAX()</span></p></td><td colspan="1" rowspan="1" colwidth="294"><p><span style="color: rgb(0, 0, 0);">Northern-most latitude.</span></p></td></tr></tbody></table><p>Snowflake provides built-in functions for processing geographical data. The <code>TO_GEOGRAPHY()</code> function converts geographical representations into GEOGRAPHY objects, while <code>ST_LENGTH()</code> calculates the length of geographical lines in meters. Functions such as <code>ST_XMIN()</code>, <code>ST_XMAX()</code>, <code>ST_YMIN()</code>, and <code>ST_YMAX()</code> are used to determine the minimum and maximum longitude and latitude values of geographical objects.</p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">4</div>
+    <div class="step-title">Calculate Trail Length</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT
+ &#039;LINESTRING(&#039;||
+ LISTAGG(COORD_PAIR, &#039;,&#039;)
+ WITHIN GROUP (ORDER BY POINT_ID)
+ ||&#039;)&#039; AS MY_LINESTRING,
+ ST_LENGTH(TO_GEOGRAPHY(MY_LINESTRING)) AS LENGTH_OF_TRAIL
+ FROM CHERRY_CREEK_TRAIL
+ GROUP BY TRAIL_NAME;
+</div>
+    </div><div class="rich-content"><p><span style="color: rgb(0, 0, 0);">Expected Result: One row per trail with the calculated trail length in meters.</span></p><p>The trail coordinates are combined into a LINESTRING using the <code>LISTAGG()</code> function. The generated LINESTRING is converted into a geographical object using <code>TO_GEOGRAPHY()</code>. The <code>ST_LENGTH()</code> function calculates the total distance of each trail in meters, providing accurate geographical measurements.</p></div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1792483949715_Calculate_Trail_Length_-39HRTm7L.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">5</div>
+    <div class="step-title">Update DENVER_AREA_TRAILS View</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p><span style="color: rgb(0, 0, 0);">Retrieve the existing view definition and recreate it with a new TRAIL_LENGTH column.</span></p><p>The existing <code>DENVER_AREA_TRAILS</code> view is updated to include a new column named <code>TRAIL_LENGTH</code>. The geographical coordinates extracted from GeoJSON data are converted into GEOGRAPHY objects, and their lengths are calculated using the <code>ST_LENGTH()</code> function. This allows the view to display trail details along with their geographical lengths.</p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">USE ROLE SYSADMIN;
+USE DATABASE MELS_SMOOTHIE_CHALLENGE_DB;
+USE SCHEMA TRAILS;
+CREATE OR REPLACE VIEW MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.DENVER_AREA_TRAILS AS
+SELECT
+    $1:features[0]:properties:Name::STRING AS FEATURE_NAME,
+    $1:features[0]:geometry:coordinates::STRING AS FEATURE_COORDINATES,
+    $1:features[0]:geometry::STRING AS GEOMETRY,
+    ST_LENGTH(
+        TO_GEOGRAPHY(
+        	$1:features[0]:geometry
+        )
+    ) AS TRAIL_LENGTH,
+    $1:features[0]:properties::STRING AS FEATURE_PROPERTIES,
+    $1:crs:properties:name::STRING AS SPECS,
+    $1 AS WHOLE_OBJECT
+FROM @MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.TRAILS_GEOJSON
+(
+    FILE_FORMAT =&gt; MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.FF_JSON
+);
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1792483972403_Update_DENVER_AREA_TRAILS_View_pyQNzgDNk.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">6</div>
+    <div class="step-title">Create DENVER_AREA_TRAILS_2</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT GET_DDL(&#039;VIEW&#039;,&#039;DENVER_AREA_TRAILS&#039;);
+
+CREATE OR REPLACE VIEW DENVER_AREA_TRAILS_2 AS
+ SELECT
+ TRAIL_NAME AS FEATURE_NAME,
+ &#039;{&quot;coordinates&quot;:[&#039;||
+ LISTAGG(&#039;[&#039;||LNG||&#039;,&#039;||LAT||&#039;]&#039;,&#039;,&#039;)
+ WITHIN GROUP (ORDER BY POINT_ID)
+ ||&#039;],&quot;type&quot;:&quot;LineString&quot;}&#039; AS GEOMETRY,
+ ST_LENGTH(TO_GEOGRAPHY(GEOMETRY)) AS TRAIL_LENGTH
+ FROM CHERRY_CREEK_TRAIL
+ GROUP BY TRAIL_NAME;
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1792483993523_Create_DENVER_AREA_TRAILS_2_bwmLq0vum.png" alt="Step illustration" />
+      
+    </div><div class="rich-content"><p>A new view named <code>DENVER_AREA_TRAILS_2</code> is created using the <code>CHERRY_CREEK_TRAIL</code> data. The coordinate points are combined to generate GeoJSON LINESTRING geometries. The length of each trail is calculated and stored along with the trail name and geographical geometry.</p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">7</div>
+    <div class="step-title">Combine All Trails</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT FEATURE_NAME, GEOMETRY, TRAIL_LENGTH
+ FROM DENVER_AREA_TRAILS
+ UNION ALL
+ SELECT FEATURE_NAME, GEOMETRY, TRAIL_LENGTH
+ FROM DENVER_AREA_TRAILS_2;
+</div>
+    </div><div class="rich-content"><p>The trail information from <code>DENVER_AREA_TRAILS</code> and <code>DENVER_AREA_TRAILS_2</code> is combined using the <code>UNION ALL</code> operator. This operation merges the records from both views into a single result containing trail names, geographical geometries, and trail lengths without removing duplicate records.</p></div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1792484015011_Combine_All_Trails_KThwL0xlQ.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">8</div>
+    <div class="step-title">Calculate Trail Boundaries</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT FEATURE_NAME,
+ TO_GEOGRAPHY(GEOMETRY) AS MY_LINESTRING,
+ ST_XMIN(MY_LINESTRING) AS MIN_EASTWEST,
+ ST_XMAX(MY_LINESTRING) AS MAX_EASTWEST,
+ ST_YMIN(MY_LINESTRING) AS MIN_NORTHSOUTH,
+ ST_YMAX(MY_LINESTRING) AS MAX_NORTHSOUTH,
+ TRAIL_LENGTH
+ FROM DENVER_AREA_TRAILS
+ UNION ALL
+ SELECT FEATURE_NAME,
+ TO_GEOGRAPHY(GEOMETRY),
+ ST_XMIN(TO_GEOGRAPHY(GEOMETRY)),
+ ST_XMAX(TO_GEOGRAPHY(GEOMETRY)),
+ ST_YMIN(TO_GEOGRAPHY(GEOMETRY)),
+ ST_YMAX(TO_GEOGRAPHY(GEOMETRY)),
+ TRAIL_LENGTH
+ FROM DENVER_AREA_TRAILS_2;
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1792484060381_Calculate_Trail_Boundaries_IKEKMdwVB.png" alt="Step illustration" />
+      
+    </div><div class="rich-content"><table style="width: 589px;"><colgroup><col style="width: 296px;"><col style="width: 293px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="296"><p><span style="color: rgb(0, 0, 0);">Column</span></p></td><td colspan="1" rowspan="1" colwidth="293"><p><span style="color: rgb(0, 0, 0);">Description</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="296"><p><span style="color: rgb(0, 0, 0);">FEATURE_NAME</span></p></td><td colspan="1" rowspan="1" colwidth="293"><p><span style="color: rgb(0, 0, 0);">Trail name</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="296"><p><span style="color: rgb(0, 0, 0);">MY_LINESTRING</span></p></td><td colspan="1" rowspan="1" colwidth="293"><p><span style="color: rgb(0, 0, 0);">GEOGRAPHY object</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="296"><p><span style="color: rgb(0, 0, 0);">MIN_EASTWEST</span></p></td><td colspan="1" rowspan="1" colwidth="293"><p><span style="color: rgb(0, 0, 0);">Minimum longitude</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="296"><p><span style="color: rgb(0, 0, 0);">MAX_EASTWEST</span></p></td><td colspan="1" rowspan="1" colwidth="293"><p><span style="color: rgb(0, 0, 0);">Maximum longitude</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="296"><p><span style="color: rgb(0, 0, 0);">MIN_NORTHSOUTH</span></p></td><td colspan="1" rowspan="1" colwidth="293"><p><span style="color: rgb(0, 0, 0);">Minimum latitude</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="296"><p><span style="color: rgb(0, 0, 0);">MAX_NORTHSOUTH</span></p></td><td colspan="1" rowspan="1" colwidth="293"><p><span style="color: rgb(0, 0, 0);">Maximum latitude</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="296"><p><span style="color: rgb(0, 0, 0);">TRAIL_LENGTH</span></p></td><td colspan="1" rowspan="1" colwidth="293"><p><span style="color: rgb(0, 0, 0);">Length in meters</span></p></td></tr></tbody></table><p>The geographical boundaries of each trail are calculated using Snowflake spatial functions. The <code>ST_XMIN()</code> and <code>ST_XMAX()</code> functions determine the westernmost and easternmost longitude values, while <code>ST_YMIN()</code> and <code>ST_YMAX()</code> determine the southernmost and northernmost latitude values. These values identify the geographical extent of each trail.</p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">9</div>
+    <div class="step-title">Create TRAILS_AND_BOUNDARIES View</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">CREATE OR REPLACE VIEW TRAILS_AND_BOUNDARIES AS
+ SELECT FEATURE_NAME,
+ TO_GEOGRAPHY(GEOMETRY) AS MY_LINESTRING,
+ ST_XMIN(MY_LINESTRING) AS MIN_EASTWEST,
+ ST_XMAX(MY_LINESTRING) AS MAX_EASTWEST,
+ ST_YMIN(MY_LINESTRING) AS MIN_NORTHSOUTH,
+ ST_YMAX(MY_LINESTRING) AS MAX_NORTHSOUTH,
+ TRAIL_LENGTH
+ FROM DENVER_AREA_TRAILS
+ UNION ALL
+ SELECT FEATURE_NAME,
+ TO_GEOGRAPHY(GEOMETRY),
+ ST_XMIN(TO_GEOGRAPHY(GEOMETRY)),
+ ST_XMAX(TO_GEOGRAPHY(GEOMETRY)),
+ ST_YMIN(TO_GEOGRAPHY(GEOMETRY)),
+ ST_YMAX(TO_GEOGRAPHY(GEOMETRY)),
+ TRAIL_LENGTH
+ FROM DENVER_AREA_TRAILS_2;
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1792484083599_Create_TRAILS_AND_BOUNDARIES_View_erduu2Tzh.png" alt="Step illustration" />
+      
+    </div><div class="rich-content"><p>A new view named <code>TRAILS_AND_BOUNDARIES</code> is created to store the combined trail information and calculated geographical boundaries. The view contains trail names, geographical objects, minimum and maximum longitude values, minimum and maximum latitude values, and trail lengths for further spatial analysis.</p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">10</div>
+    <div class="step-title">Generate Bounding Box Polygon</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT
+ &#039;POLYGON((&#039;||
+ MIN(MIN_EASTWEST)||&#039; &#039;||MAX(MAX_NORTHSOUTH)||&#039;,&#039;||
+ MAX(MAX_EASTWEST)||&#039; &#039;||MAX(MAX_NORTHSOUTH)||&#039;,&#039;||
+ MAX(MAX_EASTWEST)||&#039; &#039;||MIN(MIN_NORTHSOUTH)||&#039;,&#039;||
+ MIN(MIN_EASTWEST)||&#039; &#039;||MIN(MIN_NORTHSOUTH)||&#039;))&#039;
+ AS MY_POLYGON
+ FROM TRAILS_AND_BOUNDARIES;
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1792484103311_Generate_Bounding_Box_Polygon_fTgCVDRTb.png" alt="Step illustration" />
+      
+    </div><div class="rich-content"><p>A bounding box polygon is generated using the minimum and maximum geographical coordinate values from the <code>TRAILS_AND_BOUNDARIES</code> view. The <code>POLYGON</code> format is used to represent a rectangular geographical area that covers the trail locations. This helps identify the overall geographical extent of the trails.</p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">11</div>
+    <div class="step-title">Verification</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT *
+ FROM TRAILS_AND_BOUNDARIES
+ ORDER BY FEATURE_NAME;
+</div>
+    </div><div class="rich-content"><p>The <code>TRAILS_AND_BOUNDARIES</code> view is verified using an SQL SELECT query. The retrieved records are arranged according to feature names to confirm that the geographical boundaries and trail lengths are available in the created view.</p></div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1792484125494_Verification_pIMmscib4.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+
+
+<div class="output-section">
+  <div class="section-tag">🖥 Expected Output</div>
+  <h2 style="font-size: 1.3em; font-weight: 700; color: #0284c7; margin-bottom: 1em;">Output</h2>
+  <div class="rich-content" style="background: #f8fafc; border-radius: 8px; padding: 1em 1.5em; border: 1px solid #e5e7eb;"><p><span style="color: rgb(0, 0, 0);"><strong>DLKW07 Validation</strong></span></p><p>The final output is validated using the DORA <code>DLKW07</code> grading query provided on page 7 of the PDF. The query retrieves the maximum northern boundary value from the <code>TRAILS_AND_BOUNDARIES</code> view and rounds it to the nearest integer. This result is compared with the expected value of 40 to verify successful completion of the experiment.</p><p>Thus, the geospatial trail data was processed using Snowflake SQL functions to calculate trail lengths, determine geographical boundaries, create database views, and generate bounding box polygons. The experiment can be verified using the <code>DLKW07</code> validation query.</p></div>
+  
+  <div class="code-label">⌨ Output Code</div>
+  <div class="code-block">
+    <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+    <div class="code-block-body">select GRADER(step, (actual = expected), actual, expected, description) as graded_results from
+(
+ SELECT
+  &#039;DLKW07&#039; as step
+   ,( select round(max(max_northsouth))
+      from MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.TRAILS_AND_BOUNDARIES)
+      as actual
+ ,40 as expected
+ ,&#039;Trails Northern Extent&#039; as description
+ );</div>
+  </div>
+  
+  
+  <div class="step-image">
+    <div class="image-label">🖼 Output Image</div>
+    <img src="https://ik.imagekit.io/atominc/labdocs/modules/1792484145487_dora_8UIUZG3AW.png" alt="Output illustration" />
+    
+  </div>
+  
+</div>
+
+
+</div>
+</body>
+</html>

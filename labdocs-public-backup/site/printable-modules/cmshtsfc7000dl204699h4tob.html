@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>OpenStreetMap &amp; Distance Analysis</title>
+<style>
+@page {
+  size: A4;
+  margin: 20mm 18mm 20mm 18mm;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  color: #1a1a2e;
+  line-height: 1.6;
+  font-size: 11pt;
+}
+
+/* ── Sharp edges everywhere in the PDF ── */
+*, *::before, *::after {
+  border-radius: 0 !important;
+}
+
+/* ── Print overlay bar: visible on screen, hidden when printing ── */
+.print-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background: #0284c7;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  padding: 0.6em 1.5em;
+  font-size: 0.85em;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.print-bar button {
+  background: #fff;
+  color: #0284c7;
+  border: none;
+  border-radius: 6px;
+  padding: 0.4em 1.2em;
+  font-size: 0.85em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.print-bar button:hover { opacity: 0.85; }
+.print-bar .close-btn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.5);
+  padding: 0.3em 0.8em;
+  font-weight: 500;
+}
+
+@media print {
+  .print-bar { display: none !important; }
+  body { padding-top: 0 !important; }
+}
+
+.rich-content { line-height: 1.7; }
+.rich-content p { margin: 0.5em 0; }
+.rich-content h1 { font-size: 1.6em; margin: 0.8em 0 0.4em; font-weight: 700; }
+.rich-content h2 { font-size: 1.3em; margin: 0.6em 0 0.3em; font-weight: 600; }
+.rich-content h3 { font-size: 1.1em; margin: 0.5em 0 0.3em; font-weight: 600; }
+.rich-content ul, .rich-content ol { margin: 0.5em 0; padding-left: 1.5em; }
+.rich-content li { margin: 0.2em 0; }
+.rich-content blockquote { border-left: 3px solid #0284c7; margin: 0.8em 0; padding: 0.4em 1em; background: #0284c711; font-style: italic; }
+.rich-content code { background: #f1f3f5; padding: 0.15em 0.4em; border-radius: 0; font-size: 0.9em; font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace; }
+.rich-content pre { background: #282c34; color: #abb2bf; padding: 1em 1.25em; border-radius: 0; overflow-x: auto; margin: 0.8em 0; font-size: 0.85em; line-height: 1.5; }
+.rich-content pre code { background: transparent; padding: 0; color: inherit; }
+.rich-content a { color: #0284c7; text-decoration: underline; }
+.rich-content strong { font-weight: 700; }
+.rich-content em { font-style: italic; }
+.rich-content img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.5em 0; }
+.rich-content table { width: 100%; border-collapse: collapse; margin: 0.8em 0; }
+.rich-content th, .rich-content td { border: 1px solid #d1d5db; padding: 0.5em 0.75em; text-align: left; }
+.rich-content th { background: #f3f4f6; font-weight: 600; }
+
+.page { max-width: 100%; padding: 0; }
+body { padding-top: 3em; } /* room for the print bar */
+.cover { background: linear-gradient(135deg, #0284c718, #0284c708); border-radius: 12px; padding: 2em 2.5em; margin-bottom: 2em; border: 1px solid #0284c730; }
+.cover h1 { font-size: 1.8em; font-weight: 800; color: #0284c7; margin: 0 0 0.5em; }
+.cover .breadcrumb { display: flex; align-items: center; gap: 0.5em; font-size: 0.85em; color: #6b7280; margin-bottom: 0.8em; }
+.cover .breadcrumb span { background: #f3f4f6; padding: 0.2em 0.6em; border-radius: 4px; }
+.cover .breadcrumb .arrow { background: none; padding: 0; color: #9ca3af; }
+.section-tag { display: inline-flex; align-items: center; gap: 0.5em; background: #0284c715; border: 1px solid #0284c730; color: #6b7280; padding: 0.3em 0.8em; border-radius: 20px; font-size: 0.75em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1em; }
+.step-section { margin: 2em 0; page-break-inside: avoid; }
+.step-header { display: flex; align-items: center; gap: 0.8em; margin-bottom: 1em; }
+.step-number { display: inline-flex; align-items: center; justify-content: center; width: 2.2em; height: 2.2em; border-radius: 50%; background: #0284c7; color: #fff; font-weight: 700; font-size: 0.9em; flex-shrink: 0; }
+.step-title { font-size: 1.2em; font-weight: 700; color: #0284c7; }
+.step-body { background: #f8fafc; border-radius: 8px; padding: 1em 1.5em; border: 1px solid #e5e7eb; }
+.code-block { background: #282c34; border-radius: 8px; overflow: hidden; margin: 0.8em 0; page-break-inside: avoid; }
+.code-block-header { display: flex; align-items: center; justify-content: space-between; background: #1e222a; padding: 0.5em 1em; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.code-block-header .dots { display: flex; gap: 0.4em; }
+.code-block-header .dot { width: 0.75em; height: 0.75em; border-radius: 50%; }
+.code-block-header .dot-red { background: #ff5f56; }
+.code-block-header .dot-yellow { background: #ffbd2e; }
+.code-block-header .dot-green { background: #27c93f; }
+.code-block-header .lang-label { color: #abb2bf; font-size: 0.8em; margin-left: 1em; font-weight: 500; }
+.code-block-body { padding: 1em 1.25em; overflow-x: auto; font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace; font-size: 0.8em; line-height: 1.5; color: #abb2bf; white-space: pre-wrap; word-break: break-word; }
+.code-label { display: flex; align-items: center; gap: 0.5em; font-size: 0.8em; font-weight: 600; color: #6b7280; margin-bottom: 0.5em; }
+.step-image { margin: 1em 0; page-break-inside: avoid; }
+.step-image img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e5e7eb; }
+.step-image .caption { text-align: center; font-size: 0.8em; color: #6b7280; margin-top: 0.3em; }
+.image-label { display: flex; align-items: center; gap: 0.5em; font-size: 0.8em; font-weight: 600; color: #6b7280; margin-bottom: 0.5em; }
+.flow-section { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1em 1.5em; margin: 1em 0; }
+.flow-section h4 { font-size: 0.8em; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.8em; }
+.flow-diagram { display: flex; flex-direction: column; align-items: center; gap: 0.5em; }
+.flow-node { display: inline-flex; align-items: center; justify-content: center; padding: 0.5em 1.5em; border-radius: 8px; font-size: 0.85em; font-weight: 600; min-width: 6em; }
+.flow-node.start { background: #0284c7; color: #fff; border-radius: 20px; }
+.flow-node.end { background: #ef4444; color: #fff; border-radius: 20px; }
+.flow-node.process { background: #f3f4f6; color: #1a1a2e; border: 1px solid #d1d5db; }
+.flow-node.decision { background: #fef3c7; color: #92400e; border: 1px solid #fbbf24; }
+.flow-node.io { background: #dbeafe; color: #1e40af; border: 1px solid #3b82f6; }
+.flow-arrow { color: #9ca3af; font-size: 1.2em; }
+.output-section { margin: 2em 0; page-break-inside: avoid; }
+.explanation-section { margin: 1.5em 0; padding-left: 1.5em; border-left: 3px solid #0284c766; }
+</style>
+</head>
+<body>
+
+<!-- Print / Save-as-PDF overlay bar (hidden when printing) -->
+<div class="print-bar">
+  <span>Save as PDF:</span>
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <button class="close-btn" onclick="this.parentElement.remove(); document.body.style.paddingTop='0';">Close bar</button>
+</div>
+
+<div class="page">
+
+<div class="cover">
+  <div class="breadcrumb">
+    <span>Data Lake</span>
+    <span class="arrow">→</span>
+    <span>DATA LAKE 2</span>
+  </div>
+  <h1>OpenStreetMap &amp; Distance Analysis</h1>
+  <div class="explanation-section"><div class="rich-content"><p>OpenStreetMap is a geographical database that provides information about locations, roads, businesses, and other geographical features. Snowflake supports geospatial data analysis using built-in functions and user-defined functions (UDFs). These functions help calculate distances between geographical locations and analyse nearby businesses. In this experiment, OpenStreetMap Denver data is accessed through Snowflake Marketplace to perform distance calculations, create custom functions, identify nearby competitors, and analyse bicycle shop locations.</p></div></div>
+</div>
+
+
+<div style="margin: 2em 0; page-break-inside: avoid;">
+  <div class="section-tag">📋 Overview &amp; Flow</div>
+  <div class="rich-content"><p> </p></div>
+  
+  <div class="flow-section">
+    <h4>Flow Diagram</h4>
+    <div class="flow-diagram">
+      <div class="flow-node process">Access OpenStreetMap Denver Data</div><div class="flow-arrow">↓</div><div class="flow-node process">Work with GEOGRAPHY and Variables</div><div class="flow-arrow">↓</div><div class="flow-node process">Create the Distance UDFs</div><div class="flow-arrow">↓</div><div class="flow-node process">Create a UDF Accepting a GEOGRAPHY Object</div><div class="flow-arrow">↓</div><div class="flow-node process">Build the Competition View</div><div class="flow-arrow">↓</div><div class="flow-node process">Create the Bike-Shop View</div><div class="flow-arrow">↓</div><div class="flow-node process">Validate Before Grading</div><div class="flow-arrow">↓</div><div class="flow-node process">New step</div>
+    </div>
+  </div>
+  
+</div>
+
+
+<div class="section-tag">📝 Lab Procedure</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">1</div>
+    <div class="step-title">Access OpenStreetMap Denver Data</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p>The OpenStreetMap Denver dataset is accessed through Snowflake Marketplace using the <code>ACCOUNTADMIN</code> role. The Sonra OpenStreetMap Denver listing is selected and added as a database named <code>OPENSTREETMAP_DENVER</code>. Access is granted to the <code>SYSADMIN</code> role so that the geographical data can be queried and analysed.</p><p><span style="color: rgb(0, 0, 0);">1. In Snowsight, change the active role to ACCOUNTADMIN.</span></p><p><span style="color: rgb(0, 0, 0);">2. Open Marketplace from the left navigation.</span></p><p><span style="color: rgb(0, 0, 0);">3. Search for Denver and select Sonra — OpenStreetMap Denver.</span></p><p><span style="color: rgb(0, 0, 0);">4. Click Get, Get for Free, or the equivalent access button shown in your interface.</span></p><p><span style="color: rgb(0, 0, 0);">5. Set the database name to OPENSTREETMAP_DENVER.</span></p><p><span style="color: rgb(0, 0, 0);">6. Grant access to SYSADMIN, then confirm Get.</span></p><p><span style="color: rgb(0, 0, 0);">7. When the listing is ready, click Query Data.</span></p><table style="width: 590px;"><colgroup><col style="width: 590px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="590" style="background-color: rgb(226, 240, 217);"><p><span style="color: rgb(23, 54, 93);"><strong>CHECKPOINT&nbsp; </strong></span><span style="color: rgb(0, 0, 0);">Open Data » Databases and confirm that OPENSTREETMAP_DENVER is visible. Expand schema DENVER and inspect its views.</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="590" style="background-color: rgb(234, 243, 245);"><p><span style="color: rgb(23, 54, 93);"><strong>LIVE DATA&nbsp; </strong></span><span style="color: rgb(0, 0, 0);">The number of rows and views can change because the provider refreshes the OpenStreetMap dataset. Do not treat old row counts as fixed.</span></p></td></tr></tbody></table><p></p></div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1792496413846_Access_OpenStreetMap_Denver_Data_6A9-LMz9t.png" alt="Step illustration" />
+      
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1792496430175_Denver_Data_-_databasedbget_86XuRe1Mhd.png" alt="Step illustration" />
+      
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1792496442391_denverdata-name_YykKrPQbP.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">2</div>
+    <div class="step-title">Work with GEOGRAPHY and Variables</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Create coordinate variables</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">-- Melanie&#039;s Café
+ SET mc_lng = &#039;-104.97300245114094&#039;;
+ SET mc_lat = &#039;39.76471253574085&#039;;
+
+ -- Confluence Park
+ SET loc_lng = &#039;-105.00840763333615&#039;;
+ SET loc_lat = &#039;39.754141917497826&#039;;
+
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1792496564092_OpenStreetMap___Distance_Analysis_Obunh_Gui.png" alt="Step illustration" />
+      
+    </div>
+    <div class="code-label">⌨ Create points and calculate distance</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT ST_MAKEPOINT($mc_lng, $mc_lat) AS melanies_cafe_point;
+ SELECT ST_MAKEPOINT($loc_lng, $loc_lat) AS confluence_park_point;
+
+ SELECT ST_DISTANCE(
+ 	ST_MAKEPOINT($mc_lng, $mc_lat),
+ 	ST_MAKEPOINT($loc_lng, $loc_lat)
+ ) AS mc_to_cp;
+
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1792496573067_openstreet-map_distance-analysis-2_xDjytQ0Lk.png" alt="Step illustration" />
+      
+    </div><div class="rich-content"><table style="width: 586px;"><colgroup><col style="width: 586px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="586" style="background-color: rgb(226, 240, 217);"><p><span style="color: rgb(23, 54, 93);"><strong>CHECKPOINT&nbsp; </strong></span><span style="color: rgb(0, 0, 0);">The final query returns one numeric value.<br>Expected: Distance is returned in metres because the inputs are GEOGRAPHY points.</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="586" style="background-color: rgb(244, 177, 131);"><p><span style="color: rgb(23, 54, 93);"><strong>COORDINATE ORDER&nbsp; </strong></span><span style="color: rgb(0, 0, 0);">ST_MAKEPOINT expects longitude first and latitude second: ST_MAKEPOINT(lng, lat).</span></p></td></tr></tbody></table><p></p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">3</div>
+    <div class="step-title">Create the Distance UDFs</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ UDF 1 — accept longitude and latitude</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body"> CREATE OR REPLACE FUNCTION distance_to_mc(
+ 	loc_lng NUMBER(38,32),
+ 	loc_lat NUMBER(38,32)
+ )
+ RETURNS FLOAT
+ AS
+ $$
+ 	ST_DISTANCE(
+         ST_MAKEPOINT(&#039;-104.97300245114094&#039;, &#039;39.76471253574085&#039;),
+     	ST_MAKEPOINT(loc_lng, loc_lat)
+ 	)
+ $$;</div>
+    </div>
+    <div class="code-label">⌨ Test with Tivoli Center</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SET tc_lng = &#039;-105.00532059763648&#039;;
+ SET tc_lat = &#039;39.74548137398218&#039;;
+
+ SELECT distance_to_mc($tc_lng, $tc_lat) AS tivoli_distance_m;
+
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1792496590136_Create_the_Distance_UDFs_X2UesuZgp.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">4</div>
+    <div class="step-title">UDF 2 — accept a GEOGRAPHY object</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">CREATE OR REPLACE FUNCTION distance_to_mc(lng_and_lat GEOGRAPHY)
+ RETURNS FLOAT
+ AS
+ $$
+ 	ST_DISTANCE(
+         ST_MAKEPOINT(&#039;-104.97300245114094&#039;, &#039;39.76471253574085&#039;),
+     	lng_and_lat
+ 	)
+ $$;
+
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1792496601941_UDF_2___accept_a_GEOGRAPHY_object_1BdQjM1Nu.png" alt="Step illustration" />
+      
+    </div><div class="rich-content"><table style="width: 586px;"><colgroup><col style="width: 586px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="586" style="background-color: rgb(234, 243, 245);"><p><span style="color: rgb(23, 54, 93);"><strong>WHY TWO FUNCTIONS?&nbsp; </strong></span><span style="color: rgb(0, 0, 0);">This is function overloading. Snowflake selects the correct DISTANCE_TO_MC implementation from the number and data type of the arguments.</span></p></td></tr></tbody></table><h3><span style="color: rgb(0, 0, 0);"><strong>Verify both signatures</strong></span></h3><table style="width: 590px;"><colgroup><col style="width: 586px;"><col style="width: 25px;"></colgroup><tbody><tr><td colspan="2" rowspan="1" colwidth="586,4" style="background-color: rgb(242, 244, 247);"><p><span style="color: rgb(0, 0, 0);">SHOW USER FUNCTIONS LIKE 'DISTANCE_TO_MC'<br>IN SCHEMA MELS_SMOOTHIE_CHALLENGE_DB.LOCATIONS;</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="586" style="background-color: rgb(226, 240, 217);"><p><span style="color: rgb(23, 54, 93);"><strong>CHECKPOINT&nbsp; </strong></span><span style="color: rgb(0, 0, 0);">The result contains two signatures.<br>Expected: DISTANCE_TO_MC(NUMBER, NUMBER) and DISTANCE_TO_MC(GEOGRAPHY).</span></p></td><td colspan="1" rowspan="1" colwidth="4"><p><span style="color: rgb(0, 0, 0);">&nbsp;</span></p></td></tr></tbody></table><p></p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">5</div>
+    <div class="step-title">Build the Competition View</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Create the view</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">CREATE OR REPLACE VIEW competition AS
+ SELECT *
+ FROM OPENSTREETMAP_DENVER.DENVER.V_OSM_DEN_AMENITY_SUSTENANCE
+ WHERE (
+     	amenity IN (&#039;fast_food&#039;, &#039;cafe&#039;, &#039;restaurant&#039;, &#039;juice_bar&#039;)
+     	AND (
+         	name ILIKE &#039;%jamba%&#039;
+         	OR name ILIKE &#039;%juice%&#039;
+         	OR name ILIKE &#039;%superfruit%&#039;
+     	)
+   	)
+    OR cuisine ILIKE &#039;%smoothie%&#039;
+    OR cuisine ILIKE &#039;%juice%&#039;;</div>
+    </div>
+    <div class="code-label">⌨ Rank competitors by distance</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT
+ 	name,
+ 	cuisine,
+ 	distance_to_mc(coordinates) AS distance_to_melanies,
+ 	coordinates
+ FROM competition
+ ORDER BY distance_to_melanies;
+
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1792496622264_BUILD-THE-COMPETITION-VIEW_98_-vDRRE.png" alt="Step illustration" />
+      
+    </div><div class="rich-content"><table style="width: 586px;"><colgroup><col style="width: 586px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="586" style="background-color: rgb(226, 240, 217);"><p><span style="color: rgb(23, 54, 93);"><strong>CHECKPOINT&nbsp; </strong></span><span style="color: rgb(0, 0, 0);">The query returns nearby juice/smoothie businesses ordered from closest to farthest. The row count may differ from the course screenshot because the share is live.</span></p></td></tr></tbody></table><p></p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">6</div>
+    <div class="step-title">Create the Bike-Shop View</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><table style="width: 586px;"><colgroup><col style="width: 586px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="586" style="background-color: rgb(244, 177, 131);"><p><span style="color: rgb(23, 54, 93);"><strong>DORA TARGET&nbsp; </strong></span><span style="color: rgb(0, 0, 0);">The grader reads this exact object: MELS_SMOOTHIE_CHALLENGE_DB.LOCATIONS.DENVER_BIKE_SHOPS. Create it in the correct database and schema.</span></p></td></tr></tbody></table><p></p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body"> CREATE OR REPLACE VIEW denver_bike_shops AS
+ SELECT
+ 	name,
+ 	distance_to_mc(coordinates) AS distance_to_melanies,
+ 	coordinates
+ FROM OPENSTREETMAP_DENVER.DENVER.V_OSM_DEN_SHOP_OUTDOORS_AND_SPORT_VEHICLES
+ WHERE shop = &#039;bicycle&#039;;</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1792496751183_Create_the_Bike-Shop_View_dFwEStFvh.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">7</div>
+    <div class="step-title">Validate before grading</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><table style="width: 586px;"><colgroup><col style="width: 586px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="586" style="background-color: rgb(226, 240, 217);"><p><span style="color: rgb(23, 54, 93);"><strong>CHECKPOINT&nbsp; </strong></span><span style="color: rgb(0, 0, 0);">The view returns bicycle shops and includes NAME, DISTANCE_TO_MELANIES, and COORDINATES. Historically the course showed about 33 rows, but live data can vary.</span></p></td></tr></tbody></table><p></p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT COUNT(*) AS bike_shop_count
+ FROM denver_bike_shops;
+
+ SELECT name, distance_to_melanies, coordinates
+ FROM denver_bike_shops
+ ORDER BY distance_to_melanies;
+
+ SELECT name, distance_to_melanies
+ FROM denver_bike_shops
+ WHERE name ILIKE &#039;%Mojo%&#039;;
+
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1792496766522_VERIFICATION_Nx79zpkWo.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+
+
+<div class="output-section">
+  <div class="section-tag">🖥 Expected Output</div>
+  <h2 style="font-size: 1.3em; font-weight: 700; color: #0284c7; margin-bottom: 1em;">Output</h2>
+  <div class="rich-content" style="background: #f8fafc; border-radius: 8px; padding: 1em 1.5em; border: 1px solid #e5e7eb;"><p><span style="color: rgb(0, 0, 0);"><strong>Run the DORA Check</strong></span></p><table style="width: 586px;"><colgroup><col style="width: 586px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="586" style="background-color: rgb(226, 240, 217);"><p><span style="color: rgb(23, 54, 93);"><strong>CHECKPOINT&nbsp; </strong></span><span style="color: rgb(0, 0, 0);">The GRADER result reports a pass for DLKW08.</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="586" style="background-color: rgb(252, 228, 214);"><p><span style="color: rgb(23, 54, 93);"><strong>DO NOT MODIFY&nbsp; </strong></span><span style="color: rgb(0, 0, 0);">Keep the grader’s step code, expected value, object path, and description unchanged. Fix the underlying view if the check fails.</span></p></td></tr></tbody></table><p></p></div>
+  
+  <div class="code-label">⌨ Output Code</div>
+  <div class="code-block">
+    <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+    <div class="code-block-body">select GRADER(step, (actual = expected), actual, expected, description) as graded_results from
+(
+  SELECT
+  &#039;DLKW08&#039; as step
+  ,( select truncate(distance_to_melanies)
+      from mels_smoothie_challenge_db.locations.denver_bike_shops
+      where name like &#039;%Mojo%&#039;) as actual
+  ,14084 as expected
+  ,&#039;Bike Shop View Distance Calc works&#039; as description
+ );</div>
+  </div>
+  
+  
+  <div class="step-image">
+    <div class="image-label">🖼 Output Image</div>
+    <img src="https://ik.imagekit.io/atominc/labdocs/modules/1792496866751_dora_igqdg-R7I.png" alt="Output illustration" />
+    
+  </div>
+  
+</div>
+
+
+</div>
+</body>
+</html>

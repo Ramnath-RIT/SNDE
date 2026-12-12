@@ -1,0 +1,61 @@
+{
+  "id": "cmxc1i0qn0001ie0492umky8a",
+  "courseId": "cmsbor5so004ikv04tan9uhsx",
+  "title": "Account Creation",
+  "order": 0,
+  "hidden": false,
+  "locked": false,
+  "linkType": "none",
+  "linkUrl": null,
+  "createdAt": "2026-12-06T16:12:21.695Z",
+  "updatedAt": "2026-12-06T16:12:25.474Z",
+  "course": {
+    "id": "cmsbor5so004ikv04tan9uhsx",
+    "groupId": "cmsbor0yz0003kv04seiskvua",
+    "title": "Data WareHousing",
+    "icon": null,
+    "color": null,
+    "order": 1,
+    "hidden": false,
+    "locked": false,
+    "createdAt": "2026-08-02T10:57:01.465Z",
+    "updatedAt": "2026-08-02T10:57:01.465Z",
+    "group": {
+      "id": "cmsbor0yz0003kv04seiskvua",
+      "name": "SnowFlake",
+      "icon": null,
+      "color": "#0284c7",
+      "order": 3,
+      "createdAt": "2026-08-02T10:56:55.211Z",
+      "updatedAt": "2026-08-02T11:07:40.483Z"
+    }
+  },
+  "modules": [
+    {
+      "id": "cmxc2omqq0001k104b571jucb",
+      "labId": "cmxc1i0qn0001ie0492umky8a",
+      "title": "Snowflake Account Creation & Snowflake University Onboarding",
+      "explanation": "<p>• Distinguish a Snowflake trial account from a Snowflake University learning account.</p><p>• Create and activate a Snowflake trial safely.</p><p>• Identify the cloud platform, region, edition, and account URL.</p><p>• Navigate Snowsight and run a simple verification query.</p><p>• Discover Snowflake University courses, tracks and badges.</p><p>• Understand DORA account locator, learning-account email and badge progress.</p><p>• Apply basic cost-control and security practices.</p><p></p><p><span style=\"color: rgb(101, 54, 172);\"><strong>TRIAL POLICY&nbsp; </strong></span>The standard self-service trial currently advertises 30 days and $400 in credits. Eligibility and offers may differ; use the terms shown at signup. No payment information is required to start the standard trial.</p><p><span style=\"color: rgb(101, 54, 172);\"><strong>IMPORTANT&nbsp; </strong></span>University accounts and Snowflake trial accounts may use different email addresses. Badges attach to the Snowflake University learning profile, not automatically to the email used for the Snowflake trial.</p>",
+      "overview": "<table style=\"min-width: 50px;\"><colgroup><col style=\"min-width: 25px;\"><col style=\"min-width: 25px;\"></colgroup><tbody><tr><td><p><span style=\"color: rgb(54, 95, 145);\"><strong>Concept</strong></span></p></td><td><p><span style=\"color: rgb(54, 95, 145);\"><strong>Explanation</strong></span></p></td></tr><tr><td><p><span style=\"color: rgb(54, 95, 145);\"><strong>Snowflake trial account</strong></span></p></td><td><p><span style=\"color: rgb(54, 95, 145);\">Cloud environment where you run SQL, store data and create warehouses.</span></p></td></tr><tr><td><p><span style=\"color: rgb(54, 95, 145);\"><strong>Snowsight</strong></span></p></td><td><p><span style=\"color: rgb(54, 95, 145);\">Browser interface for working in a Snowflake account.</span></p></td></tr><tr><td><p><span style=\"color: rgb(54, 95, 145);\"><strong>Snowflake University</strong></span></p></td><td><p><span style=\"color: rgb(54, 95, 145);\">Learning portal at </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"http://learn.snowflake.com\"><span style=\"color: rgb(54, 95, 145);\">learn.snowflake.com</span></a><span style=\"color: rgb(54, 95, 145);\"> for learning tracks, courses and achievements.</span></p></td></tr><tr><td><p><span style=\"color: rgb(54, 95, 145);\"><strong>Virtual warehouse</strong></span></p></td><td><p><span style=\"color: rgb(54, 95, 145);\">Compute resource that executes queries and consumes credits while running.</span></p></td></tr><tr><td><p><span style=\"color: rgb(54, 95, 145);\"><strong>Account locator / identifier</strong></span></p></td><td><p><span style=\"color: rgb(54, 95, 145);\">Identifiers used to associate a Snowflake account with learning labs and DORA grading.</span></p></td></tr><tr><td><p><span style=\"color: rgb(54, 95, 145);\"><strong>DORA</strong></span></p></td><td><p><span style=\"color: rgb(54, 95, 145);\">Automated grader in certain Hands-On Essentials workshops; validates workshop evidence.</span></p></td></tr></tbody></table><p></p>",
+      "flow": "[]",
+      "output": "<p>you have sucessfully created the Snowflake Account</p>",
+      "outputCode": null,
+      "outputCodeLang": "text",
+      "outputImage": null,
+      "outputImageFileId": null,
+      "outputImageCaption": null,
+      "order": 0,
+      "hidden": false,
+      "locked": false,
+      "flowHidden": false,
+      "outputHidden": true,
+      "explanationHidden": false,
+      "downloadButtons": null,
+      "createdAt": "2026-12-06T16:45:29.763Z",
+      "updatedAt": "2026-12-11T18:18:02.430Z",
+      "_count": {
+        "steps": 14
+      }
+    }
+  ]
+}

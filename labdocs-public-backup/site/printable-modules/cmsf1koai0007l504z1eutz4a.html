@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Challenge Lab</title>
+<style>
+@page {
+  size: A4;
+  margin: 20mm 18mm 20mm 18mm;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  color: #1a1a2e;
+  line-height: 1.6;
+  font-size: 11pt;
+}
+
+/* ── Sharp edges everywhere in the PDF ── */
+*, *::before, *::after {
+  border-radius: 0 !important;
+}
+
+/* ── Print overlay bar: visible on screen, hidden when printing ── */
+.print-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background: #0284c7;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  padding: 0.6em 1.5em;
+  font-size: 0.85em;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.print-bar button {
+  background: #fff;
+  color: #0284c7;
+  border: none;
+  border-radius: 6px;
+  padding: 0.4em 1.2em;
+  font-size: 0.85em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.print-bar button:hover { opacity: 0.85; }
+.print-bar .close-btn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.5);
+  padding: 0.3em 0.8em;
+  font-weight: 500;
+}
+
+@media print {
+  .print-bar { display: none !important; }
+  body { padding-top: 0 !important; }
+}
+
+.rich-content { line-height: 1.7; }
+.rich-content p { margin: 0.5em 0; }
+.rich-content h1 { font-size: 1.6em; margin: 0.8em 0 0.4em; font-weight: 700; }
+.rich-content h2 { font-size: 1.3em; margin: 0.6em 0 0.3em; font-weight: 600; }
+.rich-content h3 { font-size: 1.1em; margin: 0.5em 0 0.3em; font-weight: 600; }
+.rich-content ul, .rich-content ol { margin: 0.5em 0; padding-left: 1.5em; }
+.rich-content li { margin: 0.2em 0; }
+.rich-content blockquote { border-left: 3px solid #0284c7; margin: 0.8em 0; padding: 0.4em 1em; background: #0284c711; font-style: italic; }
+.rich-content code { background: #f1f3f5; padding: 0.15em 0.4em; border-radius: 0; font-size: 0.9em; font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace; }
+.rich-content pre { background: #282c34; color: #abb2bf; padding: 1em 1.25em; border-radius: 0; overflow-x: auto; margin: 0.8em 0; font-size: 0.85em; line-height: 1.5; }
+.rich-content pre code { background: transparent; padding: 0; color: inherit; }
+.rich-content a { color: #0284c7; text-decoration: underline; }
+.rich-content strong { font-weight: 700; }
+.rich-content em { font-style: italic; }
+.rich-content img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.5em 0; }
+.rich-content table { width: 100%; border-collapse: collapse; margin: 0.8em 0; }
+.rich-content th, .rich-content td { border: 1px solid #d1d5db; padding: 0.5em 0.75em; text-align: left; }
+.rich-content th { background: #f3f4f6; font-weight: 600; }
+
+.page { max-width: 100%; padding: 0; }
+body { padding-top: 3em; } /* room for the print bar */
+.cover { background: linear-gradient(135deg, #0284c718, #0284c708); border-radius: 12px; padding: 2em 2.5em; margin-bottom: 2em; border: 1px solid #0284c730; }
+.cover h1 { font-size: 1.8em; font-weight: 800; color: #0284c7; margin: 0 0 0.5em; }
+.cover .breadcrumb { display: flex; align-items: center; gap: 0.5em; font-size: 0.85em; color: #6b7280; margin-bottom: 0.8em; }
+.cover .breadcrumb span { background: #f3f4f6; padding: 0.2em 0.6em; border-radius: 4px; }
+.cover .breadcrumb .arrow { background: none; padding: 0; color: #9ca3af; }
+.section-tag { display: inline-flex; align-items: center; gap: 0.5em; background: #0284c715; border: 1px solid #0284c730; color: #6b7280; padding: 0.3em 0.8em; border-radius: 20px; font-size: 0.75em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1em; }
+.step-section { margin: 2em 0; page-break-inside: avoid; }
+.step-header { display: flex; align-items: center; gap: 0.8em; margin-bottom: 1em; }
+.step-number { display: inline-flex; align-items: center; justify-content: center; width: 2.2em; height: 2.2em; border-radius: 50%; background: #0284c7; color: #fff; font-weight: 700; font-size: 0.9em; flex-shrink: 0; }
+.step-title { font-size: 1.2em; font-weight: 700; color: #0284c7; }
+.step-body { background: #f8fafc; border-radius: 8px; padding: 1em 1.5em; border: 1px solid #e5e7eb; }
+.code-block { background: #282c34; border-radius: 8px; overflow: hidden; margin: 0.8em 0; page-break-inside: avoid; }
+.code-block-header { display: flex; align-items: center; justify-content: space-between; background: #1e222a; padding: 0.5em 1em; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.code-block-header .dots { display: flex; gap: 0.4em; }
+.code-block-header .dot { width: 0.75em; height: 0.75em; border-radius: 50%; }
+.code-block-header .dot-red { background: #ff5f56; }
+.code-block-header .dot-yellow { background: #ffbd2e; }
+.code-block-header .dot-green { background: #27c93f; }
+.code-block-header .lang-label { color: #abb2bf; font-size: 0.8em; margin-left: 1em; font-weight: 500; }
+.code-block-body { padding: 1em 1.25em; overflow-x: auto; font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace; font-size: 0.8em; line-height: 1.5; color: #abb2bf; white-space: pre-wrap; word-break: break-word; }
+.code-label { display: flex; align-items: center; gap: 0.5em; font-size: 0.8em; font-weight: 600; color: #6b7280; margin-bottom: 0.5em; }
+.step-image { margin: 1em 0; page-break-inside: avoid; }
+.step-image img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e5e7eb; }
+.step-image .caption { text-align: center; font-size: 0.8em; color: #6b7280; margin-top: 0.3em; }
+.image-label { display: flex; align-items: center; gap: 0.5em; font-size: 0.8em; font-weight: 600; color: #6b7280; margin-bottom: 0.5em; }
+.flow-section { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1em 1.5em; margin: 1em 0; }
+.flow-section h4 { font-size: 0.8em; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.8em; }
+.flow-diagram { display: flex; flex-direction: column; align-items: center; gap: 0.5em; }
+.flow-node { display: inline-flex; align-items: center; justify-content: center; padding: 0.5em 1.5em; border-radius: 8px; font-size: 0.85em; font-weight: 600; min-width: 6em; }
+.flow-node.start { background: #0284c7; color: #fff; border-radius: 20px; }
+.flow-node.end { background: #ef4444; color: #fff; border-radius: 20px; }
+.flow-node.process { background: #f3f4f6; color: #1a1a2e; border: 1px solid #d1d5db; }
+.flow-node.decision { background: #fef3c7; color: #92400e; border: 1px solid #fbbf24; }
+.flow-node.io { background: #dbeafe; color: #1e40af; border: 1px solid #3b82f6; }
+.flow-arrow { color: #9ca3af; font-size: 1.2em; }
+.output-section { margin: 2em 0; page-break-inside: avoid; }
+.explanation-section { margin: 1.5em 0; padding-left: 1.5em; border-left: 3px solid #0284c766; }
+</style>
+</head>
+<body>
+
+<!-- Print / Save-as-PDF overlay bar (hidden when printing) -->
+<div class="print-bar">
+  <span>Save as PDF:</span>
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <button class="close-btn" onclick="this.parentElement.remove(); document.body.style.paddingTop='0';">Close bar</button>
+</div>
+
+<div class="page">
+
+<div class="cover">
+  <div class="breadcrumb">
+    <span>Data Lake</span>
+    <span class="arrow">→</span>
+    <span>Data Lake 1</span>
+  </div>
+  <h1>Challenge Lab</h1>
+  <div class="explanation-section"><div class="rich-content"><p>This challenge introduces the foundational objects used to organize and explore data lake files in Snowflake. You will create a dedicated database and schema, define internal stages for GeoJSON and Parquet files, upload the sample trail data, create reusable file formats, and query those staged files directly before loading them into tables. The final DORA check confirms that two stages and two file formats exist in your challenge database.</p></div></div>
+</div>
+
+
+<div style="margin: 2em 0; page-break-inside: avoid;">
+  <div class="section-tag">📋 Overview &amp; Flow</div>
+  <div class="rich-content"><p>Learning objectives</p><p>• Work in the SYSADMIN role and confirm the current database and schema.</p><p>• Create the MELS_SMOOTHIE_CHALLENGE_DB database and TRAILS schema.</p><p>• Create two internal named stages for GeoJSON and Parquet trail files.</p><p>• Upload extracted .geojson files and cherry_creek_trail.parquet to their matching stages.</p><p>• Define JSON and Parquet file formats and query the staged files.</p><p>• Verify four Snowflake objects with DORA DLKW05 without editing the grader.</p><p></p></div>
+  
+</div>
+
+
+<div class="section-tag">📝 Lab Procedure</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">1</div>
+    <div class="step-title">Set the SYSADMIN role</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><h2><strong>WHY THIS STEP&nbsp; </strong>Use the administrative role required in this challenge.</h2><p><strong>PROCEDURE&nbsp; </strong>Open Snowsight, open a SQL worksheet, paste the command, and run it.</p><h3></h3><p><strong>CHECKPOINT&nbsp; </strong>The current session now uses SYSADMIN.</p><p><strong>IMPORTANT&nbsp; </strong>The role must have sufficient privileges to create the required objects.</p><p></p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">USE ROLE SYSADMIN;</div>
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">2</div>
+    <div class="step-title">Create the challenge database</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788617069508_Step_2_Create_the_database_O60BNHe9E.png" alt="Step illustration" />
+      
+    </div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">CREATE DATABASE IF NOT EXISTS MELS_SMOOTHIE_CHALLENGE_DB;</div>
+    </div><div class="rich-content"><p>WHY THIS STEP Create an isolated database for the trail-data exercise.</p><p>PROCEDURE Run the command in the worksheet. IF NOT EXISTS makes re-running the statement safe when the database already exists.</p><p>CHECKPOINT The database MELS_SMOOTHIE_CHALLENGE_DB exists.</p><p>IMPORTANT Keep the database spelling exact because later SQL and the DORA check depend on it.</p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">3</div>
+    <div class="step-title">Set the database context</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">USE DATABASE MELS_SMOOTHIE_CHALLENGE_DB;</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788617108467_Set_the_database_context_aqllLuOHv.png" alt="Step illustration" />
+      
+    </div><div class="rich-content"><p><strong>WHY THIS STEP&nbsp; </strong>Make the newly created database the default context for subsequent SQL.</p><p><strong>PROCEDURE&nbsp; </strong>Execute the statement after the database creation succeeds.</p><p><strong>CHECKPOINT&nbsp; </strong>Current database is MELS_SMOOTHIE_CHALLENGE_DB.</p><p><strong>IMPORTANT&nbsp; </strong>Changing the worksheet context prevents accidentally creating objects elsewhere.</p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">4</div>
+    <div class="step-title">Remove the default PUBLIC schema</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">DROP SCHEMA IF EXISTS PUBLIC;</div>
+    </div><div class="rich-content"><p><strong>WHY THIS STEP&nbsp; </strong>Follow the challenge’s required schema layout by removing PUBLIC.</p><p><strong>PROCEDURE&nbsp; </strong>Execute this only in the dedicated challenge database.</p><p><strong>CHECKPOINT&nbsp; </strong>The PUBLIC schema is absent from the challenge database.</p><p><strong>IMPORTANT&nbsp; </strong>Dropping a schema may remove objects inside it. Do not use this command in another database.</p></div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788617195030_Remove_the_default_PUBLIC_schema_AFjRDDm9w.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">5</div>
+    <div class="step-title">Create the TRAILS schema</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p><strong>WHY THIS STEP&nbsp; </strong>Create a logical namespace for trail-related stages and formats.</p><p><strong>PROCEDURE&nbsp; </strong>Run the SQL statement.</p><h3></h3><p><strong>CHECKPOINT&nbsp; </strong>The TRAILS schema exists.</p><p><strong>IMPORTANT&nbsp; </strong>Keep the exact plural name TRAILS.</p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">CREATE SCHEMA IF NOT EXISTS TRAILS;</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788617258583_Create_the_TRAILS_schema_VzPHJrSa4.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">6</div>
+    <div class="step-title">Set the schema context</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">text</div></div>
+      <div class="code-block-body">WHY THIS STEP  Set TRAILS as the active worksheet schema.
+PROCEDURE  Run the command after TRAILS exists.
+
+CHECKPOINT  Current schema is TRAILS.
+IMPORTANT  A schema context makes shorter object names possible.
+</div>
+    </div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">USE SCHEMA TRAILS;</div>
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">7</div>
+    <div class="step-title">Confirm the current context</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p><strong>WHY THIS STEP&nbsp; </strong>Verify that later commands will target the intended role, database and schema.</p><p><strong>PROCEDURE&nbsp; </strong>Run the query and inspect all three columns in the result.</p><h3></h3><p><strong>CHECKPOINT&nbsp; </strong>SYSADMIN, MELS_SMOOTHIE_CHALLENGE_DB and TRAILS appear.</p><p><strong>IMPORTANT&nbsp; </strong>If any value differs, rerun the appropriate USE statement.</p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT
+    CURRENT_ROLE(),
+    CURRENT_DATABASE(),
+    CURRENT_SCHEMA();</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788617348169_Step_7_Confirm_the_context_5xnSEy-iC.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">8</div>
+    <div class="step-title">Create the GeoJSON stage</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p><strong>WHY THIS STEP&nbsp; </strong>Create a named internal storage stage for trail GeoJSON files.</p><p><strong>PROCEDURE&nbsp; </strong>Run the command. The fully qualified name places the stage in the challenge schema.</p><h3></h3><p><strong>CHECKPOINT&nbsp; </strong>TRAILS_GEOJSON stage exists.</p><p><strong>IMPORTANT&nbsp; </strong>A stage stores data files; it is not a database table.</p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">CREATE STAGE IF NOT EXISTS
+MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.TRAILS_GEOJSON;</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788617368732_Create_the_GeoJSON_stage_amDKWGNRE.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">9</div>
+    <div class="step-title">Create the Parquet stage</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p><strong>WHY THIS STEP&nbsp; </strong>Create a second named stage dedicated to the Parquet sample.</p><p><strong>PROCEDURE&nbsp; </strong>Run the statement.</p><h3></h3><p><strong>CHECKPOINT&nbsp; </strong>TRAILS_PARQUET stage exists.</p><p><strong>IMPORTANT&nbsp; </strong>Keep GeoJSON and Parquet files in their intended separate stages.</p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">CREATE STAGE IF NOT EXISTS
+MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.TRAILS_PARQUET;</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788617380126_Step_9_Create_the_Parquet_stage_yheu0rUPW.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">10</div>
+    <div class="step-title">Verify both stages</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p><strong>WHY THIS STEP&nbsp; </strong>List named stages to confirm that both have been created.</p><p><strong>PROCEDURE&nbsp; </strong>Run the command, and inspect the name column in the result grid.</p><h3>SQL TO RUN</h3><p><span style="color: rgb(44, 55, 74);">SHOW STAGES IN SCHEMA MELS_SMOOTHIE_CHALLENGE_DB.TRAILS;</span></p><p><strong>CHECKPOINT&nbsp; </strong>TRAILS_GEOJSON and TRAILS_PARQUET are both listed.</p><p><strong>IMPORTANT&nbsp; </strong>If only one appears, rerun its CREATE STAGE statement.</p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SHOW STAGES IN SCHEMA MELS_SMOOTHIE_CHALLENGE_DB.TRAILS;</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788617421858_Verify_both_stages_FfHpVKUrv.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">11</div>
+    <div class="step-title">Upload the GeoJSON files</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p></p><p><a target="_blank" rel="noopener noreferrer nofollow" href="https://drive.google.com/file/d/1_K2edJlnH5Givri06lWdR2Uipu7b6qIP/view?usp=sharing"><span style="color: rgb(255, 0, 0);">geoJSON_files.zip</span></a></p><p></p><p></p><p><strong>WHY THIS STEP&nbsp; </strong>Upload the extracted trail GeoJSON inputs to the named stage.</p><p><strong>PROCEDURE&nbsp; </strong>Download and extract geoJSON_files.zip from the workshop-provided materials. In Snowsight navigate Data → Databases → MELS_SMOOTHIE_CHALLENGE_DB → TRAILS → Stages → TRAILS_GEOJSON → + Files. Select the extracted .geojson files (not the ZIP archive), follow the upload interface and use the client-side encryption option specified by the challenge.</p><p><strong>CHECKPOINT&nbsp; </strong>The extracted .geojson files are visible inside TRAILS_GEOJSON.</p><p><strong>IMPORTANT&nbsp; </strong>The PDF names geoJSON_files.zip but does not provide a direct download URL. Use the file provided by the trainer or workshop. Uploaded file count may vary.</p><p><strong><br></strong></p><p><span style="color: rgb(255, 0, 0);"><strong>Upload the extracted .geojson files, not the ZIP file.</strong></span></p><p><br></p></div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788617447976_Step_11_Upload_the_GeoJSON_files_Xd96X2eoS.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">12</div>
+    <div class="step-title">Upload the Parquet file</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p></p><p><strong>WHY THIS STEP&nbsp; </strong>Upload the extracted trail GeoJSON inputs to the named stage.</p><p><strong>PROCEDURE&nbsp; </strong>Download and extract geoJSON_files.zip from the workshop-provided materials. In Snowsight navigate Data → Databases</p><p>→ MELS_SMOOTHIE_CHALLENGE_DB</p><p>→ TRAILS</p><p>→ Stages</p><p>→ TRAILS_PARQUET</p><p>→ + Files.</p><p>Select the extracted .geojson files (not the ZIP archive), follow the upload interface and use the client-side encryption option specified by the challenge.</p><p></p><p><br></p><p><span style="color: rgb(0, 0, 0);">Upload:</span></p><h2><a target="_blank" rel="noopener noreferrer nofollow" href="https://drive.google.com/file/d/1NKt03eX501Ext8ZWYHF_r9tBFAf6QAOo/view?usp=sharing"><mark data-color="#ff0000" style="background-color: rgb(255, 0, 0); color: inherit;">cherry_creek_trail.parquet</mark></a></h2><p><br></p></div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788617468819_Step_12_Upload_the_Parquet_file_2SqsBYnY3.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">13</div>
+    <div class="step-title">Verify the uploaded files</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p><strong>WHY THIS STEP</strong><span><strong>&nbsp; </strong></span>Confirm the file is addressable by a SQL stage reference.</p><p><strong>PROCEDURE</strong><span><strong>&nbsp; </strong></span>Run the command and inspect the listed files.</p><h3></h3><p><strong>CHECKPOINT</strong><span><strong>&nbsp; </strong></span>The results include cherry_creek_trail.parquet.</p><p><strong>IMPORTANT</strong><span><strong>&nbsp; </strong></span>If no rows appear, verify the upload completed and you chose the intended stage.</p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">LIST @MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.TRAILS_PARQUET;</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788617504179_Step_13_Verify_the_uploaded_files_RfHTEdJtC.png" alt="Step illustration" />
+      
+    </div><div class="rich-content"><p><span style="color: rgb(0, 0, 0);">The command must show cherry_creek_trail.parquet</span></p><p><br></p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">14</div>
+    <div class="step-title">Create the JSON file format</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p><strong>WHY THIS STEP&nbsp; </strong>Tell Snowflake how to interpret JSON-formatted staged files.</p><p><strong>PROCEDURE&nbsp; </strong>Run the SQL. GeoJSON is based on JSON, so this format supports previewing its content.</p><h3></h3><p><strong>CHECKPOINT&nbsp; </strong>FF_JSON is created.</p><p><strong>IMPORTANT&nbsp; </strong>The file format is a schema object that can be reused in staged queries.</p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">CREATE FILE FORMAT IF NOT EXISTS
+MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.FF_JSON
+TYPE = JSON;</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788617527084_Step_14_Create_the_JSON_file_format_N-S55xpFd.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">15</div>
+    <div class="step-title">Create the Parquet file format</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p><strong>WHY THIS STEP&nbsp; </strong>Define the reader Snowflake will use for Parquet objects.</p><p><strong>PROCEDURE&nbsp; </strong>Run the SQL statement.</p><h3></h3><p><strong>CHECKPOINT&nbsp; </strong>FF_PARQUET is created.</p><p><strong>IMPORTANT&nbsp; </strong>Parquet is a columnar data format; this command defines how staged file content is interpreted.</p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">CREATE FILE FORMAT IF NOT EXISTS
+MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.FF_PARQUET
+TYPE = PARQUET;
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788617544500_Step_15_Create_the_Parquet_file_format_6uphwUbLi.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">16</div>
+    <div class="step-title">Verify the file formats</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p><strong>WHY THIS STEP&nbsp; </strong>Confirm that both expected format objects were created.</p><p><strong>PROCEDURE&nbsp; </strong>Run the statement and review the object-name column.</p><h3></h3><p></p><p><strong>CHECKPOINT&nbsp; </strong>FF_JSON and FF_PARQUET are listed.</p><p><strong>IMPORTANT&nbsp; </strong>The final DORA test counts file formats as well as stages.</p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SHOW FILE FORMATS IN SCHEMA
+
+MELS_SMOOTHIE_CHALLENGE_DB.TRAILS;</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788617561764_Step_16_Verify_the_file_formats_8zEShHjKo.png" alt="Step illustration" />
+      
+    </div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">text</div></div>
+      <div class="code-block-body">SHOW FILE FORMATS IN SCHEMA
+MELS_SMOOTHIE_CHALLENGE_DB.TRAILS;
+
+</div>
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">17</div>
+    <div class="step-title">Test the Parquet file</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p><strong>WHY THIS STEP&nbsp; </strong>Query staged Parquet content directly to verify that the stage and format work together.</p><p><strong>PROCEDURE&nbsp; </strong>Run the SQL. The @ prefix addresses the stage; FILE_FORMAT tells Snowflake how to parse the object.</p><h3></h3><p><strong>CHECKPOINT&nbsp; </strong>The results grid displays rows from the Parquet trail file.</p><p><strong>IMPORTANT&nbsp; </strong>This previews staged file records without requiring a permanent table.</p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT *
+FROM @MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.TRAILS_PARQUET
+(
+    FILE_FORMAT =&gt;
+        MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.FF_PARQUET
+);</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788617581937_Step_17_Test_the_Parquet_file_6JKFqiLpl.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">18</div>
+    <div class="step-title">Test the GeoJSON files</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p><strong>WHY THIS STEP&nbsp; </strong>Read the staged trail GeoJSON records by applying the JSON format.</p><p><strong>PROCEDURE&nbsp; </strong>Run the query and check the results.</p><h3></h3><p><strong>CHECKPOINT&nbsp; </strong>Rows representing the GeoJSON input files appear.</p><p><strong>IMPORTANT&nbsp; </strong>The exact number of rows depends on the supplied .geojson files.</p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT *
+FROM @MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.TRAILS_GEOJSON
+(
+    FILE_FORMAT =&gt;
+        MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.FF_JSON
+);
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788617593918_Step_18_Test_the_GeoJSON_files_hqGXUNx5y.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+
+
+<div class="output-section">
+  <div class="section-tag">🖥 Expected Output</div>
+  <h2 style="font-size: 1.3em; font-weight: 700; color: #0284c7; margin-bottom: 1em;">Output</h2>
+  <div class="rich-content" style="background: #f8fafc; border-radius: 8px; padding: 1em 1.5em; border: 1px solid #e5e7eb;"><h2><span style="color: rgb(255, 255, 255);"><strong><mark data-color="#ff0000" style="background-color: rgb(255, 0, 0); color: inherit;">NEVER EDIT DORA CODE TO GET A GREEN CHECK. EDIT YOUR LAB WORK.</mark></strong></span><br><span style="color: rgb(0, 0, 0);"><strong>Run DORA </strong></span><span style="color: rgb(24, 128, 56);"><strong>DLKW05</strong></span></h2><p><span style="color: rgb(0, 0, 0);">Expected:</span></p><p><span style="color: rgb(0, 0, 0);">Actual &nbsp; = 4</span></p><p><span style="color: rgb(0, 0, 0);">Expected = 4</span></p><p><span style="color: rgb(0, 0, 0);">Passed &nbsp; = TRUE</span></p><p><br></p></div>
+  
+  <div class="code-label">⌨ Output Code</div>
+  <div class="code-block">
+    <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">text</div></div>
+    <div class="code-block-body">select GRADER(step, (actual = expected), actual, expected, description) as graded_results from
+(
+SELECT
+&#039;DLKW05&#039; as step
+ ,( select sum(tally)
+   from
+     (select count(*) as tally
+      from mels_smoothie_challenge_db.information_schema.stages 
+      union all
+      select count(*) as tally
+      from mels_smoothie_challenge_db.information_schema.file_formats)) as actual
+ ,4 as expected
+ ,&#039;Camila\&#039;s Trail Data is Ready to Query&#039; as description
+ );</div>
+  </div>
+  
+  
+  <div class="step-image">
+    <div class="image-label">🖼 Output Image</div>
+    <img src="https://ik.imagekit.io/atominc/labdocs/modules/1788617703407_DLKW05_k0gc5Xqaf.png" alt="Output illustration" />
+    
+  </div>
+  
+</div>
+
+
+</div>
+</body>
+</html>

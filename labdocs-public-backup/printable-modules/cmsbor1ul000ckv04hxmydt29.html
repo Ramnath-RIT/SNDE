@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Set Up DORA!</title>
+<style>
+@page {
+  size: A4;
+  margin: 20mm 18mm 20mm 18mm;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  color: #1a1a2e;
+  line-height: 1.6;
+  font-size: 11pt;
+}
+
+/* ── Sharp edges everywhere in the PDF ── */
+*, *::before, *::after {
+  border-radius: 0 !important;
+}
+
+/* ── Print overlay bar: visible on screen, hidden when printing ── */
+.print-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background: #0284c7;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  padding: 0.6em 1.5em;
+  font-size: 0.85em;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.print-bar button {
+  background: #fff;
+  color: #0284c7;
+  border: none;
+  border-radius: 6px;
+  padding: 0.4em 1.2em;
+  font-size: 0.85em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.print-bar button:hover { opacity: 0.85; }
+.print-bar .close-btn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.5);
+  padding: 0.3em 0.8em;
+  font-weight: 500;
+}
+
+@media print {
+  .print-bar { display: none !important; }
+  body { padding-top: 0 !important; }
+}
+
+.rich-content { line-height: 1.7; }
+.rich-content p { margin: 0.5em 0; }
+.rich-content h1 { font-size: 1.6em; margin: 0.8em 0 0.4em; font-weight: 700; }
+.rich-content h2 { font-size: 1.3em; margin: 0.6em 0 0.3em; font-weight: 600; }
+.rich-content h3 { font-size: 1.1em; margin: 0.5em 0 0.3em; font-weight: 600; }
+.rich-content ul, .rich-content ol { margin: 0.5em 0; padding-left: 1.5em; }
+.rich-content li { margin: 0.2em 0; }
+.rich-content blockquote { border-left: 3px solid #0284c7; margin: 0.8em 0; padding: 0.4em 1em; background: #0284c711; font-style: italic; }
+.rich-content code { background: #f1f3f5; padding: 0.15em 0.4em; border-radius: 0; font-size: 0.9em; font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace; }
+.rich-content pre { background: #282c34; color: #abb2bf; padding: 1em 1.25em; border-radius: 0; overflow-x: auto; margin: 0.8em 0; font-size: 0.85em; line-height: 1.5; }
+.rich-content pre code { background: transparent; padding: 0; color: inherit; }
+.rich-content a { color: #0284c7; text-decoration: underline; }
+.rich-content strong { font-weight: 700; }
+.rich-content em { font-style: italic; }
+.rich-content img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.5em 0; }
+.rich-content table { width: 100%; border-collapse: collapse; margin: 0.8em 0; }
+.rich-content th, .rich-content td { border: 1px solid #d1d5db; padding: 0.5em 0.75em; text-align: left; }
+.rich-content th { background: #f3f4f6; font-weight: 600; }
+
+.page { max-width: 100%; padding: 0; }
+body { padding-top: 3em; } /* room for the print bar */
+.cover { background: linear-gradient(135deg, #0284c718, #0284c708); border-radius: 12px; padding: 2em 2.5em; margin-bottom: 2em; border: 1px solid #0284c730; }
+.cover h1 { font-size: 1.8em; font-weight: 800; color: #0284c7; margin: 0 0 0.5em; }
+.cover .breadcrumb { display: flex; align-items: center; gap: 0.5em; font-size: 0.85em; color: #6b7280; margin-bottom: 0.8em; }
+.cover .breadcrumb span { background: #f3f4f6; padding: 0.2em 0.6em; border-radius: 4px; }
+.cover .breadcrumb .arrow { background: none; padding: 0; color: #9ca3af; }
+.section-tag { display: inline-flex; align-items: center; gap: 0.5em; background: #0284c715; border: 1px solid #0284c730; color: #6b7280; padding: 0.3em 0.8em; border-radius: 20px; font-size: 0.75em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1em; }
+.step-section { margin: 2em 0; page-break-inside: avoid; }
+.step-header { display: flex; align-items: center; gap: 0.8em; margin-bottom: 1em; }
+.step-number { display: inline-flex; align-items: center; justify-content: center; width: 2.2em; height: 2.2em; border-radius: 50%; background: #0284c7; color: #fff; font-weight: 700; font-size: 0.9em; flex-shrink: 0; }
+.step-title { font-size: 1.2em; font-weight: 700; color: #0284c7; }
+.step-body { background: #f8fafc; border-radius: 8px; padding: 1em 1.5em; border: 1px solid #e5e7eb; }
+.code-block { background: #282c34; border-radius: 8px; overflow: hidden; margin: 0.8em 0; page-break-inside: avoid; }
+.code-block-header { display: flex; align-items: center; justify-content: space-between; background: #1e222a; padding: 0.5em 1em; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.code-block-header .dots { display: flex; gap: 0.4em; }
+.code-block-header .dot { width: 0.75em; height: 0.75em; border-radius: 50%; }
+.code-block-header .dot-red { background: #ff5f56; }
+.code-block-header .dot-yellow { background: #ffbd2e; }
+.code-block-header .dot-green { background: #27c93f; }
+.code-block-header .lang-label { color: #abb2bf; font-size: 0.8em; margin-left: 1em; font-weight: 500; }
+.code-block-body { padding: 1em 1.25em; overflow-x: auto; font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace; font-size: 0.8em; line-height: 1.5; color: #abb2bf; white-space: pre-wrap; word-break: break-word; }
+.code-label { display: flex; align-items: center; gap: 0.5em; font-size: 0.8em; font-weight: 600; color: #6b7280; margin-bottom: 0.5em; }
+.step-image { margin: 1em 0; page-break-inside: avoid; }
+.step-image img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e5e7eb; }
+.step-image .caption { text-align: center; font-size: 0.8em; color: #6b7280; margin-top: 0.3em; }
+.image-label { display: flex; align-items: center; gap: 0.5em; font-size: 0.8em; font-weight: 600; color: #6b7280; margin-bottom: 0.5em; }
+.flow-section { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1em 1.5em; margin: 1em 0; }
+.flow-section h4 { font-size: 0.8em; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.8em; }
+.flow-diagram { display: flex; flex-direction: column; align-items: center; gap: 0.5em; }
+.flow-node { display: inline-flex; align-items: center; justify-content: center; padding: 0.5em 1.5em; border-radius: 8px; font-size: 0.85em; font-weight: 600; min-width: 6em; }
+.flow-node.start { background: #0284c7; color: #fff; border-radius: 20px; }
+.flow-node.end { background: #ef4444; color: #fff; border-radius: 20px; }
+.flow-node.process { background: #f3f4f6; color: #1a1a2e; border: 1px solid #d1d5db; }
+.flow-node.decision { background: #fef3c7; color: #92400e; border: 1px solid #fbbf24; }
+.flow-node.io { background: #dbeafe; color: #1e40af; border: 1px solid #3b82f6; }
+.flow-arrow { color: #9ca3af; font-size: 1.2em; }
+.output-section { margin: 2em 0; page-break-inside: avoid; }
+.explanation-section { margin: 1.5em 0; padding-left: 1.5em; border-left: 3px solid #0284c766; }
+</style>
+</head>
+<body>
+
+<!-- Print / Save-as-PDF overlay bar (hidden when printing) -->
+<div class="print-bar">
+  <span>Save as PDF:</span>
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <button class="close-btn" onclick="this.parentElement.remove(); document.body.style.paddingTop='0';">Close bar</button>
+</div>
+
+<div class="page">
+
+<div class="cover">
+  <div class="breadcrumb">
+    <span>DATA ENGINEERING</span>
+    <span class="arrow">→</span>
+    <span>Project Kickoff</span>
+  </div>
+  <h1>Set Up DORA!</h1>
+  <div class="explanation-section"><div class="rich-content"><p><span style="color: rgb(0, 0, 0);">DORA (Snowflake's </span><strong>D</strong><span style="color: rgb(0, 0, 0);">iagnostic </span><strong>O</strong><span style="color: rgb(0, 0, 0);">nline </span><strong>R</strong><span style="color: rgb(0, 0, 0);">esults </span><strong>A</strong><span style="color: rgb(0, 0, 0);">ssessor) connects your trial account to various Snowflake systems that keep track of your course progress (including tracking DORA tests) and issue completion badges.</span></p></div></div>
+</div>
+
+
+
+<div class="section-tag">📝 Lab Procedure</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">1</div>
+    <div class="step-title">Run the API Integration Script:</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p><span style="color: rgb(0, 0, 0);">This allows your trial account to communicate with the external Snowflake systems.</span></p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">use role accountadmin;
+
+create or replace api integration dora_api_integration
+api_provider = aws_api_gateway
+api_aws_role_arn = &#039;arn:aws:iam::321463406630:role/snowflakeLearnerAssumedRole&#039;
+enabled = true
+api_allowed_prefixes = (&#039;https://awy6hshxy4.execute-api.us-west-2.amazonaws.com/dev/edu_dora&#039;);
+</div>
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">2</div>
+    <div class="step-title">Set up the Grader Function</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">//This allows your trial account to check your work against an answer key.
+create or replace external function util_db.public.grader(
+      step varchar
+    , passed boolean
+    , actual integer
+    , expected integer
+    , description varchar)
+returns variant
+api_integration = dora_api_integration 
+context_headers = (current_timestamp, current_account, current_statement, current_account_name) 
+as &#039;https://awy6hshxy4.execute-api.us-west-2.amazonaws.com/dev/edu_dora/grader&#039;
+; </div>
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">3</div>
+    <div class="step-title">Test the connection</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">use role accountadmin;
+
+select util_db.public.grader(step, (actual = expected), actual, expected, description) as graded_results from
+(SELECT 
+ &#039;DORA_IS_WORKING&#039; as step
+ ,(select 123 ) as actual
+ ,123 as expected
+ ,&#039;Dora is working!&#039; as description
+); </div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1786473510469_dngw_dora_working_FervCL2B0.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+
+
+<div class="output-section">
+  <div class="section-tag">🖥 Expected Output</div>
+  <h2 style="font-size: 1.3em; font-weight: 700; color: #0284c7; margin-bottom: 1em;">Output</h2>
+  <div class="rich-content" style="background: #f8fafc; border-radius: 8px; padding: 1em 1.5em; border: 1px solid #e5e7eb;"><p>🧰 Let's Gooooooooo!</p><p>If you get a message saying the GRADER function doesn't exist , check to make sure your role is set to ACCOUNTADMIN in the upper right corner of the worksheet!</p><p>If you still get an error, search for "GRADER" using the search box in the Snowflake Worksheet Picker tab.</p><p>If you still get an error, confirm that you did the steps in the top section to set up the GRADER.</p></div>
+  
+  
+</div>
+
+
+</div>
+</body>
+</html>

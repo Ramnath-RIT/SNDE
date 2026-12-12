@@ -1,0 +1,83 @@
+{
+  "id": "cmsbor5so004ikv04tan9uhsx",
+  "groupId": "cmsbor0yz0003kv04seiskvua",
+  "title": "Data WareHousing",
+  "icon": null,
+  "color": null,
+  "order": 1,
+  "hidden": false,
+  "locked": false,
+  "createdAt": "2026-08-02T10:57:01.465Z",
+  "updatedAt": "2026-08-02T10:57:01.465Z",
+  "group": {
+    "id": "cmsbor0yz0003kv04seiskvua",
+    "name": "SnowFlake",
+    "icon": null,
+    "color": "#0284c7",
+    "order": 3,
+    "createdAt": "2026-08-02T10:56:55.211Z",
+    "updatedAt": "2026-08-02T11:07:40.483Z"
+  },
+  "labs": [
+    {
+      "id": "cmxc1i0qn0001ie0492umky8a",
+      "courseId": "cmsbor5so004ikv04tan9uhsx",
+      "title": "Account Creation",
+      "order": 0,
+      "hidden": false,
+      "locked": false,
+      "linkType": "none",
+      "linkUrl": null,
+      "createdAt": "2026-12-06T16:12:21.695Z",
+      "updatedAt": "2026-12-06T16:12:25.474Z",
+      "_count": {
+        "modules": 1
+      }
+    },
+    {
+      "id": "cmsbor5ug004kkv0496131q8o",
+      "courseId": "cmsbor5so004ikv04tan9uhsx",
+      "title": "DORA Setup & LAB Initialisation",
+      "order": 1,
+      "hidden": false,
+      "locked": false,
+      "linkType": "browse",
+      "linkUrl": "https://learn.snowflake.com/en/courses/OD-ESS-DWW/",
+      "createdAt": "2026-08-02T10:57:01.528Z",
+      "updatedAt": "2026-12-06T16:12:25.477Z",
+      "_count": {
+        "modules": 6
+      }
+    },
+    {
+      "id": "cmsbor7gy006ekv04czro16td",
+      "courseId": "cmsbor5so004ikv04tan9uhsx",
+      "title": "Data Ingestion",
+      "order": 2,
+      "hidden": false,
+      "locked": false,
+      "linkType": "none",
+      "linkUrl": null,
+      "createdAt": "2026-08-02T10:57:03.634Z",
+      "updatedAt": "2026-12-06T16:12:25.467Z",
+      "_count": {
+        "modules": 5
+      }
+    },
+    {
+      "id": "cmsbor8lr007okv04no7136l8",
+      "courseId": "cmsbor5so004ikv04tan9uhsx",
+      "title": "Data Staging",
+      "order": 3,
+      "hidden": false,
+      "locked": false,
+      "linkType": "none",
+      "linkUrl": null,
+      "createdAt": "2026-08-02T10:57:05.103Z",
+      "updatedAt": "2026-12-06T16:12:25.469Z",
+      "_count": {
+        "modules": 9
+      }
+    }
+  ]
+}

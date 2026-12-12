@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IP Geolocation &amp; Local-Time Enhancement - Lab</title>
+<style>
+@page {
+  size: A4;
+  margin: 20mm 18mm 20mm 18mm;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  color: #1a1a2e;
+  line-height: 1.6;
+  font-size: 11pt;
+}
+
+/* ── Sharp edges everywhere in the PDF ── */
+*, *::before, *::after {
+  border-radius: 0 !important;
+}
+
+/* ── Print overlay bar: visible on screen, hidden when printing ── */
+.print-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background: #0284c7;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  padding: 0.6em 1.5em;
+  font-size: 0.85em;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.print-bar button {
+  background: #fff;
+  color: #0284c7;
+  border: none;
+  border-radius: 6px;
+  padding: 0.4em 1.2em;
+  font-size: 0.85em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.print-bar button:hover { opacity: 0.85; }
+.print-bar .close-btn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.5);
+  padding: 0.3em 0.8em;
+  font-weight: 500;
+}
+
+@media print {
+  .print-bar { display: none !important; }
+  body { padding-top: 0 !important; }
+}
+
+.rich-content { line-height: 1.7; }
+.rich-content p { margin: 0.5em 0; }
+.rich-content h1 { font-size: 1.6em; margin: 0.8em 0 0.4em; font-weight: 700; }
+.rich-content h2 { font-size: 1.3em; margin: 0.6em 0 0.3em; font-weight: 600; }
+.rich-content h3 { font-size: 1.1em; margin: 0.5em 0 0.3em; font-weight: 600; }
+.rich-content ul, .rich-content ol { margin: 0.5em 0; padding-left: 1.5em; }
+.rich-content li { margin: 0.2em 0; }
+.rich-content blockquote { border-left: 3px solid #0284c7; margin: 0.8em 0; padding: 0.4em 1em; background: #0284c711; font-style: italic; }
+.rich-content code { background: #f1f3f5; padding: 0.15em 0.4em; border-radius: 0; font-size: 0.9em; font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace; }
+.rich-content pre { background: #282c34; color: #abb2bf; padding: 1em 1.25em; border-radius: 0; overflow-x: auto; margin: 0.8em 0; font-size: 0.85em; line-height: 1.5; }
+.rich-content pre code { background: transparent; padding: 0; color: inherit; }
+.rich-content a { color: #0284c7; text-decoration: underline; }
+.rich-content strong { font-weight: 700; }
+.rich-content em { font-style: italic; }
+.rich-content img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.5em 0; }
+.rich-content table { width: 100%; border-collapse: collapse; margin: 0.8em 0; }
+.rich-content th, .rich-content td { border: 1px solid #d1d5db; padding: 0.5em 0.75em; text-align: left; }
+.rich-content th { background: #f3f4f6; font-weight: 600; }
+
+.page { max-width: 100%; padding: 0; }
+body { padding-top: 3em; } /* room for the print bar */
+.cover { background: linear-gradient(135deg, #0284c718, #0284c708); border-radius: 12px; padding: 2em 2.5em; margin-bottom: 2em; border: 1px solid #0284c730; }
+.cover h1 { font-size: 1.8em; font-weight: 800; color: #0284c7; margin: 0 0 0.5em; }
+.cover .breadcrumb { display: flex; align-items: center; gap: 0.5em; font-size: 0.85em; color: #6b7280; margin-bottom: 0.8em; }
+.cover .breadcrumb span { background: #f3f4f6; padding: 0.2em 0.6em; border-radius: 4px; }
+.cover .breadcrumb .arrow { background: none; padding: 0; color: #9ca3af; }
+.section-tag { display: inline-flex; align-items: center; gap: 0.5em; background: #0284c715; border: 1px solid #0284c730; color: #6b7280; padding: 0.3em 0.8em; border-radius: 20px; font-size: 0.75em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1em; }
+.step-section { margin: 2em 0; page-break-inside: avoid; }
+.step-header { display: flex; align-items: center; gap: 0.8em; margin-bottom: 1em; }
+.step-number { display: inline-flex; align-items: center; justify-content: center; width: 2.2em; height: 2.2em; border-radius: 50%; background: #0284c7; color: #fff; font-weight: 700; font-size: 0.9em; flex-shrink: 0; }
+.step-title { font-size: 1.2em; font-weight: 700; color: #0284c7; }
+.step-body { background: #f8fafc; border-radius: 8px; padding: 1em 1.5em; border: 1px solid #e5e7eb; }
+.code-block { background: #282c34; border-radius: 8px; overflow: hidden; margin: 0.8em 0; page-break-inside: avoid; }
+.code-block-header { display: flex; align-items: center; justify-content: space-between; background: #1e222a; padding: 0.5em 1em; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.code-block-header .dots { display: flex; gap: 0.4em; }
+.code-block-header .dot { width: 0.75em; height: 0.75em; border-radius: 50%; }
+.code-block-header .dot-red { background: #ff5f56; }
+.code-block-header .dot-yellow { background: #ffbd2e; }
+.code-block-header .dot-green { background: #27c93f; }
+.code-block-header .lang-label { color: #abb2bf; font-size: 0.8em; margin-left: 1em; font-weight: 500; }
+.code-block-body { padding: 1em 1.25em; overflow-x: auto; font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace; font-size: 0.8em; line-height: 1.5; color: #abb2bf; white-space: pre-wrap; word-break: break-word; }
+.code-label { display: flex; align-items: center; gap: 0.5em; font-size: 0.8em; font-weight: 600; color: #6b7280; margin-bottom: 0.5em; }
+.step-image { margin: 1em 0; page-break-inside: avoid; }
+.step-image img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e5e7eb; }
+.step-image .caption { text-align: center; font-size: 0.8em; color: #6b7280; margin-top: 0.3em; }
+.image-label { display: flex; align-items: center; gap: 0.5em; font-size: 0.8em; font-weight: 600; color: #6b7280; margin-bottom: 0.5em; }
+.flow-section { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1em 1.5em; margin: 1em 0; }
+.flow-section h4 { font-size: 0.8em; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.8em; }
+.flow-diagram { display: flex; flex-direction: column; align-items: center; gap: 0.5em; }
+.flow-node { display: inline-flex; align-items: center; justify-content: center; padding: 0.5em 1.5em; border-radius: 8px; font-size: 0.85em; font-weight: 600; min-width: 6em; }
+.flow-node.start { background: #0284c7; color: #fff; border-radius: 20px; }
+.flow-node.end { background: #ef4444; color: #fff; border-radius: 20px; }
+.flow-node.process { background: #f3f4f6; color: #1a1a2e; border: 1px solid #d1d5db; }
+.flow-node.decision { background: #fef3c7; color: #92400e; border: 1px solid #fbbf24; }
+.flow-node.io { background: #dbeafe; color: #1e40af; border: 1px solid #3b82f6; }
+.flow-arrow { color: #9ca3af; font-size: 1.2em; }
+.output-section { margin: 2em 0; page-break-inside: avoid; }
+.explanation-section { margin: 1.5em 0; padding-left: 1.5em; border-left: 3px solid #0284c766; }
+</style>
+</head>
+<body>
+
+<!-- Print / Save-as-PDF overlay bar (hidden when printing) -->
+<div class="print-bar">
+  <span>Save as PDF:</span>
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <button class="close-btn" onclick="this.parentElement.remove(); document.body.style.paddingTop='0';">Close bar</button>
+</div>
+
+<div class="page">
+
+<div class="cover">
+  <div class="breadcrumb">
+    <span>DATA ENGINEERING</span>
+    <span class="arrow">→</span>
+    <span>IP Geolocation &amp; Local-Time Enhancement</span>
+  </div>
+  <h1>IP Geolocation &amp; Local-Time Enhancement - Lab</h1>
+  
+</div>
+
+
+
+<div class="section-tag">📝 Lab Procedure</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">1</div>
+    <div class="step-title">Confirm the DNGW02 Starting Point</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p>CHECKPOINT Confirm lesson 2 is complete. Expected: FILTERED_ROWS = 284; LOGS includes IP_ADDRESS and does not include AGENT.</p></div>
+    <div class="code-label">⌨ Verify &#039;Logs&#039; View</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">USE ROLE SYSADMIN;
+ USE DATABASE AGS_GAME_AUDIENCE;
+ USE SCHEMA RAW;
+
+ SELECT COUNT(*) AS filtered_rows FROM logs;
+ DESCRIBE VIEW logs;
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1796935725863_Confirm_the_DNGW02_g0EGYju8p.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">2</div>
+    <div class="step-title">Create the enhanced layer</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">CREATE SCHEMA IF NOT EXISTS AGS_GAME_AUDIENCE.ENHANCED;</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1796935770704_enhanced_layer_DXzGaEOszy.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">3</div>
+    <div class="step-title">Find and Parse Prajina’s IP Address</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p>CHECKPOINT Copy the headset IP address from Prajina’s login/logout rows. Expected: The course example later uses 100.41.16.160.</p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT user_login, user_event, datetime_iso8601, ip_address
+ FROM ags_game_audience.raw.logs
+ WHERE user_login ILIKE &#039;%praj%&#039;
+ ORDER BY datetime_iso8601;</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1796935808218_Parse_Prajinas_IP_Address_toRDf1h0y.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">4</div>
+    <div class="step-title">Test PARSE_IP</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT PARSE_IP(&#039;100.41.16.160&#039;, &#039;inet&#039;) AS parsed_ip,
+    	PARSE_IP(&#039;100.41.16.160&#039;, &#039;inet&#039;):host AS host,
+    	PARSE_IP(&#039;100.41.16.160&#039;, &#039;inet&#039;):family AS family,
+    	PARSE_IP(&#039;100.41.16.160&#039;, &#039;inet&#039;):ipv4 AS ipv4_integer;</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1796935876509_Test_PARSE_IP_KgzZ6UUWZ.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">5</div>
+    <div class="step-title">Add the IPInfo Marketplace Listing</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p>1. Change your role to ACCOUNTADMIN.</p><p>2. Open Marketplace and search for <span style="color: rgb(153, 0, 255);">IPInfo IP Geolocation Training/Education Sample</span> .</p><p>3. Open the IPInfo listing and click Get or Get for Free.</p><p>4. Set the database name to <span style="color: rgb(153, 0, 255);">IPINFO_GEOLOC</span> and owner as <span style="color: rgb(153, 0, 255);">SYSADMIN</span> .</p><p>5. Go to database explorer and open IPINFO_GEOLOC Database</p><p>6. in workspace , run the query to verify data is loaded from , IP Geolocation Training/Education Sample service,</p><p>SELECT * FROM IPINFO_GEOLOC.DEMO.LOCATION LIMIT 100;</p><p>8. When ready, select Query Data, then switch back to SYSADMIN.</p></div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1796936027510_IPInfo_Marketplace_w5lFfQYhq.png" alt="Step illustration" />
+      
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1796936145224_IPINFO_GEOLOC_get_s2Zsm_QKf.png" alt="Step illustration" />
+      
+    </div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT * FROM IPINFO_GEOLOC.DEMO.LOCATION LIMIT 100;</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1796936233422_IPINFO_GEOLOC.DEMO.LOCATION_r2rIKeSv9.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">6</div>
+    <div class="step-title">Test IP-to-Location Joins</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT start_ip, end_ip, start_ip_int, end_ip_int,
+    	city, region, country, timezone
+ FROM IPINFO_GEOLOC.DEMO.LOCATION
+ WHERE PARSE_IP(&#039;100.41.16.160&#039;, &#039;inet&#039;):ipv4
+   	BETWEEN start_ip_int AND end_ip_int;
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1796936285964_Test_IP-to-Location_Joins_i014dzbql.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">7</div>
+    <div class="step-title">Basic join for all log rows</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT logs.*, loc.city, loc.region, loc.country, loc.timezone
+ FROM AGS_GAME_AUDIENCE.RAW.LOGS logs
+ JOIN IPINFO_GEOLOC.DEMO.LOCATION loc
+   ON PARSE_IP(logs.ip_address, &#039;inet&#039;):ipv4
+  	BETWEEN loc.start_ip_int AND loc.end_ip_int;
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1796936336157_Basic_join_for_all_log_rows_v416gk5aD.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">8</div>
+    <div class="step-title">Efficient IPInfo-function join</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT logs.ip_address, logs.user_login, logs.user_event,
+    	logs.datetime_iso8601, loc.city, loc.region,
+    	loc.country, loc.timezone
+ FROM AGS_GAME_AUDIENCE.RAW.LOGS logs
+ JOIN IPINFO_GEOLOC.DEMO.LOCATION loc
+   ON IPINFO_GEOLOC.PUBLIC.TO_JOIN_KEY(logs.ip_address) = loc.join_key
+ AND IPINFO_GEOLOC.PUBLIC.TO_INT(logs.ip_address)
+  	BETWEEN loc.start_ip_int AND loc.end_ip_int;</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1796936429722_Efficient_IPInfo-function_join_M1lpy7waL.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">9</div>
+    <div class="step-title">Add Local Time and Day Name</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p>Convert UTC to each gamer’s local time</p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT logs.ip_address, logs.user_login, logs.user_event,
+    	logs.datetime_iso8601, loc.city, loc.region,
+    	loc.country, loc.timezone,
+    	CONVERT_TIMEZONE(&#039;UTC&#039;, loc.timezone, logs.datetime_iso8601)
+        	AS game_event_ltz
+ FROM AGS_GAME_AUDIENCE.RAW.LOGS logs
+ JOIN IPINFO_GEOLOC.DEMO.LOCATION loc
+   ON IPINFO_GEOLOC.PUBLIC.TO_JOIN_KEY(logs.ip_address) = loc.join_key
+  AND IPINFO_GEOLOC.PUBLIC.TO_INT(logs.ip_address)
+  	BETWEEN loc.start_ip_int AND loc.end_ip_int;</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1796936505661_Add_Local_Time_and_Day_Name_CLB_mUPpW.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">10</div>
+    <div class="step-title">Add the local weekday</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT logs.ip_address, logs.user_login, logs.user_event,
+    	logs.datetime_iso8601, loc.city, loc.region,
+    	loc.country, loc.timezone,
+    	CONVERT_TIMEZONE(&#039;UTC&#039;, loc.timezone, logs.datetime_iso8601)
+        	AS game_event_ltz,
+    	DAYNAME(game_event_ltz) AS dow_name
+ FROM AGS_GAME_AUDIENCE.RAW.LOGS logs
+ JOIN IPINFO_GEOLOC.DEMO.LOCATION loc
+   ON IPINFO_GEOLOC.PUBLIC.TO_JOIN_KEY(logs.ip_address) = loc.join_key
+  AND IPINFO_GEOLOC.PUBLIC.TO_INT(logs.ip_address)
+  	BETWEEN loc.start_ip_int AND loc.end_ip_int;
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1796936579456_Add_the_local_weekday_vFhIVgGxB.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">11</div>
+    <div class="step-title">Create the Time-of-Day Lookup</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">USE ROLE SYSADMIN;
+ USE DATABASE AGS_GAME_AUDIENCE;
+ USE SCHEMA RAW;
+
+ CREATE OR REPLACE TABLE time_of_day_lu (
+ 	hour NUMBER,
+ 	tod_name VARCHAR(25)
+ );
+
+ INSERT INTO time_of_day_lu VALUES
+ (6,&#039;Early morning&#039;), (7,&#039;Early morning&#039;), (8,&#039;Early morning&#039;),
+ (9,&#039;Mid-morning&#039;), (10,&#039;Mid-morning&#039;),
+ (11,&#039;Late morning&#039;), (12,&#039;Late morning&#039;),
+ (13,&#039;Early afternoon&#039;), (14,&#039;Early afternoon&#039;),
+ (15,&#039;Mid-afternoon&#039;), (16,&#039;Mid-afternoon&#039;),
+ (17,&#039;Late afternoon&#039;), (18,&#039;Late afternoon&#039;),
+ (19,&#039;Early evening&#039;), (20,&#039;Early evening&#039;),
+ (21,&#039;Late evening&#039;), (22,&#039;Late evening&#039;), (23,&#039;Late evening&#039;),
+ (0,&#039;Late at night&#039;), (1,&#039;Late at night&#039;), (2,&#039;Late at night&#039;),
+ (3,&#039;Toward morning&#039;), (4,&#039;Toward morning&#039;), (5,&#039;Toward morning&#039;);
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1796936641794_Create_the_Time-of-Day_Lookup_jHaIv1m3L.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">12</div>
+    <div class="step-title">Build the Complete Enhanced SELECT</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT
+ 	logs.ip_address,
+ 	logs.user_login AS gamer_name,
+ 	logs.user_event AS game_event_name,
+ 	logs.datetime_iso8601 AS game_event_utc,
+ 	loc.city,
+ 	loc.region,
+ 	loc.country,
+ 	loc.timezone AS gamer_ltz_name,
+ 	CONVERT_TIMEZONE(&#039;UTC&#039;, loc.timezone, logs.datetime_iso8601)
+     	AS game_event_ltz,
+ 	DAYNAME(game_event_ltz) AS dow_name,
+ 	lu.tod_name
+ FROM AGS_GAME_AUDIENCE.RAW.LOGS logs
+ JOIN IPINFO_GEOLOC.DEMO.LOCATION loc
+   ON IPINFO_GEOLOC.PUBLIC.TO_JOIN_KEY(logs.ip_address) = loc.join_key
+  AND IPINFO_GEOLOC.PUBLIC.TO_INT(logs.ip_address)
+  	BETWEEN loc.start_ip_int AND loc.end_ip_int
+ JOIN AGS_GAME_AUDIENCE.RAW.TIME_OF_DAY_LU lu
+   ON HOUR(CONVERT_TIMEZONE(&#039;UTC&#039;, loc.timezone, logs.datetime_iso8601))
+  	= lu.hour;
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1796936714956_Build_the_Complete_Enhanced_SELECT_W_-34b-XP.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">13</div>
+    <div class="step-title">Create LOGS_ENHANCED with CTAS</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">CREATE OR REPLACE TABLE AGS_GAME_AUDIENCE.ENHANCED.LOGS_ENHANCED AS
+ SELECT
+ 	logs.ip_address,
+ 	logs.user_login AS gamer_name,
+ 	logs.user_event AS game_event_name,
+ 	logs.datetime_iso8601 AS game_event_utc,
+ 	loc.city,
+ 	loc.region,
+ 	loc.country,
+ 	loc.timezone AS gamer_ltz_name,
+ 	CONVERT_TIMEZONE(&#039;UTC&#039;, loc.timezone, logs.datetime_iso8601)
+     	AS game_event_ltz,
+ 	DAYNAME(game_event_ltz) AS dow_name,
+ 	lu.tod_name
+ FROM AGS_GAME_AUDIENCE.RAW.LOGS logs
+ JOIN IPINFO_GEOLOC.DEMO.LOCATION loc
+ ON IPINFO_GEOLOC.PUBLIC.TO_JOIN_KEY(logs.ip_address) = loc.join_key
+  AND IPINFO_GEOLOC.PUBLIC.TO_INT(logs.ip_address)
+  	BETWEEN loc.start_ip_int AND loc.end_ip_int
+ JOIN AGS_GAME_AUDIENCE.RAW.TIME_OF_DAY_LU lu
+   ON HOUR(CONVERT_TIMEZONE(&#039;UTC&#039;, loc.timezone, logs.datetime_iso8601))
+  	= lu.hour;
+</div>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="output-section">
+  <div class="section-tag">🖥 Expected Output</div>
+  <h2 style="font-size: 1.3em; font-weight: 700; color: #0284c7; margin-bottom: 1em;">Output</h2>
+  <div class="rich-content" style="background: #f8fafc; border-radius: 8px; padding: 1em 1.5em; border: 1px solid #e5e7eb;"><p><span style="color: rgb(255, 255, 255);"><strong><mark data-color="#ff0000" style="background-color: rgb(255, 0, 0); color: inherit;">NEVER EDIT DORA CODE TO GET A GREEN CHECK. EDIT YOUR LAB WORK.</mark></strong></span></p></div>
+  
+  <div class="code-label">⌨ Output Code</div>
+  <div class="code-block">
+    <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+    <div class="code-block-body">select GRADER(step, (actual = expected), actual, expected, description) as graded_results from
+(
+  SELECT
+   &#039;DNGW03&#039; as step
+   ,( select count(*) 
+      from ags_game_audience.enhanced.logs_enhanced
+      where dow_name = &#039;Sat&#039;
+      and tod_name = &#039;Early evening&#039;   
+      and gamer_name like &#039;%prajina&#039;
+     ) as actual
+   ,2 as expected
+   ,&#039;Playing the game on a Saturday evening&#039; as description
+); </div>
+  </div>
+  
+  
+  <div class="step-image">
+    <div class="image-label">🖼 Output Image</div>
+    <img src="https://ik.imagekit.io/atominc/labdocs/modules/1796936788222_DNGW03_GmBHuSIvK.png" alt="Output illustration" />
+    
+  </div>
+  
+</div>
+
+
+</div>
+</body>
+</html>

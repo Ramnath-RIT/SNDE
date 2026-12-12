@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Time to Set Up YOUR Snowpipe!</title>
+<style>
+@page {
+  size: A4;
+  margin: 20mm 18mm 20mm 18mm;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  color: #1a1a2e;
+  line-height: 1.6;
+  font-size: 11pt;
+}
+
+/* ── Sharp edges everywhere in the PDF ── */
+*, *::before, *::after {
+  border-radius: 0 !important;
+}
+
+/* ── Print overlay bar: visible on screen, hidden when printing ── */
+.print-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background: #0284c7;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  padding: 0.6em 1.5em;
+  font-size: 0.85em;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.print-bar button {
+  background: #fff;
+  color: #0284c7;
+  border: none;
+  border-radius: 6px;
+  padding: 0.4em 1.2em;
+  font-size: 0.85em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.print-bar button:hover { opacity: 0.85; }
+.print-bar .close-btn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.5);
+  padding: 0.3em 0.8em;
+  font-weight: 500;
+}
+
+@media print {
+  .print-bar { display: none !important; }
+  body { padding-top: 0 !important; }
+}
+
+.rich-content { line-height: 1.7; }
+.rich-content p { margin: 0.5em 0; }
+.rich-content h1 { font-size: 1.6em; margin: 0.8em 0 0.4em; font-weight: 700; }
+.rich-content h2 { font-size: 1.3em; margin: 0.6em 0 0.3em; font-weight: 600; }
+.rich-content h3 { font-size: 1.1em; margin: 0.5em 0 0.3em; font-weight: 600; }
+.rich-content ul, .rich-content ol { margin: 0.5em 0; padding-left: 1.5em; }
+.rich-content li { margin: 0.2em 0; }
+.rich-content blockquote { border-left: 3px solid #0284c7; margin: 0.8em 0; padding: 0.4em 1em; background: #0284c711; font-style: italic; }
+.rich-content code { background: #f1f3f5; padding: 0.15em 0.4em; border-radius: 0; font-size: 0.9em; font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace; }
+.rich-content pre { background: #282c34; color: #abb2bf; padding: 1em 1.25em; border-radius: 0; overflow-x: auto; margin: 0.8em 0; font-size: 0.85em; line-height: 1.5; }
+.rich-content pre code { background: transparent; padding: 0; color: inherit; }
+.rich-content a { color: #0284c7; text-decoration: underline; }
+.rich-content strong { font-weight: 700; }
+.rich-content em { font-style: italic; }
+.rich-content img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.5em 0; }
+.rich-content table { width: 100%; border-collapse: collapse; margin: 0.8em 0; }
+.rich-content th, .rich-content td { border: 1px solid #d1d5db; padding: 0.5em 0.75em; text-align: left; }
+.rich-content th { background: #f3f4f6; font-weight: 600; }
+
+.page { max-width: 100%; padding: 0; }
+body { padding-top: 3em; } /* room for the print bar */
+.cover { background: linear-gradient(135deg, #0284c718, #0284c708); border-radius: 12px; padding: 2em 2.5em; margin-bottom: 2em; border: 1px solid #0284c730; }
+.cover h1 { font-size: 1.8em; font-weight: 800; color: #0284c7; margin: 0 0 0.5em; }
+.cover .breadcrumb { display: flex; align-items: center; gap: 0.5em; font-size: 0.85em; color: #6b7280; margin-bottom: 0.8em; }
+.cover .breadcrumb span { background: #f3f4f6; padding: 0.2em 0.6em; border-radius: 4px; }
+.cover .breadcrumb .arrow { background: none; padding: 0; color: #9ca3af; }
+.section-tag { display: inline-flex; align-items: center; gap: 0.5em; background: #0284c715; border: 1px solid #0284c730; color: #6b7280; padding: 0.3em 0.8em; border-radius: 20px; font-size: 0.75em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1em; }
+.step-section { margin: 2em 0; page-break-inside: avoid; }
+.step-header { display: flex; align-items: center; gap: 0.8em; margin-bottom: 1em; }
+.step-number { display: inline-flex; align-items: center; justify-content: center; width: 2.2em; height: 2.2em; border-radius: 50%; background: #0284c7; color: #fff; font-weight: 700; font-size: 0.9em; flex-shrink: 0; }
+.step-title { font-size: 1.2em; font-weight: 700; color: #0284c7; }
+.step-body { background: #f8fafc; border-radius: 8px; padding: 1em 1.5em; border: 1px solid #e5e7eb; }
+.code-block { background: #282c34; border-radius: 8px; overflow: hidden; margin: 0.8em 0; page-break-inside: avoid; }
+.code-block-header { display: flex; align-items: center; justify-content: space-between; background: #1e222a; padding: 0.5em 1em; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.code-block-header .dots { display: flex; gap: 0.4em; }
+.code-block-header .dot { width: 0.75em; height: 0.75em; border-radius: 50%; }
+.code-block-header .dot-red { background: #ff5f56; }
+.code-block-header .dot-yellow { background: #ffbd2e; }
+.code-block-header .dot-green { background: #27c93f; }
+.code-block-header .lang-label { color: #abb2bf; font-size: 0.8em; margin-left: 1em; font-weight: 500; }
+.code-block-body { padding: 1em 1.25em; overflow-x: auto; font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace; font-size: 0.8em; line-height: 1.5; color: #abb2bf; white-space: pre-wrap; word-break: break-word; }
+.code-label { display: flex; align-items: center; gap: 0.5em; font-size: 0.8em; font-weight: 600; color: #6b7280; margin-bottom: 0.5em; }
+.step-image { margin: 1em 0; page-break-inside: avoid; }
+.step-image img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e5e7eb; }
+.step-image .caption { text-align: center; font-size: 0.8em; color: #6b7280; margin-top: 0.3em; }
+.image-label { display: flex; align-items: center; gap: 0.5em; font-size: 0.8em; font-weight: 600; color: #6b7280; margin-bottom: 0.5em; }
+.flow-section { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1em 1.5em; margin: 1em 0; }
+.flow-section h4 { font-size: 0.8em; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.8em; }
+.flow-diagram { display: flex; flex-direction: column; align-items: center; gap: 0.5em; }
+.flow-node { display: inline-flex; align-items: center; justify-content: center; padding: 0.5em 1.5em; border-radius: 8px; font-size: 0.85em; font-weight: 600; min-width: 6em; }
+.flow-node.start { background: #0284c7; color: #fff; border-radius: 20px; }
+.flow-node.end { background: #ef4444; color: #fff; border-radius: 20px; }
+.flow-node.process { background: #f3f4f6; color: #1a1a2e; border: 1px solid #d1d5db; }
+.flow-node.decision { background: #fef3c7; color: #92400e; border: 1px solid #fbbf24; }
+.flow-node.io { background: #dbeafe; color: #1e40af; border: 1px solid #3b82f6; }
+.flow-arrow { color: #9ca3af; font-size: 1.2em; }
+.output-section { margin: 2em 0; page-break-inside: avoid; }
+.explanation-section { margin: 1.5em 0; padding-left: 1.5em; border-left: 3px solid #0284c766; }
+</style>
+</head>
+<body>
+
+<!-- Print / Save-as-PDF overlay bar (hidden when printing) -->
+<div class="print-bar">
+  <span>Save as PDF:</span>
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <button class="close-btn" onclick="this.parentElement.remove(); document.body.style.paddingTop='0';">Close bar</button>
+</div>
+
+<div class="page">
+
+<div class="cover">
+  <div class="breadcrumb">
+    <span>DATA ENGINEERING</span>
+    <span class="arrow">→</span>
+    <span>PIPELINE - ETL , ELT</span>
+  </div>
+  <h1>Time to Set Up YOUR Snowpipe!</h1>
+  <div class="explanation-section"><div class="rich-content"><h2>Step-by-Step Explanation and Expected Output</h2><p>This lab creates a complete automated data pipeline using <strong>Snowpipe, Streams, Tasks, JSON parsing, and MERGE operations</strong>. New JSON files are automatically loaded into a raw table, detected through a CDC stream, enriched with location details, and transferred into the enhanced table</p></div></div>
+</div>
+
+
+
+<div class="section-tag">📝 Lab Procedure</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">1</div>
+    <div class="step-title">Confirm DNGW05 and Set Context</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p><span style="color: rgb(23, 54, 93);"><strong>STARTING STATE&nbsp; </strong></span><span style="color: rgb(0, 0, 0);">PIPE_GET_NEW_FILES normally does not exist yet. An empty SHOW result is expected before pipe creation.</span></p><p>This step prepares the Snowflake worksheet by selecting the required role, warehouse, database, and schema.</p><ul><li><p><code>USE ROLE SYSADMIN</code> selects the system administrator role.</p></li><li><p><code>USE WAREHOUSE COMPUTE_WH</code> selects the warehouse used to execute queries.</p></li><li><p><code>USE DATABASE AGS_GAME_AUDIENCE</code> sets the working database.</p></li><li><p><code>USE SCHEMA RAW</code> selects the raw data schema.</p></li><li><p><code>SHOW PIPES</code> checks whether <code>PIPE_GET_NEW_FILES</code> already exists.</p></li></ul><p>At this stage, the pipe normally does not exist because it will be created later in the lab.</p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">USE ROLE SYSADMIN;
+ USE WAREHOUSE COMPUTE_WH;
+ USE DATABASE AGS_GAME_AUDIENCE;
+ USE SCHEMA RAW;
+
+ SHOW PIPES LIKE &#039;PIPE_GET_NEW_FILES&#039;
+ IN SCHEMA AGS_GAME_AUDIENCE.RAW;</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1796939371333_Confirm_DNGW05_and_start_for_6_I9XWghrqa.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">2</div>
+    <div class="step-title">Preview Metadata and Parsed JSON</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p><span style="color: rgb(23, 54, 93);"><strong>CHECKPOINT&nbsp; </strong></span><span style="color: rgb(0, 0, 0);">The query reads staged JSON without a parsing view and includes filename, file-row number, and load time.</span></p><p>This query previews the JSON files available in the external stage before loading them into a table.</p><p>The query extracts both Snowflake-generated metadata and values stored inside the JSON records.</p></div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1796939427483_Preview_Metadata_HzxnoJTFu.png" alt="Step illustration" />
+      
+    </div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT
+ 	METADATA$FILENAME AS log_file_name,
+ 	METADATA$FILE_ROW_NUMBER AS log_file_row_id,
+ 	CURRENT_TIMESTAMP(0) AS load_ltz,
+     GET($1,&#039;datetime_iso8601&#039;)::TIMESTAMP_NTZ AS datetime_iso8601,
+ 	GET($1,&#039;user_event&#039;)::TEXT AS user_event,
+ 	GET($1,&#039;user_login&#039;)::TEXT AS user_login,
+ 	GET($1,&#039;ip_address&#039;)::TEXT AS ip_address
+ FROM @AGS_GAME_AUDIENCE.RAW.UNI_KISHORE_PIPELINE
+ (FILE_FORMAT =&gt; &#039;AGS_GAME_AUDIENCE.RAW.FF_JSON_LOGS&#039;);
+
+</div>
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">3</div>
+    <div class="step-title">Create ED_PIPELINE_LOGS</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><table style="width: 611px;"><colgroup><col style="width: 586px;"><col style="width: 25px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="586" style="background-color: rgb(234, 243, 245);"><p><span style="color: rgb(23, 54, 93);"><strong>EXPLICIT TYPES&nbsp; </strong></span><span style="color: rgb(0, 0, 0);">CTAS would create very large VARCHAR columns. The</span></p><p><span style="color: rgb(0, 0, 0);">explicit definition keeps filenames/logins/IPs at 100 characters and USER_EVENT at 25.</span></p><p></p><p>This step creates the raw destination table that will receive the JSON records loaded through Snowpipe.</p><p>The columns are explicitly defined instead of creating the table through CTAS. Explicit definitions prevent Snowflake from creating unnecessarily large <code>VARCHAR</code> columns.</p><p>The table stores:</p><ul><li><p>Source filename</p></li><li><p>Source row number</p></li><li><p>Load timestamp</p></li><li><p>Event timestamp</p></li><li><p>User event</p></li><li><p>User login</p></li><li><p>IP address</p></li></ul></td><td colspan="1" rowspan="1" colwidth="25"><p><span style="color: rgb(0, 0, 0);">&nbsp;</span></p></td></tr></tbody></table><p></p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">CREATE OR REPLACE TABLE AGS_GAME_AUDIENCE.RAW.ED_PIPELINE_LOGS (
+ 	log_file_name VARCHAR(100),
+ 	log_file_row_id NUMBER(18,0),
+ 	load_ltz TIMESTAMP_LTZ(0),
+ 	datetime_iso8601 TIMESTAMP_NTZ(9),
+ 	user_event VARCHAR(25),
+ 	user_login VARCHAR(100),
+ 	ip_address VARCHAR(100)
+ );
+
+</div>
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">4</div>
+    <div class="step-title">Test the improved COPY INTO</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p><span style="color: rgb(0, 0, 0);"><strong><mark data-color="#b6d7a8" style="background-color: rgb(182, 215, 168); color: inherit;">CHECKPOINT&nbsp; </mark></strong><mark data-color="#b6d7a8" style="background-color: rgb(182, 215, 168); color: inherit;">ED_PIPELINE_LOGS contains parsed columns and source-file metadata.</mark></span></p><p></p><p>This step manually loads the staged JSON data into <code>ED_PIPELINE_LOGS</code>.</p><p>The <code>COPY INTO</code> command:</p><ol><li><p>Reads JSON files from the <code>UNI_KISHORE_PIPELINE</code> stage.</p></li><li><p>Extracts each required JSON property.</p></li><li><p>Adds source-file metadata.</p></li><li><p>Inserts the parsed values into the raw pipeline table.</p></li></ol><p>This manual test confirms that the same loading logic intended for Snowpipe works correctly before automating it.</p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">COPY INTO AGS_GAME_AUDIENCE.RAW.ED_PIPELINE_LOGS
+ FROM (
+  SELECT METADATA$FILENAME,
+     	METADATA$FILE_ROW_NUMBER,
+     	CURRENT_TIMESTAMP(0),
+         GET($1,&#039;datetime_iso8601&#039;)::TIMESTAMP_NTZ,
+     	GET($1,&#039;user_event&#039;)::TEXT,
+     	GET($1,&#039;user_login&#039;)::TEXT,
+     	GET($1,&#039;ip_address&#039;)::TEXT
+  FROM @AGS_GAME_AUDIENCE.RAW.UNI_KISHORE_PIPELINE
+ )
+ FILE_FORMAT=(FORMAT_NAME=AGS_GAME_AUDIENCE.RAW.FF_JSON_LOGS);</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1796939487992_improved_COPY_INTO_PWtV7orLa.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">5</div>
+    <div class="step-title">Stop the Old Polling Pipeline</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p><span style="color: rgb(23, 54, 93);"><strong>WHY&nbsp; </strong></span><span style="color: rgb(0, 0, 0);">GET_NEW_FILES is replaced by Snowpipe. LOAD_LOGS_ENHANCED is temporarily stopped while its source changes, then later replaced by a CDC task.</span></p><p><span style="color: rgb(23, 54, 93);"><strong>CHECKPOINT&nbsp; </strong></span><span style="color: rgb(0, 0, 0);">SHOW TASKS reports both old tasks suspended.</span></p><p></p><p></p><p>This step suspends the two existing scheduled tasks:</p><ul><li><p><code>GET_NEW_FILES</code></p></li><li><p><code>LOAD_LOGS_ENHANCED</code></p></li></ul><p>The old <code>GET_NEW_FILES</code> task uses scheduled polling to search for new files. It is no longer needed because Snowpipe will automatically detect and ingest incoming files.</p><p><code>LOAD_LOGS_ENHANCED</code> is also temporarily suspended because its source and processing method will be changed later to use CDC.</p><h3></h3><p></p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">ALTER TASK AGS_GAME_AUDIENCE.RAW.GET_NEW_FILES SUSPEND;
+ ALTER TASK AGS_GAME_AUDIENCE.RAW.LOAD_LOGS_ENHANCED SUSPEND;</div>
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">6</div>
+    <div class="step-title">Create the Auto-Ingest Snowpipe</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">CREATE OR REPLACE PIPE AGS_GAME_AUDIENCE.RAW.PIPE_GET_NEW_FILES
+ AUTO_INGEST = TRUE
+ AWS_SNS_TOPIC = &#039;arn:aws:sns:us-west-2:321463406630:dngw_topic&#039;
+ AS
+ COPY INTO AGS_GAME_AUDIENCE.RAW.ED_PIPELINE_LOGS
+ FROM (
+  SELECT METADATA$FILENAME,
+     	METADATA$FILE_ROW_NUMBER,
+     	CURRENT_TIMESTAMP(0),
+        GET($1,&#039;datetime_iso8601&#039;)::TIMESTAMP_NTZ,
+     	 GET($1,&#039;user_event&#039;)::TEXT,
+     	 GET($1,&#039;user_login&#039;)::TEXT,
+     	 GET($1,&#039;ip_address&#039;)::TEXT
+  FROM @AGS_GAME_AUDIENCE.RAW.UNI_KISHORE_PIPELINE
+ )
+ FILE_FORMAT=(FORMAT_NAME=AGS_GAME_AUDIENCE.RAW.FF_JSON_LOGS);
+
+</div>
+    </div><div class="rich-content"><p>This is the central step of the lab. It creates the Snowpipe named <code>PIPE_GET_NEW_FILES</code>.</p><p>Important configurations include:</p><ul><li><p><code>AUTO_INGEST = TRUE</code> enables event-driven file loading.</p></li><li><p><code>AWS_SNS_TOPIC</code> connects Snowpipe to the specified AWS SNS topic.</p></li><li><p>The <code>COPY INTO</code> statement defines how new JSON files must be parsed and loaded.</p></li><li><p>The destination table is <code>ED_PIPELINE_LOGS</code>.</p></li></ul><p>When a new file arrives in the connected storage location, an event is sent through AWS SNS. Snowpipe receives that notification and automatically loads the file.</p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">7</div>
+    <div class="step-title">Start/check the pipe</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p>CHECKPOINT&nbsp; Inspect PIPE_STATUS.</p><p>Expected: executionState = RUNNING.</p><p>IF STALLED&nbsp; Run ALTER PIPE AGS_GAME_AUDIENCE.RAW.PIPE_GET_NEW_FILES REFRESH; to queue eligible existing files, then recheck status.</p><p>The first command ensures that Snowpipe execution is not paused.</p><p>The second command uses SYSTEM$PIPE_STATUS to inspect the current operational state of the pipe.</p><p>PARSE_JSON converts the returned pipe-status text into a JSON object, making properties such as executionState easier to inspect.</p><p>When the pipe is working correctly, its execution state should be RUNNING.</p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">ALTER PIPE AGS_GAME_AUDIENCE.RAW.PIPE_GET_NEW_FILES
+ SET PIPE_EXECUTION_PAUSED = FALSE;
+
+ SELECT PARSE_JSON(SYSTEM$PIPE_STATUS(
+  &#039;AGS_GAME_AUDIENCE.RAW.PIPE_GET_NEW_FILES&#039;)) AS pipe_status;</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1796939597125_staret_and_check_the_pipe_xWlIXQD43.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">8</div>
+    <div class="step-title">Verify Continuous Pipe Activity</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p></p><p>CHECKPOINT&nbsp; New course files are processed by PIPE_GET_NEW_FILES. ED_RAW_ROWS should climb as files arrive.</p><p>This step verifies that Snowpipe is actively loading files.</p><p>ALTER PIPE ... REFRESH queues eligible existing files that Snowpipe has not previously loaded.</p><p>COUNT(*) checks the number of rows inside ED_PIPELINE_LOGS.</p><p>COPY_HISTORY shows the recent file-loading history for the table.</p><p>The copy history helps verify which files were loaded, when they were loaded, and whether the loading operation succeeded.</p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">ALTER PIPE AGS_GAME_AUDIENCE.RAW.PIPE_GET_NEW_FILES REFRESH;
+
+ SELECT COUNT(*) AS ed_raw_rows
+ FROM AGS_GAME_AUDIENCE.RAW.ED_PIPELINE_LOGS;
+
+ SELECT *
+ FROM TABLE(AGS_GAME_AUDIENCE.INFORMATION_SCHEMA.COPY_HISTORY(
+ 	TABLE_NAME =&gt; &#039;AGS_GAME_AUDIENCE.RAW.ED_PIPELINE_LOGS&#039;,
+ 	START_TIME =&gt; DATEADD(&#039;hour&#039;,-2,CURRENT_TIMESTAMP())
+ ))
+ ORDER BY last_load_time DESC;
+
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1796939655038_Verify_Continuous_Pipe_Activity_QrJu-jgls.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">9</div>
+    <div class="step-title">Transitional Task: Read ED_PIPELINE_LOGS</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p></p><p>CHECKPOINT&nbsp; The new task definition reads ED_PIPELINE_LOGS and has no AFTER GET_NEW_FILES dependency.</p><p></p><p>This step temporarily recreates LOAD_LOGS_ENHANCED so that it reads data from the newly created ED_PIPELINE_LOGS table. First, the existing enhanced table is emptied using TRUNCATE TABLE.</p><p>The task then runs every five minutes and performs a MERGE operation.</p><p></p><p>During the merge:</p><ol><li><p>Raw event data is read from ED_PIPELINE_LOGS.</p></li><li><p>The IP address is matched with the IPInfo location table.</p></li><li><p>City, region, country, and timezone are retrieved.</p></li><li><p>UTC event time is converted into the user’s local timezone.</p></li><li><p>The day name is calculated.</p></li><li><p>The event is matched with the time-of-day lookup table.</p></li><li><p>Records not already present are inserted into LOGS_ENHANCED.</p></li><li><p>The MERGE condition helps prevent duplicate records.</p></li></ol><p></p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">TRUNCATE TABLE AGS_GAME_AUDIENCE.ENHANCED.LOGS_ENHANCED;
+
+ CREATE OR REPLACE TASK AGS_GAME_AUDIENCE.RAW.LOAD_LOGS_ENHANCED
+ USER_TASK_MANAGED_INITIAL_WAREHOUSE_SIZE=&#039;XSMALL&#039;
+ SCHEDULE=&#039;5 minute&#039;
+ AS
+ MERGE INTO AGS_GAME_AUDIENCE.ENHANCED.LOGS_ENHANCED e
+ USING (
+  SELECT logs.ip_address,logs.user_login AS gamer_name,
+     	logs.user_event AS game_event_name,
+     	logs.datetime_iso8601 AS game_event_utc,
+         loc.city,loc.region,loc.country,loc.timezone AS gamer_ltz_name,
+         CONVERT_TIMEZONE(&#039;UTC&#039;,loc.timezone,logs.datetime_iso8601)
+         	AS game_event_ltz,
+     	DAYNAME(game_event_ltz) AS dow_name,tod.tod_name
+  FROM AGS_GAME_AUDIENCE.RAW.ED_PIPELINE_LOGS logs
+  JOIN IPINFO_GEOLOC.DEMO.LOCATION loc
+   ON IPINFO_GEOLOC.PUBLIC.TO_JOIN_KEY(logs.ip_address)=loc.join_key
+  AND IPINFO_GEOLOC.PUBLIC.TO_INT(logs.ip_address)
+  	BETWEEN loc.start_ip_int AND loc.end_ip_int
+  JOIN AGS_GAME_AUDIENCE.RAW.TIME_OF_DAY_LU tod
+   ON HOUR(CONVERT_TIMEZONE(&#039;UTC&#039;,loc.timezone,logs.datetime_iso8601))=tod.hour
+ ) r
+ ON r.gamer_name=e.gamer_name AND r.game_event_utc=e.game_event_utc
+ AND r.game_event_name=e.game_event_name
+ WHEN NOT MATCHED THEN INSERT
+ (ip_address,gamer_name,game_event_name,game_event_utc,city,region,country,
+  gamer_ltz_name,game_event_ltz,dow_name,tod_name)
+ VALUES
+ (r.ip_address,r.gamer_name,r.game_event_name,r.game_event_utc,r.city,
+  r.region,r.country,r.gamer_ltz_name,r.game_event_ltz,r.dow_name,r.tod_name);
+
+</div>
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">10</div>
+    <div class="step-title">Create the CDC Stream</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p></p><p>CHECKPOINT&nbsp; The stream exists. HAS_CHANGES may initially be FALSE and becomes TRUE after Snowpipe inserts new rows.</p><p>OFFSET BEGINS NOW&nbsp; A newly created stream tracks changes after its starting offset. Existing table rows do not automatically appear as new changes.</p><p>This step creates the stream ED_CDC_STREAM on the ED_PIPELINE_LOGS table.</p><p>A Snowflake stream tracks changes made to its source table. In this lab, it is used to identify newly inserted raw event records.</p><p>The stream begins tracking changes from the moment it is created. Rows already present in ED_PIPELINE_LOGS before stream creation are not automatically treated as new changes.</p><p>SYSTEM$STREAM_HAS_DATA checks whether unconsumed changes are currently available.</p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">CREATE OR REPLACE STREAM AGS_GAME_AUDIENCE.RAW.ED_CDC_STREAM
+ ON TABLE AGS_GAME_AUDIENCE.RAW.ED_PIPELINE_LOGS;
+
+ SHOW STREAMS LIKE &#039;ED_CDC_STREAM&#039;
+ IN SCHEMA AGS_GAME_AUDIENCE.RAW;
+
+ SELECT SYSTEM$STREAM_HAS_DATA(
+  &#039;AGS_GAME_AUDIENCE.RAW.ED_CDC_STREAM&#039;) AS has_changes;
+
+</div>
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">11</div>
+    <div class="step-title">Inspect and Manually Consume the Stream</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p></p><p>WAIT IF EMPTY&nbsp; Confirm PIPE_GET_NEW_FILES is RUNNING and wait for a new five-minute file. Do not recreate the stream while waiting.</p><p></p><p>This step checks the contents of the CDC stream.</p><p>The first query displays the new rows recorded by the stream. Along with the table columns, Snowflake streams normally provide metadata columns such as:</p><p>METADATA$ACTION</p><p>METADATA$ISUPDATE</p><p>METADATA$ROW_ID</p><p>The second query checks whether the stream contains unconsumed changes.</p><p>When the stream is empty, the learner should confirm that Snowpipe is running and wait for another file to arrive. The stream should not be recreated because doing so resets its tracking offset.</p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT * FROM AGS_GAME_AUDIENCE.RAW.ED_CDC_STREAM;
+ SELECT SYSTEM$STREAM_HAS_DATA(
+  &#039;AGS_GAME_AUDIENCE.RAW.ED_CDC_STREAM&#039;);
+
+</div>
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">12</div>
+    <div class="step-title">Merge only changed rows</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p></p><p>CHECKPOINT&nbsp; After a successful committed MERGE, processed stream rows disappear and the stream offset advances.</p><p>This step manually processes only the rows available in ED_CDC_STREAM.</p><p>Instead of scanning the entire ED_PIPELINE_LOGS table, the query reads only newly changed records captured by the stream.</p><p>The records are enriched with:</p><p>City</p><p>Region</p><p>Country</p><p>Timezone</p><p>Local event time</p><p>Day name</p><p>Time-of-day category</p><p>The MERGE inserts only records that do not already exist in LOGS_ENHANCED.</p><p>After the merge completes successfully and commits, the stream offset advances. The processed records are then considered consumed.</p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">MERGE INTO AGS_GAME_AUDIENCE.ENHANCED.LOGS_ENHANCED e
+ USING (
+  SELECT cdc.ip_address,cdc.user_login AS gamer_name,
+     	cdc.user_event AS game_event_name,
+     	cdc.datetime_iso8601 AS game_event_utc,
+         loc.city,loc.region,loc.country,loc.timezone AS gamer_ltz_name,
+         CONVERT_TIMEZONE(&#039;UTC&#039;,loc.timezone,cdc.datetime_iso8601)
+         	AS game_event_ltz,
+     	DAYNAME(game_event_ltz) AS dow_name,tod.tod_name
+  FROM AGS_GAME_AUDIENCE.RAW.ED_CDC_STREAM cdc
+  JOIN IPINFO_GEOLOC.DEMO.LOCATION loc
+   ON IPINFO_GEOLOC.PUBLIC.TO_JOIN_KEY(cdc.ip_address)=loc.join_key
+  AND IPINFO_GEOLOC.PUBLIC.TO_INT(cdc.ip_address)
+  	BETWEEN loc.start_ip_int AND loc.end_ip_int
+  JOIN AGS_GAME_AUDIENCE.RAW.TIME_OF_DAY_LU tod
+   ON HOUR(CONVERT_TIMEZONE(&#039;UTC&#039;,loc.timezone,cdc.datetime_iso8601))=tod.hour
+ ) r
+ ON r.gamer_name=e.gamer_name AND r.game_event_utc=e.game_event_utc
+ AND r.game_event_name=e.game_event_name
+ WHEN NOT MATCHED THEN INSERT
+ (ip_address,gamer_name,game_event_name,game_event_utc,city,region,country,
+  gamer_ltz_name,game_event_ltz,dow_name,tod_name)
+ VALUES
+ (r.ip_address,r.gamer_name,r.game_event_name,r.game_event_utc,r.city,
+  r.region,r.country,r.gamer_ltz_name,r.game_event_ltz,r.dow_name,r.tod_name);</div>
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">13</div>
+    <div class="step-title">Create the Conditional CDC Task</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p></p><p><mark data-color="#b6d7a8" style="background-color: rgb(182, 215, 168); color: inherit;">CHECKPOINT&nbsp; CDC_LOAD_LOGS_ENHANCED is started, serverless, scheduled every five minutes, and has a stream-data WHEN condition.</mark></p><p></p><p></p><p>This step replaces the transitional task with the final CDC-based task named CDC_LOAD_LOGS_ENHANCED.</p><p>The old LOAD_LOGS_ENHANCED task is suspended.</p><p>The new task:</p><p>Runs on a five-minute schedule.</p><p>Uses a serverless warehouse.</p><p>Checks whether ED_CDC_STREAM contains data.</p><p>Executes the MERGE only when stream data is available.</p><p></p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">ALTER TASK AGS_GAME_AUDIENCE.RAW.LOAD_LOGS_ENHANCED SUSPEND;
+
+ CREATE OR REPLACE TASK AGS_GAME_AUDIENCE.RAW.CDC_LOAD_LOGS_ENHANCED
+ USER_TASK_MANAGED_INITIAL_WAREHOUSE_SIZE=&#039;XSMALL&#039;
+ SCHEDULE=&#039;5 minute&#039;
+ WHEN SYSTEM$STREAM_HAS_DATA(&#039;AGS_GAME_AUDIENCE.RAW.ED_CDC_STREAM&#039;)
+ AS
+ MERGE INTO AGS_GAME_AUDIENCE.ENHANCED.LOGS_ENHANCED e
+ USING (
+  SELECT cdc.ip_address,cdc.user_login AS gamer_name,
+     	cdc.user_event AS game_event_name,
+     	cdc.datetime_iso8601 AS game_event_utc,
+         loc.city,loc.region,loc.country,loc.timezone AS gamer_ltz_name,
+         CONVERT_TIMEZONE(&#039;UTC&#039;,loc.timezone,cdc.datetime_iso8601)
+         	AS game_event_ltz,
+     	DAYNAME(game_event_ltz) AS dow_name,tod.tod_name
+  FROM AGS_GAME_AUDIENCE.RAW.ED_CDC_STREAM cdc
+  JOIN IPINFO_GEOLOC.DEMO.LOCATION loc
+   ON IPINFO_GEOLOC.PUBLIC.TO_JOIN_KEY(cdc.ip_address)=loc.join_key
+  AND IPINFO_GEOLOC.PUBLIC.TO_INT(cdc.ip_address)
+  	BETWEEN loc.start_ip_int AND loc.end_ip_int
+  JOIN AGS_GAME_AUDIENCE.RAW.TIME_OF_DAY_LU tod
+   ON HOUR(CONVERT_TIMEZONE(&#039;UTC&#039;,loc.timezone,cdc.datetime_iso8601))=tod.hour
+ ) r
+ ON r.gamer_name=e.gamer_name AND r.game_event_utc=e.game_event_utc
+ AND r.game_event_name=e.game_event_name
+ WHEN NOT MATCHED THEN INSERT
+ (ip_address,gamer_name,game_event_name,game_event_utc,city,region,country,
+  gamer_ltz_name,game_event_ltz,dow_name,tod_name)
+ VALUES
+ (r.ip_address,r.gamer_name,r.game_event_name,r.game_event_utc,r.city,
+  r.region,r.country,r.gamer_ltz_name,r.game_event_ltz,r.dow_name,r.tod_name);
+
+
+
+
+</div>
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">14</div>
+    <div class="step-title">Confirm End-to-End Data Flow</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p></p><p>CHECKPOINT&nbsp; The pipe is RUNNING; ED_PIPELINE_LOGS grows; CDC task succeeds when stream data exists; enhanced rows increase for IPInfo-matched records.</p><p>This final verification step checks every major component of the pipeline.</p><p>The queries verify:</p><ol><li><p>Whether Snowpipe is running.</p></li><li><p>Whether raw pipeline rows are increasing.</p></li><li><p>Whether the stream currently has unprocessed data.</p></li><li><p>Whether enhanced records are increasing.</p></li><li><p>Whether the CDC task is executing successfully.</p></li></ol><p></p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT PARSE_JSON(SYSTEM$PIPE_STATUS(
+  &#039;AGS_GAME_AUDIENCE.RAW.PIPE_GET_NEW_FILES&#039;)) AS pipe_status;
+
+ SELECT COUNT(*) AS ed_pipeline_rows
+ FROM AGS_GAME_AUDIENCE.RAW.ED_PIPELINE_LOGS;
+
+ SELECT SYSTEM$STREAM_HAS_DATA(
+  &#039;AGS_GAME_AUDIENCE.RAW.ED_CDC_STREAM&#039;) AS pending_stream_data;
+
+ SELECT COUNT(*) AS enhanced_rows
+ FROM AGS_GAME_AUDIENCE.ENHANCED.LOGS_ENHANCED;
+
+ SELECT name,state,error_message
+ FROM TABLE(AGS_GAME_AUDIENCE.INFORMATION_SCHEMA.TASK_HISTORY(
+  TASK_NAME=&gt;&#039;CDC_LOAD_LOGS_ENHANCED&#039;,RESULT_LIMIT=&gt;20))
+ ORDER BY scheduled_time DESC;
+
+</div>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="output-section">
+  <div class="section-tag">🖥 Expected Output</div>
+  <h2 style="font-size: 1.3em; font-weight: 700; color: #0284c7; margin-bottom: 1em;">Output</h2>
+  <div class="rich-content" style="background: #f8fafc; border-radius: 8px; padding: 1em 1.5em; border: 1px solid #e5e7eb;"><p><span style="color: rgb(0, 0, 0);"><strong>Run the DORA Check</strong></span></p><p></p><p>The DORA grader verifies that <code>PIPE_GET_NEW_FILES</code> exists and is currently running.</p><p>The query retrieves the pipe status and checks the <code>executionState</code> property.</p><ul><li><p>When the state is <code>RUNNING</code>, the actual value becomes <code>1</code>.</p></li><li><p>The expected value is also <code>1</code>.</p></li><li><p>The <code>GRADER</code> function compares these values.</p></li></ul><p></p></div>
+  
+  <div class="code-label">⌨ Output Code</div>
+  <div class="code-block">
+    <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+    <div class="code-block-body">SELECT GRADER(step, (actual = expected), actual, expected, description)
+    	AS graded_results
+ FROM (
+ 	SELECT
+     	&#039;DNGW06&#039; AS step,
+     	(
+         	SELECT CASE
+             	WHEN pipe_status:executionState::TEXT = &#039;RUNNING&#039;
+             	THEN 1 ELSE 0
+         	END
+         	FROM (
+             	SELECT PARSE_JSON(SYSTEM$PIPE_STATUS(
+                     &#039;ags_game_audience.raw.PIPE_GET_NEW_FILES&#039;
+             	)) AS pipe_status
+         	)
+     	) AS actual,
+     	1 AS expected,
+     	&#039;Pipe exists and is RUNNING&#039; AS description
+ );
+
+</div>
+  </div>
+  
+  
+  <div class="step-image">
+    <div class="image-label">🖼 Output Image</div>
+    <img src="https://ik.imagekit.io/atominc/labdocs/modules/1796939799736_DNGW06_YogzJ_9AF.png" alt="Output illustration" />
+    
+  </div>
+  
+</div>
+
+
+</div>
+</body>
+</html>

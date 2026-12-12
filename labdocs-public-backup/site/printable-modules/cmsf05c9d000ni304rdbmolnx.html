@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Unstructured Data, Directory Tables, Joins, Catalog Views and Data Lakehouse</title>
+<style>
+@page {
+  size: A4;
+  margin: 20mm 18mm 20mm 18mm;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  color: #1a1a2e;
+  line-height: 1.6;
+  font-size: 11pt;
+}
+
+/* ── Sharp edges everywhere in the PDF ── */
+*, *::before, *::after {
+  border-radius: 0 !important;
+}
+
+/* ── Print overlay bar: visible on screen, hidden when printing ── */
+.print-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background: #0284c7;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  padding: 0.6em 1.5em;
+  font-size: 0.85em;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.print-bar button {
+  background: #fff;
+  color: #0284c7;
+  border: none;
+  border-radius: 6px;
+  padding: 0.4em 1.2em;
+  font-size: 0.85em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.print-bar button:hover { opacity: 0.85; }
+.print-bar .close-btn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.5);
+  padding: 0.3em 0.8em;
+  font-weight: 500;
+}
+
+@media print {
+  .print-bar { display: none !important; }
+  body { padding-top: 0 !important; }
+}
+
+.rich-content { line-height: 1.7; }
+.rich-content p { margin: 0.5em 0; }
+.rich-content h1 { font-size: 1.6em; margin: 0.8em 0 0.4em; font-weight: 700; }
+.rich-content h2 { font-size: 1.3em; margin: 0.6em 0 0.3em; font-weight: 600; }
+.rich-content h3 { font-size: 1.1em; margin: 0.5em 0 0.3em; font-weight: 600; }
+.rich-content ul, .rich-content ol { margin: 0.5em 0; padding-left: 1.5em; }
+.rich-content li { margin: 0.2em 0; }
+.rich-content blockquote { border-left: 3px solid #0284c7; margin: 0.8em 0; padding: 0.4em 1em; background: #0284c711; font-style: italic; }
+.rich-content code { background: #f1f3f5; padding: 0.15em 0.4em; border-radius: 0; font-size: 0.9em; font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace; }
+.rich-content pre { background: #282c34; color: #abb2bf; padding: 1em 1.25em; border-radius: 0; overflow-x: auto; margin: 0.8em 0; font-size: 0.85em; line-height: 1.5; }
+.rich-content pre code { background: transparent; padding: 0; color: inherit; }
+.rich-content a { color: #0284c7; text-decoration: underline; }
+.rich-content strong { font-weight: 700; }
+.rich-content em { font-style: italic; }
+.rich-content img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.5em 0; }
+.rich-content table { width: 100%; border-collapse: collapse; margin: 0.8em 0; }
+.rich-content th, .rich-content td { border: 1px solid #d1d5db; padding: 0.5em 0.75em; text-align: left; }
+.rich-content th { background: #f3f4f6; font-weight: 600; }
+
+.page { max-width: 100%; padding: 0; }
+body { padding-top: 3em; } /* room for the print bar */
+.cover { background: linear-gradient(135deg, #0284c718, #0284c708); border-radius: 12px; padding: 2em 2.5em; margin-bottom: 2em; border: 1px solid #0284c730; }
+.cover h1 { font-size: 1.8em; font-weight: 800; color: #0284c7; margin: 0 0 0.5em; }
+.cover .breadcrumb { display: flex; align-items: center; gap: 0.5em; font-size: 0.85em; color: #6b7280; margin-bottom: 0.8em; }
+.cover .breadcrumb span { background: #f3f4f6; padding: 0.2em 0.6em; border-radius: 4px; }
+.cover .breadcrumb .arrow { background: none; padding: 0; color: #9ca3af; }
+.section-tag { display: inline-flex; align-items: center; gap: 0.5em; background: #0284c715; border: 1px solid #0284c730; color: #6b7280; padding: 0.3em 0.8em; border-radius: 20px; font-size: 0.75em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1em; }
+.step-section { margin: 2em 0; page-break-inside: avoid; }
+.step-header { display: flex; align-items: center; gap: 0.8em; margin-bottom: 1em; }
+.step-number { display: inline-flex; align-items: center; justify-content: center; width: 2.2em; height: 2.2em; border-radius: 50%; background: #0284c7; color: #fff; font-weight: 700; font-size: 0.9em; flex-shrink: 0; }
+.step-title { font-size: 1.2em; font-weight: 700; color: #0284c7; }
+.step-body { background: #f8fafc; border-radius: 8px; padding: 1em 1.5em; border: 1px solid #e5e7eb; }
+.code-block { background: #282c34; border-radius: 8px; overflow: hidden; margin: 0.8em 0; page-break-inside: avoid; }
+.code-block-header { display: flex; align-items: center; justify-content: space-between; background: #1e222a; padding: 0.5em 1em; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.code-block-header .dots { display: flex; gap: 0.4em; }
+.code-block-header .dot { width: 0.75em; height: 0.75em; border-radius: 50%; }
+.code-block-header .dot-red { background: #ff5f56; }
+.code-block-header .dot-yellow { background: #ffbd2e; }
+.code-block-header .dot-green { background: #27c93f; }
+.code-block-header .lang-label { color: #abb2bf; font-size: 0.8em; margin-left: 1em; font-weight: 500; }
+.code-block-body { padding: 1em 1.25em; overflow-x: auto; font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace; font-size: 0.8em; line-height: 1.5; color: #abb2bf; white-space: pre-wrap; word-break: break-word; }
+.code-label { display: flex; align-items: center; gap: 0.5em; font-size: 0.8em; font-weight: 600; color: #6b7280; margin-bottom: 0.5em; }
+.step-image { margin: 1em 0; page-break-inside: avoid; }
+.step-image img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e5e7eb; }
+.step-image .caption { text-align: center; font-size: 0.8em; color: #6b7280; margin-top: 0.3em; }
+.image-label { display: flex; align-items: center; gap: 0.5em; font-size: 0.8em; font-weight: 600; color: #6b7280; margin-bottom: 0.5em; }
+.flow-section { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1em 1.5em; margin: 1em 0; }
+.flow-section h4 { font-size: 0.8em; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.8em; }
+.flow-diagram { display: flex; flex-direction: column; align-items: center; gap: 0.5em; }
+.flow-node { display: inline-flex; align-items: center; justify-content: center; padding: 0.5em 1.5em; border-radius: 8px; font-size: 0.85em; font-weight: 600; min-width: 6em; }
+.flow-node.start { background: #0284c7; color: #fff; border-radius: 20px; }
+.flow-node.end { background: #ef4444; color: #fff; border-radius: 20px; }
+.flow-node.process { background: #f3f4f6; color: #1a1a2e; border: 1px solid #d1d5db; }
+.flow-node.decision { background: #fef3c7; color: #92400e; border: 1px solid #fbbf24; }
+.flow-node.io { background: #dbeafe; color: #1e40af; border: 1px solid #3b82f6; }
+.flow-arrow { color: #9ca3af; font-size: 1.2em; }
+.output-section { margin: 2em 0; page-break-inside: avoid; }
+.explanation-section { margin: 1.5em 0; padding-left: 1.5em; border-left: 3px solid #0284c766; }
+</style>
+</head>
+<body>
+
+<!-- Print / Save-as-PDF overlay bar (hidden when printing) -->
+<div class="print-bar">
+  <span>Save as PDF:</span>
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <button class="close-btn" onclick="this.parentElement.remove(); document.body.style.paddingTop='0';">Close bar</button>
+</div>
+
+<div class="page">
+
+<div class="cover">
+  <div class="breadcrumb">
+    <span>Data Lake</span>
+    <span class="arrow">→</span>
+    <span>Data Lake 1</span>
+  </div>
+  <h1>Unstructured Data, Directory Tables, Joins, Catalog Views and Data Lakehouse</h1>
+  <div class="explanation-section"><div class="rich-content"><p><span style="color: rgb(0, 0, 0);"><strong>Module outcomes</strong></span></p><p><span style="color: rgb(0, 0, 0);"><strong>Prerequisites and working context</strong></span></p><table style="width: 593px;"><colgroup><col style="width: 276px;"><col style="width: 317px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="276" style="background-color: rgb(217, 234, 247);"><p><span style="color: rgb(0, 0, 0);">Item</span></p></td><td colspan="1" rowspan="1" colwidth="317" style="background-color: rgb(217, 234, 247);"><p><span style="color: rgb(0, 0, 0);">Required value</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="276"><p><span style="color: rgb(0, 0, 0);">Role</span></p></td><td colspan="1" rowspan="1" colwidth="317"><p><span style="color: rgb(0, 0, 0);">SYSADMIN</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="276"><p><span style="color: rgb(0, 0, 0);">Database</span></p></td><td colspan="1" rowspan="1" colwidth="317"><p><span style="color: rgb(0, 0, 0);">ZENAS_ATHLEISURE_DB</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="276"><p><span style="color: rgb(0, 0, 0);">Schema</span></p></td><td colspan="1" rowspan="1" colwidth="317"><p><span style="color: rgb(0, 0, 0);">PRODUCTS</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="276"><p><span style="color: rgb(0, 0, 0);">Internal stage</span></p></td><td colspan="1" rowspan="1" colwidth="317"><p><span style="color: rgb(0, 0, 0);">SWEATSUITS with Directory Table enabled</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="276"><p><span style="color: rgb(0, 0, 0);">Existing views</span></p></td><td colspan="1" rowspan="1" colwidth="317"><p><span style="color: rgb(0, 0, 0);">SWEATBAND_COORDINATION, SWEATBAND_PRODUCT_LINE, SWEATSUIT_SIZES</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="276"><p><span style="color: rgb(0, 0, 0);">Expected prerequisite row counts</span></p></td><td colspan="1" rowspan="1" colwidth="317"><p><span style="color: rgb(0, 0, 0);">10, 10 and 18</span></p></td></tr></tbody></table><p></p></div></div>
+</div>
+
+
+<div style="margin: 2em 0; page-break-inside: avoid;">
+  <div class="section-tag">📋 Overview &amp; Flow</div>
+  <div class="rich-content"><p> </p></div>
+  
+  <div class="flow-section">
+    <h4>Flow Diagram</h4>
+    <div class="flow-diagram">
+      <div class="flow-node process">Verify the prerequisite views</div><div class="flow-arrow">↓</div><div class="flow-node decision">Understand why image files behave differently</div><div class="flow-arrow">↓</div><div class="flow-node process">Explore built-in staged-file metadata columns</div><div class="flow-arrow">↓</div><div class="flow-node process">Query the Directory Table</div><div class="flow-arrow">↓</div><div class="flow-node process">Apply functions to Directory Table columns</div><div class="flow-arrow">↓</div><div class="flow-node process">Join the Directory Table with an internal product table</div><div class="flow-arrow">↓</div><div class="flow-node io">Insert all 10 product records</div><div class="flow-arrow">↓</div><div class="flow-node process">Join on the common filename</div><div class="flow-arrow">↓</div><div class="flow-node process">Create the PRODUCT_LIST view</div><div class="flow-arrow">↓</div><div class="flow-node end">Create all product-size combinations with a CROSS JOIN</div>
+    </div>
+  </div>
+  
+</div>
+
+
+<div class="section-tag">📝 Lab Procedure</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">1</div>
+    <div class="step-title">Verify the prerequisite views</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p><span style="color: rgb(0, 0, 0);">1. &nbsp; &nbsp; &nbsp; Open Projects &gt; Worksheets and create or open a SQL worksheet.</span></p><p><span style="color: rgb(0, 0, 0);">2. &nbsp; &nbsp; &nbsp; Set the role, database and schema using the context SQL Below.</span></p><p><span style="color: rgb(0, 0, 0);">3. &nbsp; &nbsp; &nbsp; Run each verification query separately.</span></p><p><span style="color: rgb(0, 0, 0);">4. &nbsp; &nbsp; &nbsp; Confirm the exact row counts before continuing.</span></p><table style="width: 594px;"><colgroup><col style="width: 594px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="594" style="background-color: rgb(226, 240, 217);"><p><span style="color: rgb(0, 0, 0);"><strong>Expected result<br></strong>SWEATBAND_COORDINATION returns 10 rows, SWEATBAND_PRODUCT_LINE returns 10 rows, and SWEATSUIT_SIZES returns 18 rows.</span></p></td></tr></tbody></table><p></p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT PRODUCT_CODE, HAS_MATCHING_SWEATSUIT
+ FROM ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATBAND_COORDINATION;
+
+ SELECT PRODUCT_CODE, HEADBAND_DESCRIPTION, WRISTBAND_DESCRIPTION
+ FROM ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATBAND_PRODUCT_LINE;
+
+ SELECT SIZES_AVAILABLE
+ FROM ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATSUIT_SIZES;</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788608889270_Verify_the_prerequisite_views_yRFpQUAVB.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">2</div>
+    <div class="step-title">Understand why image files behave differently</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p><span style="color: rgb(0, 0, 0);">The PRODUCT_METADATA stage contained structured text files. The SWEATSUITS stage contains PNG images, which are binary, unstructured files. Snowflake cannot interpret their bytes as delimited text columns.</span></p><p><span style="color: rgb(0, 0, 0);">5. &nbsp; &nbsp; &nbsp; List the files in the stage.</span></p><p><span style="color: rgb(0, 0, 0);">6. &nbsp; &nbsp; &nbsp; Try the familiar SELECT $1 pattern.</span></p><p><span style="color: rgb(0, 0, 0);">7. &nbsp; &nbsp; &nbsp; Observe the UTF-8 parsing error.</span></p><p><span style="color: rgb(0, 0, 0);">8. &nbsp; &nbsp; &nbsp; Do not create a file format for PNG files. File formats support CSV, JSON, XML, PARQUET, ORC and AVRO, not PNG/JPG/PDF.</span></p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">LIST @ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATSUITS;
+
+ -- Demonstration only: this is expected to fail for PNG content.
+ SELECT $1
+ FROM @ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATSUITS;</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788609053253_Understand_why_image_files_behave_differently_sSZpgy6wt.png" alt="Step illustration" />
+      
+    </div><div class="rich-content"><table style="width: 594px;"><colgroup><col style="width: 594px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="594" style="background-color: rgb(252, 228, 214);"><p><span style="color: rgb(0, 0, 0);"><strong>Why the error occurs<br></strong>Snowflake attempts to decode the binary PNG bytes as text and encounters invalid UTF-8 characters. This confirms that the SELECT $1 method is the wrong tool for image contents.</span></p></td></tr></tbody></table><p></p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">3</div>
+    <div class="step-title">Explore built-in staged-file metadata columns</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p><span style="color: rgb(0, 0, 0);">9. &nbsp; &nbsp; &nbsp; Query one image file using METADATA$FILENAME and METADATA$FILE_ROW_NUMBER.</span></p><p><span style="color: rgb(0, 0, 0);">10. &nbsp; Observe that Snowflake can expose metadata even though it cannot parse the image body as text.</span></p><p><span style="color: rgb(0, 0, 0);">11. &nbsp; Create a grouped query that resembles a file inventory.</span></p></div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788609106747_Explore_built-in_staged-file_metadata_columns_kq8_Ye8-O.png" alt="Step illustration" />
+      
+    </div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT METADATA$FILENAME,
+    	METADATA$FILE_ROW_NUMBER
+ FROM @ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATSUITS/purple_sweatsuit.png;
+SELECT METADATA$FILENAME AS FILE_NAME,
+    	MAX(METADATA$FILE_ROW_NUMBER) AS APPROXIMATE_BINARY_ROWS
+ FROM @ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATSUITS
+ GROUP BY METADATA$FILENAME
+ ORDER BY FILE_NAME;</div>
+    </div><div class="rich-content"><table style="width: 594px;"><colgroup><col style="width: 594px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="594" style="background-color: rgb(255, 242, 204);"><p><span style="color: rgb(0, 0, 0);"><strong>Interpretation<br></strong>For binary files, FILE_ROW_NUMBER is not a business row count. It can still provide a comparative measure during exploration, but Directory Tables are the preferred solution for a clean file inventory.</span></p></td></tr></tbody></table><p></p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">4</div>
+    <div class="step-title">Query the Directory Table</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p><span style="color: rgb(0, 0, 0);">12. &nbsp; Confirm that the SWEATSUITS stage was created with Directory Table enabled.</span></p><p><span style="color: rgb(0, 0, 0);">13. &nbsp; Run DIRECTORY(@stage) to return one metadata row per staged file.</span></p><p><span style="color: rgb(0, 0, 0);">14. &nbsp; Review RELATIVE_PATH, SIZE, LAST_MODIFIED, MD5 and FILE_URL.</span></p><table style="width: 594px;"><colgroup><col style="width: 594px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="594" style="background-color: rgb(226, 240, 217);"><p><span style="color: rgb(0, 0, 0);"><strong>Expected result<br></strong>One row per image file. The output should list the 10 PNG files and their metadata.</span></p></td></tr></tbody></table><p></p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT *
+ FROM DIRECTORY(@ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATSUITS);</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788609144024_Query_the_Directory_Table_Chwdl717F.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">5</div>
+    <div class="step-title">Apply functions to Directory Table columns</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p><span style="color: rgb(0, 0, 0);">Transform the technical filename into a readable product name. Snowflake allows an alias created earlier in the SELECT list to be reused by a later expression in the same SELECT.</span></p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT REPLACE(RELATIVE_PATH, &#039;_&#039;, &#039; &#039;) AS NO_UNDERSCORES_FILENAME,
+    	REPLACE(NO_UNDERSCORES_FILENAME, &#039;.png&#039;) AS JUST_WORDS_FILENAME,
+    	INITCAP(JUST_WORDS_FILENAME) AS PRODUCT_NAME
+ FROM DIRECTORY(@ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATSUITS);</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788609311478_Apply_functions_to_Directory_Table_columns_ideGYXWnP.png" alt="Step illustration" />
+      
+    </div><div class="rich-content"><table style="width: 594px;"><colgroup><col style="width: 594px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="594" style="background-color: rgb(226, 240, 217);"><p><span style="color: rgb(0, 0, 0);"><strong>Expected result<br> </strong>Examples: purple_sweatsuit.png becomes Purple Sweatsuit; royal_blue_sweatsuit.png becomes Royal Blue Sweatsuit.</span></p></td></tr></tbody></table><p></p></div>
+    <div class="code-label">⌨ Nest the three transformations into one expression</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT INITCAP(
+        	REPLACE(
+            	REPLACE(RELATIVE_PATH, &#039;_&#039;, &#039; &#039;),
+            	&#039;.png&#039;,
+            	&#039;&#039;
+        	)
+    	) AS PRODUCT_NAME,
+    	RELATIVE_PATH,
+    	FILE_URL
+ FROM DIRECTORY(@ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATSUITS);</div>
+    </div><div class="rich-content"><table style="width: 594px;"><colgroup><col style="width: 594px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="594" style="background-color: rgb(255, 242, 204);"><p><span style="color: rgb(0, 0, 0);"><strong>Build safely<br></strong>Add and test one function at a time. Keep the last working query before nesting another function.</span></p></td></tr></tbody></table><p></p></div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788609329133_2-Apply_functions_to_Directory_Table_columns-2_G4QOptdr5.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">6</div>
+    <div class="step-title">Join the Directory Table with an internal product table</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Create the internal SWEATSUITS table</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">CREATE OR REPLACE TABLE ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATSUITS
+ (
+ 	COLOR_OR_STYLE VARCHAR(25),
+ 	FILE_NAME  	VARCHAR(50),
+ 	PRICE      	NUMBER(5,2)
+ );
+
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788609352254_Join_the_Directory_Table_with_an_internal_product_table_98yI1LwBy.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">7</div>
+    <div class="step-title">Insert all 10 product records</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">INSERT INTO ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATSUITS
+ 	(COLOR_OR_STYLE, FILE_NAME, PRICE)
+ VALUES
+ 	(&#039;Burgundy&#039;,  	&#039;burgundy_sweatsuit.png&#039;,  	65),
+ 	(&#039;Charcoal Grey&#039;, &#039;charcoal_grey_sweatsuit.png&#039;, 65),
+ 	(&#039;Forest Green&#039;,  &#039;forest_green_sweatsuit.png&#039;,  64),
+ 	(&#039;Navy Blue&#039;, 	&#039;navy_blue_sweatsuit.png&#039;, 	65),
+ 	(&#039;Orange&#039;,    	&#039;orange_sweatsuit.png&#039;,    	65),
+ 	(&#039;Pink&#039;,      	&#039;pink_sweatsuit.png&#039;,      	63),
+ 	(&#039;Purple&#039;,    	&#039;purple_sweatsuit.png&#039;,    	64),
+ 	(&#039;Red&#039;,       	&#039;red_sweatsuit.png&#039;,       	68),
+ 	(&#039;Royal Blue&#039;,	&#039;royal_blue_sweatsuit.png&#039;,	65),
+ 	(&#039;Yellow&#039;,    	&#039;yellow_sweatsuit.png&#039;,    	67);
+SELECT *
+ FROM ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATSUITS
+ ORDER BY COLOR_OR_STYLE;
+
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788609416921_Insert_all_10_product_records_jaE4ZJwoA.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">8</div>
+    <div class="step-title">Join on the common filename</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p><span style="color: rgb(0, 0, 0);">The Directory Table column RELATIVE_PATH contains values such as purple_sweatsuit.png. The internal table column FILE_NAME contains the same filename. Use those columns as the join condition.</span></p><p><br></p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT d.RELATIVE_PATH,
+    	d.FILE_URL,
+    	s.COLOR_OR_STYLE,
+    	s.FILE_NAME,
+    	s.PRICE
+ FROM DIRECTORY(@ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATSUITS) d
+ JOIN ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATSUITS s
+   ON d.RELATIVE_PATH = s.FILE_NAME
+ ORDER BY s.COLOR_OR_STYLE;</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788609458783_Join_on_the_common_filename_a8iOUi4yI.png" alt="Step illustration" />
+      
+    </div><div class="rich-content"><table style="width: 594px;"><colgroup><col style="width: 594px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="594" style="background-color: rgb(226, 240, 217);"><p><span style="color: rgb(0, 0, 0);"><strong>Expected result<br></strong>10 joined rows. Each row combines image metadata with the product color/style and price.</span></p></td></tr></tbody></table><p></p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">9</div>
+    <div class="step-title">Create the PRODUCT_LIST view</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">CREATE OR REPLACE VIEW ZENAS_ATHLEISURE_DB.PRODUCTS.PRODUCT_LIST AS
+ SELECT INITCAP(
+        	REPLACE(
+            	REPLACE(d.RELATIVE_PATH, &#039;_&#039;, &#039; &#039;),
+            	&#039;.png&#039;,
+            	&#039;&#039;
+        	)
+    	) AS PRODUCT_NAME,
+    	s.FILE_NAME,
+    	s.COLOR_OR_STYLE,
+    	s.PRICE,
+    	d.FILE_URL
+ FROM DIRECTORY(@ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATSUITS) d
+ JOIN ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATSUITS s
+   ON d.RELATIVE_PATH = s.FILE_NAME;
+SELECT *
+ FROM ZENAS_ATHLEISURE_DB.PRODUCTS.PRODUCT_LIST
+ ORDER BY COLOR_OR_STYLE;
+
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788609497463_Create_the_PRODUCT_LIST_view__rCSoBjJex.png" alt="Step illustration" />
+      
+    </div><div class="rich-content"><table style="width: 594px;"><colgroup><col style="width: 594px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="594" style="background-color: rgb(226, 240, 217);"><p><span style="color: rgb(0, 0, 0);"><strong>Expected result<br></strong>PRODUCT_LIST returns 10 rows with PRODUCT_NAME, FILE_NAME, COLOR_OR_STYLE, PRICE and FILE_URL.</span></p></td></tr></tbody></table><p></p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">10</div>
+    <div class="step-title">Create all product-size combinations with a CROSS JOIN</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Step 1 - Verify each input view</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT COUNT(*) AS PRODUCT_COUNT
+ FROM ZENAS_ATHLEISURE_DB.PRODUCTS.PRODUCT_LIST;
+
+ SELECT COUNT(*) AS SIZE_COUNT
+ FROM ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATSUIT_SIZES;</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788609557840_Step_1_-_Verify_each_input_view_eaSUh_Bru.png" alt="Step illustration" />
+      
+    </div>
+    <div class="code-label">⌨ Step 2 - Preview the Cartesian product</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT p.PRODUCT_NAME,
+    	p.FILE_NAME,
+    	p.COLOR_OR_STYLE,
+    	p.PRICE,
+    	p.FILE_URL,
+    	s.SIZES_AVAILABLE
+ FROM ZENAS_ATHLEISURE_DB.PRODUCTS.PRODUCT_LIST p
+ CROSS JOIN ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATSUIT_SIZES s;</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788609567374_Step_2_-_Preview_the_Cartesian_product_5xzDhg0la.png" alt="Step illustration" />
+      
+    </div>
+    <div class="code-label">⌨ Step 3 - Create the CATALOG view</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">CREATE OR REPLACE VIEW ZENAS_ATHLEISURE_DB.PRODUCTS.CATALOG AS
+ SELECT p.PRODUCT_NAME,
+    	p.FILE_NAME,
+    	p.COLOR_OR_STYLE,
+    	p.PRICE,
+    	p.FILE_URL,
+    	s.SIZES_AVAILABLE
+ FROM ZENAS_ATHLEISURE_DB.PRODUCTS.PRODUCT_LIST p
+ CROSS JOIN ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATSUIT_SIZES s;
+SELECT COUNT(*) AS CATALOG_ROW_COUNT
+ FROM ZENAS_ATHLEISURE_DB.PRODUCTS.CATALOG;</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788609578082_Step_3_-_Create_the_CATALOG_view_dAl1jxsmB.png" alt="Step illustration" />
+      
+    </div><div class="rich-content"><table style="width: 594px;"><colgroup><col style="width: 594px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="594" style="background-color: rgb(226, 240, 217);"><p><span style="color: rgb(0, 0, 0);"><strong>Expected result<br></strong>CATALOG_ROW_COUNT = 180.</span></p></td></tr></tbody></table><p></p></div>
+  </div>
+</div>
+
+
+
+<div class="output-section">
+  <div class="section-tag">🖥 Expected Output</div>
+  <h2 style="font-size: 1.3em; font-weight: 700; color: #0284c7; margin-bottom: 1em;">Output</h2>
+  <div class="rich-content" style="background: #f8fafc; border-radius: 8px; padding: 1em 1.5em; border: 1px solid #e5e7eb;"><p><span style="color: rgb(255, 255, 255);"><strong><mark data-color="#434343" style="background-color: rgb(67, 67, 67); color: inherit;">DORA DLKW03</mark></strong></span></p><p><span style="color: rgb(0, 0, 0);"><strong>Cross-joined view exists</strong></span></p></div>
+  
+  <div class="code-label">⌨ Output Code</div>
+  <div class="code-block">
+    <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+    <div class="code-block-body">SELECT GRADER(step, (actual = expected), actual, expected, description) AS GRADED_RESULTS
+ FROM
+ (
+ 	SELECT &#039;DLKW03&#039; AS STEP,
+        	(SELECT COUNT(*)
+         	FROM ZENAS_ATHLEISURE_DB.PRODUCTS.CATALOG) AS ACTUAL,
+        	180 AS EXPECTED,
+        	&#039;Cross-joined view exists&#039; AS DESCRIPTION
+ );</div>
+  </div>
+  
+  
+  <div class="step-image">
+    <div class="image-label">🖼 Output Image</div>
+    <img src="https://ik.imagekit.io/atominc/labdocs/modules/1788609594981_DLKW03_FLJ55sM80v.png" alt="Output illustration" />
+    
+  </div>
+  
+</div>
+
+
+</div>
+</body>
+</html>

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Querying Stage Files [From Stage Files to Clean Views]</title>
+<style>
+@page {
+  size: A4;
+  margin: 20mm 18mm 20mm 18mm;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  color: #1a1a2e;
+  line-height: 1.6;
+  font-size: 11pt;
+}
+
+/* ── Sharp edges everywhere in the PDF ── */
+*, *::before, *::after {
+  border-radius: 0 !important;
+}
+
+/* ── Print overlay bar: visible on screen, hidden when printing ── */
+.print-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background: #0284c7;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  padding: 0.6em 1.5em;
+  font-size: 0.85em;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.print-bar button {
+  background: #fff;
+  color: #0284c7;
+  border: none;
+  border-radius: 6px;
+  padding: 0.4em 1.2em;
+  font-size: 0.85em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.print-bar button:hover { opacity: 0.85; }
+.print-bar .close-btn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.5);
+  padding: 0.3em 0.8em;
+  font-weight: 500;
+}
+
+@media print {
+  .print-bar { display: none !important; }
+  body { padding-top: 0 !important; }
+}
+
+.rich-content { line-height: 1.7; }
+.rich-content p { margin: 0.5em 0; }
+.rich-content h1 { font-size: 1.6em; margin: 0.8em 0 0.4em; font-weight: 700; }
+.rich-content h2 { font-size: 1.3em; margin: 0.6em 0 0.3em; font-weight: 600; }
+.rich-content h3 { font-size: 1.1em; margin: 0.5em 0 0.3em; font-weight: 600; }
+.rich-content ul, .rich-content ol { margin: 0.5em 0; padding-left: 1.5em; }
+.rich-content li { margin: 0.2em 0; }
+.rich-content blockquote { border-left: 3px solid #0284c7; margin: 0.8em 0; padding: 0.4em 1em; background: #0284c711; font-style: italic; }
+.rich-content code { background: #f1f3f5; padding: 0.15em 0.4em; border-radius: 0; font-size: 0.9em; font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace; }
+.rich-content pre { background: #282c34; color: #abb2bf; padding: 1em 1.25em; border-radius: 0; overflow-x: auto; margin: 0.8em 0; font-size: 0.85em; line-height: 1.5; }
+.rich-content pre code { background: transparent; padding: 0; color: inherit; }
+.rich-content a { color: #0284c7; text-decoration: underline; }
+.rich-content strong { font-weight: 700; }
+.rich-content em { font-style: italic; }
+.rich-content img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.5em 0; }
+.rich-content table { width: 100%; border-collapse: collapse; margin: 0.8em 0; }
+.rich-content th, .rich-content td { border: 1px solid #d1d5db; padding: 0.5em 0.75em; text-align: left; }
+.rich-content th { background: #f3f4f6; font-weight: 600; }
+
+.page { max-width: 100%; padding: 0; }
+body { padding-top: 3em; } /* room for the print bar */
+.cover { background: linear-gradient(135deg, #0284c718, #0284c708); border-radius: 12px; padding: 2em 2.5em; margin-bottom: 2em; border: 1px solid #0284c730; }
+.cover h1 { font-size: 1.8em; font-weight: 800; color: #0284c7; margin: 0 0 0.5em; }
+.cover .breadcrumb { display: flex; align-items: center; gap: 0.5em; font-size: 0.85em; color: #6b7280; margin-bottom: 0.8em; }
+.cover .breadcrumb span { background: #f3f4f6; padding: 0.2em 0.6em; border-radius: 4px; }
+.cover .breadcrumb .arrow { background: none; padding: 0; color: #9ca3af; }
+.section-tag { display: inline-flex; align-items: center; gap: 0.5em; background: #0284c715; border: 1px solid #0284c730; color: #6b7280; padding: 0.3em 0.8em; border-radius: 20px; font-size: 0.75em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1em; }
+.step-section { margin: 2em 0; page-break-inside: avoid; }
+.step-header { display: flex; align-items: center; gap: 0.8em; margin-bottom: 1em; }
+.step-number { display: inline-flex; align-items: center; justify-content: center; width: 2.2em; height: 2.2em; border-radius: 50%; background: #0284c7; color: #fff; font-weight: 700; font-size: 0.9em; flex-shrink: 0; }
+.step-title { font-size: 1.2em; font-weight: 700; color: #0284c7; }
+.step-body { background: #f8fafc; border-radius: 8px; padding: 1em 1.5em; border: 1px solid #e5e7eb; }
+.code-block { background: #282c34; border-radius: 8px; overflow: hidden; margin: 0.8em 0; page-break-inside: avoid; }
+.code-block-header { display: flex; align-items: center; justify-content: space-between; background: #1e222a; padding: 0.5em 1em; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.code-block-header .dots { display: flex; gap: 0.4em; }
+.code-block-header .dot { width: 0.75em; height: 0.75em; border-radius: 50%; }
+.code-block-header .dot-red { background: #ff5f56; }
+.code-block-header .dot-yellow { background: #ffbd2e; }
+.code-block-header .dot-green { background: #27c93f; }
+.code-block-header .lang-label { color: #abb2bf; font-size: 0.8em; margin-left: 1em; font-weight: 500; }
+.code-block-body { padding: 1em 1.25em; overflow-x: auto; font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace; font-size: 0.8em; line-height: 1.5; color: #abb2bf; white-space: pre-wrap; word-break: break-word; }
+.code-label { display: flex; align-items: center; gap: 0.5em; font-size: 0.8em; font-weight: 600; color: #6b7280; margin-bottom: 0.5em; }
+.step-image { margin: 1em 0; page-break-inside: avoid; }
+.step-image img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e5e7eb; }
+.step-image .caption { text-align: center; font-size: 0.8em; color: #6b7280; margin-top: 0.3em; }
+.image-label { display: flex; align-items: center; gap: 0.5em; font-size: 0.8em; font-weight: 600; color: #6b7280; margin-bottom: 0.5em; }
+.flow-section { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1em 1.5em; margin: 1em 0; }
+.flow-section h4 { font-size: 0.8em; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.8em; }
+.flow-diagram { display: flex; flex-direction: column; align-items: center; gap: 0.5em; }
+.flow-node { display: inline-flex; align-items: center; justify-content: center; padding: 0.5em 1.5em; border-radius: 8px; font-size: 0.85em; font-weight: 600; min-width: 6em; }
+.flow-node.start { background: #0284c7; color: #fff; border-radius: 20px; }
+.flow-node.end { background: #ef4444; color: #fff; border-radius: 20px; }
+.flow-node.process { background: #f3f4f6; color: #1a1a2e; border: 1px solid #d1d5db; }
+.flow-node.decision { background: #fef3c7; color: #92400e; border: 1px solid #fbbf24; }
+.flow-node.io { background: #dbeafe; color: #1e40af; border: 1px solid #3b82f6; }
+.flow-arrow { color: #9ca3af; font-size: 1.2em; }
+.output-section { margin: 2em 0; page-break-inside: avoid; }
+.explanation-section { margin: 1.5em 0; padding-left: 1.5em; border-left: 3px solid #0284c766; }
+</style>
+</head>
+<body>
+
+<!-- Print / Save-as-PDF overlay bar (hidden when printing) -->
+<div class="print-bar">
+  <span>Save as PDF:</span>
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <button class="close-btn" onclick="this.parentElement.remove(); document.body.style.paddingTop='0';">Close bar</button>
+</div>
+
+<div class="page">
+
+<div class="cover">
+  <div class="breadcrumb">
+    <span>Data Lake</span>
+    <span class="arrow">→</span>
+    <span>Data Lake 1</span>
+  </div>
+  <h1>Querying Stage Files [From Stage Files to Clean Views]</h1>
+  <div class="explanation-section"><div class="rich-content"><h2>Introduction</h2><p>In this exercise, we will learn how to work directly with files stored in a Snowflake internal stage without first loading the data into tables. Using the <code>PRODUCT_METADATA</code> stage, we will inspect staged files, query their contents, identify the correct field and record delimiters, and create appropriate Snowflake file formats.</p><p>We will then clean unwanted CRLF characters and empty records before creating reusable views that present the staged data in a clean, structured, and business-friendly format. Finally, verification queries and the DORA <code>DLKW02</code> check will be used to confirm that the staged data has been parsed and cleaned correctly.</p></div></div>
+</div>
+
+
+<div style="margin: 2em 0; page-break-inside: avoid;">
+  <div class="section-tag">📋 Overview &amp; Flow</div>
+  <div class="rich-content"><table style="width: 594px;"><colgroup><col style="width: 594px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="594" style="background-color: rgb(217, 234, 247);"><p><span style="color: rgb(0, 0, 0);"><strong>Manual goal: </strong>Complete the entire module without returning to the Snowflake lesson. All SQL is provided in execution order, with expected results and recovery steps.</span></p></td></tr></tbody></table><p></p></div>
+  
+  <div class="flow-section">
+    <h4>Flow Diagram</h4>
+    <div class="flow-diagram">
+      <div class="flow-node start">Lab Setup and Object Checklist</div><div class="flow-arrow">↓</div><div class="flow-node decision">Inspecting an Internal Stage</div><div class="flow-arrow">↓</div><div class="flow-node process">Querying All Files and One File</div><div class="flow-arrow">↓</div><div class="flow-node process">Why the Raw Output Looks Strange</div><div class="flow-arrow">↓</div><div class="flow-node decision">Exploratory File Formats 1, 2 and 3</div><div class="flow-arrow">↓</div><div class="flow-node process">Repurpose File Format 1 for Sizes</div><div class="flow-arrow">↓</div><div class="flow-node process">Repurpose File Format 2 for Product Line</div><div class="flow-arrow">↓</div><div class="flow-node process">Remove CRLF and Empty Rows</div><div class="flow-arrow">↓</div><div class="flow-node process">Create Three Reusable Views</div><div class="flow-arrow">↓</div><div class="flow-node end">Final Verification and DORA DLKW02</div>
+    </div>
+  </div>
+  
+</div>
+
+
+<div class="section-tag">📝 Lab Procedure</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">1</div>
+    <div class="step-title">Lab Setup and Object Checklist</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p><span style="color: rgb(0, 0, 0);">This module works with three text files already uploaded to the internal stage PRODUCT_METADATA. The files are queried directly from the stage. They are not loaded into Snowflake tables.</span></p><table style="width: 592px;"><colgroup><col style="width: 278px;"><col style="width: 314px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="278" style="background-color: rgb(31, 78, 121);"><p><span style="color: rgb(255, 255, 255);"><strong>Requirement</strong></span></p></td><td colspan="1" rowspan="1" colwidth="314" style="background-color: rgb(31, 78, 121);"><p><span style="color: rgb(255, 255, 255);"><strong>Required value</strong></span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="278"><p><span style="color: rgb(0, 0, 0);">Role</span></p></td><td colspan="1" rowspan="1" colwidth="314"><p><span style="color: rgb(0, 0, 0);">SYSADMIN</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="278"><p><span style="color: rgb(0, 0, 0);">Database</span></p></td><td colspan="1" rowspan="1" colwidth="314"><p><span style="color: rgb(0, 0, 0);">ZENAS_ATHLEISURE_DB</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="278"><p><span style="color: rgb(0, 0, 0);">Schema</span></p></td><td colspan="1" rowspan="1" colwidth="314"><p><span style="color: rgb(0, 0, 0);">PRODUCTS</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="278"><p><span style="color: rgb(0, 0, 0);">Stage</span></p></td><td colspan="1" rowspan="1" colwidth="314"><p><span style="color: rgb(0, 0, 0);">PRODUCT_METADATA</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="278"><p><span style="color: rgb(0, 0, 0);">Files</span></p></td><td colspan="1" rowspan="1" colwidth="314"><p><span style="color: rgb(0, 0, 0);">product_coordination_suggestions.txt, sweatsuit_sizes.txt, swt_product_line.txt</span></p></td></tr></tbody></table><p><strong>Purpose:</strong><br>To establish the correct role, database, schema, and warehouse before querying staged files.</p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">USE ROLE SYSADMIN;
+ USE DATABASE ZENAS_ATHLEISURE_DB;
+ USE SCHEMA PRODUCTS;
+ USE WAREHOUSE COMPUTE_WH;
+
+</div>
+    </div><div class="rich-content"><p>This code establishes the Snowflake environment required for the exercise. It activates the <code>SYSADMIN</code> role, selects the <code>ZENAS_ATHLEISURE_DB</code> database and <code>PRODUCTS</code> schema, and activates the <code>COMPUTE_WH</code> warehouse.</p><p>The exercise works with three text files already stored in the <code>PRODUCT_METADATA</code> internal stage. These files are queried directly from the stage rather than being loaded into Snowflake tables.</p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">2</div>
+    <div class="step-title">Inspect the PRODUCT_METADATA Stage</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p>The <code>LIST</code> command displays information about the files currently available in the <code>PRODUCT_METADATA</code> stage. It returns one row for each staged file and allows us to verify that the required files are available before attempting to query them.</p><p>Importantly, <code>LIST</code> displays <strong>file metadata</strong> rather than reading the actual contents of the files.</p><p><strong>Purpose:</strong><br>To confirm that the required source files exist in the internal stage.<br></p></div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788606556234_Inspect_the_PRODUCT_METADATA_Stage_Hj8234i0W.png" alt="Step illustration" />
+      
+    </div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">LIST @ZENAS_ATHLEISURE_DB.PRODUCTS.PRODUCT_METADATA; </div>
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">3</div>
+    <div class="step-title">Query One File at a Time</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p>This query directly reads the <code>product_coordination_suggestions.txt</code> file from the internal stage.</p><p>By adding the exact filename after the stage name, we isolate a single file for investigation. <code>$1</code> represents the first field returned from the staged file. This allows us to inspect how Snowflake initially interprets the file before defining a custom file format.</p><p><strong>Purpose:</strong><br>To examine the raw content of an individual staged file and understand how Snowflake interprets it.</p></div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788606566703_Query_One_File_at_a_Time_jyPvLK7MI.png" alt="Step illustration" />
+      
+    </div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT $1
+ FROM @PRODUCT_METADATA/product_coordination_suggestions.txt;</div>
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">4</div>
+    <div class="step-title">Why the Raw Output Looks Strange</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><ol><li><p><span style="color: rgb(0, 0, 0);">Without an explicit file format, Snowflake assumes a common CSV-style structure.</span></p></li><li><p><span style="color: rgb(0, 0, 0);">The default field delimiter is a comma.</span></p></li><li><p><span style="color: rgb(0, 0, 0);">The default record delimiter is a conventional line ending.</span></p></li><li><p><span style="color: rgb(0, 0, 0);">This file uses unusual delimiters, so Snowflake initially returns one long value.</span><br></p></li></ol><table style="width: 594px;"><colgroup><col style="width: 594px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="594" style="background-color: rgb(234, 242, 248);"><p><span style="color: rgb(0, 0, 0);"><strong>Engineering habit: </strong>Inspect unknown files in a text editor. Do not use Excel or Google Sheets because they may interpret or alter delimiters automatically.</span></p></td></tr></tbody></table><p></p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">5</div>
+    <div class="step-title">File Format Experiment 1: Caret as Record Delimiter</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p>This code creates <code>ZMD_FILE_FORMAT_1</code> as a CSV file format and treats the caret character (<code>^</code>) as the <strong>record delimiter</strong>.</p><p>The file is then queried using this format to test whether the caret correctly separates individual records. This is an exploratory step used to understand the structure of the source file.</p><p><strong>Purpose:</strong><br>To test the theory that the caret character separates rows in the product coordination file.</p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">CREATE OR REPLACE FILE FORMAT ZMD_FILE_FORMAT_1
+ TYPE = CSV
+ RECORD_DELIMITER = &#039;^&#039;;
+
+ SELECT $1
+ FROM @PRODUCT_METADATA/product_coordination_suggestions.txt
+ (FILE_FORMAT =&gt; ZMD_FILE_FORMAT_1);</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788606596886_File_Format_Experiment_1_Caret_as_Record_Delimiter_w94TkbCQB.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">6</div>
+    <div class="step-title">File Format Experiment 2: Caret as Field Delimiter</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p>This code creates another file format named <code>ZMD_FILE_FORMAT_2</code>. Instead of treating the caret as a record delimiter, it treats the caret as a <strong>field delimiter</strong>.</p><p>The query requests several fields using <code>$1</code>, <code>$2</code>, <code>$3</code>, and so on. This experiment helps determine whether the caret separates columns rather than rows.</p></div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788606606872_File_Format_Experiment_2_Caret_as_Field_Delimiter_9uaTLx767.png" alt="Step illustration" />
+      
+    </div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">CREATE OR REPLACE FILE FORMAT ZMD_FILE_FORMAT_2
+ TYPE = CSV
+ FIELD_DELIMITER = &#039;^&#039;;
+
+ SELECT $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11
+ FROM @PRODUCT_METADATA/product_coordination_suggestions.txt
+ (FILE_FORMAT =&gt; ZMD_FILE_FORMAT_2);</div>
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">7</div>
+    <div class="step-title">Create the Correct Product Coordination File Format</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">CREATE OR REPLACE FILE FORMAT ZMD_FILE_FORMAT_3
+ TYPE = CSV
+ FIELD_DELIMITER = &#039;=&#039;
+ RECORD_DELIMITER = &#039;^&#039;
+ TRIM_SPACE = TRUE;
+
+ SELECT $1, $2
+ FROM @PRODUCT_METADATA/product_coordination_suggestions.txt
+ (FILE_FORMAT =&gt; ZMD_FILE_FORMAT_3);
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788606618358_Create_the_Correct_Product_Coordination_File_Format_BCFaGwX6K.png" alt="Step illustration" />
+      
+    </div><div class="rich-content"><p>After testing the previous two theories, this code creates <code>ZMD_FILE_FORMAT_3</code> using the correct delimiter configuration.</p><p>The equals sign (<code>=</code>) is configured as the <strong>field delimiter</strong>, while the caret (<code>^</code>) is configured as the <strong>record delimiter</strong>. <code>TRIM_SPACE = TRUE</code> is also enabled to remove unnecessary surrounding spaces.</p><p>When the source file is queried using this format, the expected result is 10 rows with two fields: the first containing product codes and the second containing values such as <code>Yes</code>, <code>No</code>, or <code>Maybe</code>.</p><p></p><p></p><p><strong>Purpose:</strong><br>To correctly parse the product coordination file into rows and columns.</p></div><div class="rich-content"><table style="width: 594px;"><colgroup><col style="width: 594px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="594" style="background-color: rgb(234, 242, 248);"><p><span style="color: rgb(0, 0, 0);"><strong>Expected result: </strong>10 rows. $1 contains product codes. $2 contains Yes, No or Maybe.</span></p></td></tr></tbody></table><p><span style="color: rgb(0, 0, 0);">&nbsp;</span></p><table style="width: 593px;"><colgroup><col style="width: 142px;"><col style="width: 113px;"><col style="width: 113px;"><col style="width: 108px;"><col style="width: 117px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="142" style="background-color: rgb(31, 78, 121);"><p><span style="color: rgb(255, 255, 255);"><strong>Format</strong></span></p></td><td colspan="1" rowspan="1" colwidth="113" style="background-color: rgb(31, 78, 121);"><p><span style="color: rgb(255, 255, 255);"><strong>Field delimiter</strong></span></p></td><td colspan="1" rowspan="1" colwidth="113" style="background-color: rgb(31, 78, 121);"><p><span style="color: rgb(255, 255, 255);"><strong>Record delimiter</strong></span></p></td><td colspan="1" rowspan="1" colwidth="108" style="background-color: rgb(31, 78, 121);"><p><span style="color: rgb(255, 255, 255);"><strong>Shape</strong></span></p></td><td colspan="1" rowspan="1" colwidth="117" style="background-color: rgb(31, 78, 121);"><p><span style="color: rgb(255, 255, 255);"><strong>Decision</strong></span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="142"><p><span style="color: rgb(0, 0, 0);">ZMD_FILE_FORMAT_1</span></p></td><td colspan="1" rowspan="1" colwidth="113"><p><span style="color: rgb(0, 0, 0);">default</span></p></td><td colspan="1" rowspan="1" colwidth="113"><p><span style="color: rgb(0, 0, 0);">^</span></p></td><td colspan="1" rowspan="1" colwidth="108"><p><span style="color: rgb(0, 0, 0);">many rows, 1 field</span></p></td><td colspan="1" rowspan="1" colwidth="117"><p><span style="color: rgb(0, 0, 0);">exploratory</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="142"><p><span style="color: rgb(0, 0, 0);">ZMD_FILE_FORMAT_2</span></p></td><td colspan="1" rowspan="1" colwidth="113"><p><span style="color: rgb(0, 0, 0);">^</span></p></td><td colspan="1" rowspan="1" colwidth="113"><p><span style="color: rgb(0, 0, 0);">default</span></p></td><td colspan="1" rowspan="1" colwidth="108"><p><span style="color: rgb(0, 0, 0);">1 row, many fields</span></p></td><td colspan="1" rowspan="1" colwidth="117"><p><span style="color: rgb(0, 0, 0);">exploratory</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="142"><p><span style="color: rgb(0, 0, 0);">ZMD_FILE_FORMAT_3</span></p></td><td colspan="1" rowspan="1" colwidth="113"><p><span style="color: rgb(0, 0, 0);">=</span></p></td><td colspan="1" rowspan="1" colwidth="113"><p><span style="color: rgb(0, 0, 0);">^</span></p></td><td colspan="1" rowspan="1" colwidth="108"><p><span style="color: rgb(0, 0, 0);">10 rows, 2 fields</span></p></td><td colspan="1" rowspan="1" colwidth="117"><p><span style="color: rgb(0, 0, 0);">correct</span></p></td></tr></tbody></table><p></p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">8</div>
+    <div class="step-title">Repurpose ZMD_FILE_FORMAT_1 for sweatsuit_sizes.txt</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p>This code recreates <code>ZMD_FILE_FORMAT_1</code> for the <code>sweatsuit_sizes.txt</code> file.</p><p>The file uses a semicolon (<code>;</code>) to separate individual records, so the file format defines the semicolon as the <code>RECORD_DELIMITER</code>. <code>TRIM_SPACE = TRUE</code> is also enabled.</p><p>The query then reads the staged file and gives the returned field the name <code>SIZES_AVAILABLE</code>. The expected data contains 18 valid sizes, although the source notes that some environments may initially return an additional empty record because of trailing CRLF characters.</p><p></p><table style="width: 594px;"><colgroup><col style="width: 594px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="594" style="background-color: rgb(234, 242, 248);"><p><span style="color: rgb(0, 0, 0);"><strong>Expected result: </strong>18 valid sizes plus, in some environments, one empty nineteenth record caused by a trailing CRLF. Some rows may still contain invisible CRLF characters.</span></p></td></tr></tbody></table><p><strong>Purpose:</strong><br>To configure Snowflake to correctly separate individual size values stored in the staged text file.</p></div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788606685257_Repurpose_ZMD_FILE_FORMAT_1_for_sweatsuit_sizes.txt_VIHW8Tmg4.png" alt="Step illustration" />
+      
+    </div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">CREATE OR REPLACE FILE FORMAT ZMD_FILE_FORMAT_1
+ TYPE = CSV
+ RECORD_DELIMITER = &#039;;&#039;
+ TRIM_SPACE = TRUE;
+
+ SELECT $1 AS SIZES_AVAILABLE
+ FROM @PRODUCT_METADATA/sweatsuit_sizes.txt
+ (FILE_FORMAT =&gt; ZMD_FILE_FORMAT_1);
+
+</div>
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">9</div>
+    <div class="step-title">Repurpose ZMD_FILE_FORMAT_2 for Product-Line Data</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p>This code recreates <code>ZMD_FILE_FORMAT_2</code> for the <code>swt_product_line.txt</code> file.</p><p>For this file:</p><ul><li><p>the pipe character (<code>|</code>) separates fields;</p></li><li><p>the semicolon (<code>;</code>) separates records;</p></li><li><p><code>TRIM_SPACE</code> removes unnecessary surrounding spaces.</p></li></ul><p>The query returns three fields representing the product code, headband description, and wristband description. The expected output contains 10 rows with three populated fields.</p><table style="width: 594px;"><colgroup><col style="width: 594px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="594" style="background-color: rgb(234, 242, 248);"><p><span style="color: rgb(0, 0, 0);"><strong>Expected result: </strong>10 rows and 3 populated fields. $1 is the product code, $2 is the headband description and $3 is the wristband description.</span></p></td></tr></tbody></table><p><strong>Purpose:</strong><br>To correctly parse the product-line file into three separate columns.</p></div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788606708683_Repurpose_ZMD_FILE_FORMAT_2_for_Product-Line_Data_KNL1VrSTF.png" alt="Step illustration" />
+      
+    </div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">CREATE OR REPLACE FILE FORMAT ZMD_FILE_FORMAT_2
+ TYPE = CSV
+ FIELD_DELIMITER = &#039;|&#039;
+ RECORD_DELIMITER = &#039;;&#039;
+ TRIM_SPACE = TRUE;
+
+ SELECT $1, $2, $3
+ FROM @PRODUCT_METADATA/swt_product_line.txt
+ (FILE_FORMAT =&gt; ZMD_FILE_FORMAT_2);</div>
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">10</div>
+    <div class="step-title">Remove Hidden CRLF Characters and Empty Rows</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p>This query cleans the values returned from the sweatsuit size file.</p><p>CRLF represents carriage-return and line-feed characters that can remain inside the data when another character is being used as the actual record delimiter. The <code>REPLACE</code> function removes these hidden characters using <code>CHR(13)</code> and <code>CHR(10)</code>.</p><p>The <code>WHERE</code> condition then removes empty values from the result. The expected result is 18 clean rows without unusual spacing or an empty nineteenth record.</p><table style="width: 593px;"><colgroup><col style="width: 196px;"><col style="width: 189px;"><col style="width: 208px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="196" style="background-color: rgb(31, 78, 121);"><p><span style="color: rgb(255, 255, 255);"><strong>Character</strong></span></p></td><td colspan="1" rowspan="1" colwidth="189" style="background-color: rgb(31, 78, 121);"><p><span style="color: rgb(255, 255, 255);"><strong>ASCII value</strong></span></p></td><td colspan="1" rowspan="1" colwidth="208" style="background-color: rgb(31, 78, 121);"><p><span style="color: rgb(255, 255, 255);"><strong>Snowflake expression</strong></span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="196"><p><span style="color: rgb(0, 0, 0);">Carriage Return</span></p></td><td colspan="1" rowspan="1" colwidth="189"><p><span style="color: rgb(0, 0, 0);">13</span></p></td><td colspan="1" rowspan="1" colwidth="208"><p><span style="color: rgb(0, 0, 0);">CHR(13)</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="196"><p><span style="color: rgb(0, 0, 0);">Line Feed</span></p></td><td colspan="1" rowspan="1" colwidth="189"><p><span style="color: rgb(0, 0, 0);">10</span></p></td><td colspan="1" rowspan="1" colwidth="208"><p><span style="color: rgb(0, 0, 0);">CHR(10)</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="196"><p><span style="color: rgb(0, 0, 0);">CRLF sequence</span></p></td><td colspan="1" rowspan="1" colwidth="189"><p><span style="color: rgb(0, 0, 0);">13 + 10</span></p></td><td colspan="1" rowspan="1" colwidth="208"><p><span style="color: rgb(0, 0, 0);">CHR(13)||CHR(10)</span></p></td></tr></tbody></table><table style="width: 594px;"><colgroup><col style="width: 594px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="594" style="background-color: rgb(234, 242, 248);"><p><span style="color: rgb(0, 0, 0);"><strong>Expected result: </strong>18 rows, no strange spacing and no empty nineteenth row.</span></p></td></tr></tbody></table><p><strong>Purpose:</strong><br>To clean unwanted line-ending characters and eliminate empty records before creating reusable views.</p></div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788606725100_Remove_Hidden_CRLF_Characters_and_Empty_Rows_z2EAiJDaC.png" alt="Step illustration" />
+      
+    </div>
+    <div class="code-label">⌨ Clean the size values</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT REPLACE($1, CHR(13)||CHR(10)) AS SIZES_AVAILABLE
+ FROM @PRODUCT_METADATA/sweatsuit_sizes.txt
+ (FILE_FORMAT =&gt; ZMD_FILE_FORMAT_1)
+ WHERE SIZES_AVAILABLE &lt;&gt; &#039;&#039;;</div>
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">11</div>
+    <div class="step-title">Create the SWEATSUIT_SIZES View</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p>This code creates a reusable view called <code>SWEATSUIT_SIZES</code>.</p><p>Instead of requiring users to repeatedly specify the stage, file format, CRLF removal, and empty-row filtering logic, all of that processing is placed inside the view. Users can then retrieve clean size information simply by querying the view.</p><p>The expected output contains 18 rows in a single column named <code>SIZES_AVAILABLE</code>.</p><table style="width: 594px;"><colgroup><col style="width: 594px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="594" style="background-color: rgb(234, 242, 248);"><p><span style="color: rgb(0, 0, 0);"><strong>Expected result: </strong>18 rows in one column named SIZES_AVAILABLE.</span></p></td></tr></tbody></table><p></p><p><strong>Purpose:</strong><br>To provide a simple, reusable, and clean representation of the staged sweatsuit-size data.</p></div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788606738923_Create_the_SWEATSUIT_SIZES_View_0rPO8lPk1.png" alt="Step illustration" />
+      
+    </div>
+    <div class="code-label">⌨ SWEATSUIT_SIZES view</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">CREATE OR REPLACE VIEW ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATSUIT_SIZES AS
+ SELECT REPLACE($1, CHR(13)||CHR(10)) AS SIZES_AVAILABLE
+ FROM @PRODUCT_METADATA/sweatsuit_sizes.txt
+ (FILE_FORMAT =&gt; ZMD_FILE_FORMAT_1)
+ WHERE SIZES_AVAILABLE &lt;&gt; &#039;&#039;;
+
+ SELECT *
+ FROM ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATSUIT_SIZES;</div>
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">12</div>
+    <div class="step-title">Create the SWEATBAND_PRODUCT_LINE View</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><table style="width: 594px;"><colgroup><col style="width: 594px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="594" style="background-color: rgb(234, 242, 248);"><p><span style="color: rgb(0, 0, 0);"><strong>Expected result: </strong>10 rows and three clean columns. PRODUCT_CODE values such as SWT_PNK must have no hidden prefix or suffix.</span></p></td></tr></tbody></table><p>This code creates the <code>SWEATBAND_PRODUCT_LINE</code> view with three meaningful columns:</p><p><code>PRODUCT_CODE</code><br><code>HEADBAND_DESCRIPTION</code><br><code>WRISTBAND_DESCRIPTION</code></p><p>The view reads the product-line file using <code>ZMD_FILE_FORMAT_2</code>, removes CRLF characters from all three fields, and excludes empty records.</p><p>The expected result contains 10 clean rows, with product codes such as <code>SWT_PNK</code> containing no unwanted hidden prefix or suffix characters.</p><p></p><p></p><p><strong>Purpose:</strong><br>To transform the raw staged product-line file into clean, structured product information.</p></div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788606762261_Create_the_SWEATBAND_PRODUCT_LINE_View_fkdWQxotD.png" alt="Step illustration" />
+      
+    </div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">CREATE OR REPLACE VIEW ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATBAND_PRODUCT_LINE
+ (
+ 	PRODUCT_CODE,
+ 	HEADBAND_DESCRIPTION,
+ 	WRISTBAND_DESCRIPTION
+ ) AS
+ SELECT
+ 	REPLACE($1, CHR(13)||CHR(10)),
+ 	REPLACE($2, CHR(13)||CHR(10)),
+ 	REPLACE($3, CHR(13)||CHR(10))
+ FROM @PRODUCT_METADATA/swt_product_line.txt
+ (FILE_FORMAT =&gt; ZMD_FILE_FORMAT_2)
+ WHERE REPLACE($1, CHR(13)||CHR(10)) &lt;&gt; &#039;&#039;;
+
+ SELECT *
+ FROM ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATBAND_PRODUCT_LINE;</div>
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">13</div>
+    <div class="step-title">SWEATBAND_COORDINATION view</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">CREATE OR REPLACE VIEW ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATBAND_COORDINATION
+ (
+ 	PRODUCT_CODE,
+ 	HAS_MATCHING_SWEATSUIT
+ ) AS
+ SELECT
+ 	REPLACE($1, CHR(13)||CHR(10)),
+ 	REPLACE($2, CHR(13)||CHR(10))
+ FROM @PRODUCT_METADATA/product_coordination_suggestions.txt
+ (FILE_FORMAT =&gt; ZMD_FILE_FORMAT_3)
+ WHERE REPLACE($1, CHR(13)||CHR(10)) &lt;&gt; &#039;&#039;;
+
+ SELECT *
+ FROM ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATBAND_COORDINATION;</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788606779017_SWEATBAND_COORDINATION_view_lO6qn6V11f.png" alt="Step illustration" />
+      
+    </div><div class="rich-content"><table style="width: 594px;"><colgroup><col style="width: 594px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="594" style="background-color: rgb(234, 242, 248);"><p><span style="color: rgb(0, 0, 0);"><strong>Expected result: </strong>10 rows. PRODUCT_CODE contains codes such as SWT_PNK. HAS_MATCHING_SWEATSUIT contains Yes, No or Maybe.</span></p></td></tr></tbody></table><p>This code creates another reusable view called <code>SWEATBAND_COORDINATION</code>.</p><p>It reads <code>product_coordination_suggestions.txt</code> using <code>ZMD_FILE_FORMAT_3</code> and exposes two meaningful columns:</p><p><code>PRODUCT_CODE</code><br><code>HAS_MATCHING_SWEATSUIT</code></p><p>The query also removes CRLF characters and filters empty records. The expected result contains 10 rows, with matching information represented by values such as <code>Yes</code>, <code>No</code>, or <code>Maybe</code>.</p><p></p><p></p><p><strong>Purpose:</strong><br>To convert the raw coordination file into clean information that can easily be queried by other users.</p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">14</div>
+    <div class="step-title">Final Verification</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p>These queries verify that all three views contain the expected data before running the DORA check.</p><p>The first three queries count the records in:</p><ul><li><p><code>SWEATSUIT_SIZES</code></p></li><li><p><code>SWEATBAND_PRODUCT_LINE</code></p></li><li><p><code>SWEATBAND_COORDINATION</code></p></li></ul><p>The remaining queries specifically search for the data-quality issues that the DORA grader will check. One query looks for product codes longer than seven characters, while another checks whether any size values still begin with CRLF characters.</p><p></p><p></p><p><strong>Purpose:</strong><br>To catch any remaining parsing or cleaning problems before running the final grader.</p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT COUNT(*) AS SIZE_ROWS
+ FROM ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATSUIT_SIZES;
+
+ SELECT COUNT(*) AS PRODUCT_LINE_ROWS
+ FROM ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATBAND_PRODUCT_LINE;
+
+ SELECT COUNT(*) AS COORDINATION_ROWS
+ FROM ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATBAND_COORDINATION;
+
+ SELECT *
+ FROM ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATBAND_PRODUCT_LINE
+ WHERE LENGTH(PRODUCT_CODE) &gt; 7;
+
+ SELECT *
+ FROM ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATSUIT_SIZES
+ WHERE LEFT(SIZES_AVAILABLE,2) = CHAR(13)||CHAR(10);</div>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="output-section">
+  <div class="section-tag">🖥 Expected Output</div>
+  <h2 style="font-size: 1.3em; font-weight: 700; color: #0284c7; margin-bottom: 1em;">Output</h2>
+  <div class="rich-content" style="background: #f8fafc; border-radius: 8px; padding: 1em 1.5em; border: 1px solid #e5e7eb;"><blockquote><h3><span style="color: rgb(0, 255, 0);"><strong><mark data-color="#000000" style="background-color: rgb(0, 0, 0); color: inherit;">Run the DORA </mark></strong></span><code>DLKW02</code><span style="color: rgb(0, 255, 0);"><strong><mark data-color="#000000" style="background-color: rgb(0, 0, 0); color: inherit;"> Check</mark></strong></span></h3></blockquote><p>This code runs the final DORA validation for the exercise.</p><p>The grader checks two specific conditions:</p><ol><li><p>No <code>PRODUCT_CODE</code> in <code>SWEATBAND_PRODUCT_LINE</code> should be longer than seven characters.</p></li><li><p>No <code>SIZES_AVAILABLE</code> value should begin with CRLF characters.</p></li></ol><p>The query counts these problems and combines the results into an <code>ACTUAL</code> value. Since correctly cleaned data should contain <strong>zero defects</strong>, the expected value is <code>0</code>.</p><p>A successful result therefore has:</p><p><strong>Actual = 0</strong><br><strong>Expected = 0</strong><br><strong>Passed = true</strong></p><p></p><table style="width: 594px;"><colgroup><col style="width: 594px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="594" style="background-color: rgb(217, 234, 211);"><p><span style="color: rgb(0, 0, 0);"><strong>What DORA checks:</strong></span></p><p><span style="color: rgb(0, 0, 0);">1) No PRODUCT_CODE in SWEATBAND_PRODUCT_LINE is longer than 7 characters.</span></p><p><span style="color: rgb(0, 0, 0);">2) No SIZES_AVAILABLE value starts with CRLF. Passing result: actual = 0, expected = 0, passed = true.</span></p></td></tr></tbody></table><p><strong>Purpose:</strong><br>To confirm that the staged files have been parsed, cleaned, and presented correctly through the required views.</p></div>
+  
+  <div class="code-label">⌨ Output Code</div>
+  <div class="code-block">
+    <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+    <div class="code-block-body">SELECT GRADER(step, (actual = expected), actual, expected, description) AS GRADED_RESULTS
+ FROM
+ (
+ 	SELECT
+     	&#039;DLKW02&#039; AS STEP,
+     	(
+         	SELECT SUM(TALLY)
+         	FROM
+         	(
+             	SELECT COUNT(*) AS TALLY
+             	FROM ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATBAND_PRODUCT_LINE
+             	WHERE LENGTH(PRODUCT_CODE) &gt; 7
+
+             	UNION
+
+             	SELECT COUNT(*) AS TALLY
+             	FROM ZENAS_ATHLEISURE_DB.PRODUCTS.SWEATSUIT_SIZES
+             	WHERE LEFT(SIZES_AVAILABLE,2) = CHAR(13)||CHAR(10)
+         	)
+     	) AS ACTUAL,
+     	0 AS EXPECTED,
+     	&#039;Leave data where it lands.&#039; AS DESCRIPTION
+ );</div>
+  </div>
+  
+  
+  <div class="step-image">
+    <div class="image-label">🖼 Output Image</div>
+    <img src="https://ik.imagekit.io/atominc/labdocs/modules/1788606807602_DLKW02_fh-BL9ETsQ.png" alt="Output illustration" />
+    
+  </div>
+  
+</div>
+
+
+</div>
+</body>
+</html>

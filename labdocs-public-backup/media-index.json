@@ -1,0 +1,2520 @@
+[
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/modules/1785346673034_DORA_06_f4xQ7wm34.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/modules/1785346673034_DORA_06_f4xQ7wm34.webp",
+    "localPath": "media/f5f03cff7080-1785346673034_DORA_06_f4xQ7wm34.webp",
+    "sources": [
+      "data-warehousing/data-ingestion/csv-data-ingestion:outputImage"
+    ],
+    "bytes": 134780,
+    "sha256": "7c3a347f18406d4f09c58d2cd54b54f5eb1731c51fae2308404522af81e3ba1f",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/modules/1785346796031_DORA_07_56FtR2rJP.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/modules/1785346796031_DORA_07_56FtR2rJP.webp",
+    "localPath": "media/441d2f5ea29a-1785346796031_DORA_07_56FtR2rJP.webp",
+    "sources": [
+      "data-warehousing/data-ingestion/viewing-our-table-data:outputImage"
+    ],
+    "bytes": 132201,
+    "sha256": "622af94c3d61afa0f0b8785e9db4e2dc4cc19f1363248d86d250139bc758fa05",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/modules/1785346986323_DORA_08_7C-t0XfnD.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/modules/1785346986323_DORA_08_7C-t0XfnD.webp",
+    "localPath": "media/97ac044989e4-1785346986323_DORA_08_7C-t0XfnD.webp",
+    "sources": [
+      "data-warehousing/data-ingestion/snowflake-notebook:outputImage"
+    ],
+    "bytes": 142371,
+    "sha256": "18ac2574dfa422a8af735dbf2392a5ec670cb8264b619598c22ba466585d594c",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/modules/1785348606365_DORA_09_gucYowYer.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/modules/1785348606365_DORA_09_gucYowYer.webp",
+    "localPath": "media/34c87c06112c-1785348606365_DORA_09_gucYowYer.webp",
+    "sources": [
+      "data-warehousing/data-ingestion/streamlit-application-snowflake-sis:outputImage"
+    ],
+    "bytes": 140485,
+    "sha256": "24f3654bbdb00adeaa7528ade0fb2b3e43fd68dd4447ec3f904aa4084c1e8a56",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/modules/1785348715620_DORA_10_pGk3I_v9F.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/modules/1785348715620_DORA_10_pGk3I_v9F.webp",
+    "localPath": "media/9b861ab5876c-1785348715620_DORA_10_pGk3I_v9F.webp",
+    "sources": [
+      "data-warehousing/data-ingestion/data-staging:outputImage"
+    ],
+    "bytes": 142300,
+    "sha256": "704e835dabfa9b99de0307620de0200c4002d6b260ed3ee2ce698890aa98ba08",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/modules/1785349444499_DORA_12_rxAaEgA2n.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/modules/1785349444499_DORA_12_rxAaEgA2n.webp",
+    "localPath": "media/dbedcb9a7796-1785349444499_DORA_12_rxAaEgA2n.webp",
+    "sources": [
+      "data-warehousing/data-staging/challenge-lab-diy-data-staging:outputImage"
+    ],
+    "bytes": 137818,
+    "sha256": "69ce233e615e4208ab449a9c135480d25b8225bdce3c2cd6452c19646c5fd154",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/modules/1785359660752_DORA_15_fiiCuvIfx.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/modules/1785359660752_DORA_15_fiiCuvIfx.webp",
+    "localPath": "media/58b7cdea1bf4-1785359660752_DORA_15_fiiCuvIfx.webp",
+    "sources": [
+      "data-warehousing/data-staging/real-world-scenario-i:outputImage"
+    ],
+    "bytes": 129288,
+    "sha256": "1cec139971e92934ddda4c8960a0196f144b7920e100959097f09c84f10c21fc",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/modules/1788605000682_DLK02_AGBFUPOej.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/modules/1788605000682_DLK02_AGBFUPOej.png",
+    "localPath": "media/f7ce306ad9f9-1788605000682_DLK02_AGBFUPOej.png",
+    "sources": [
+      "data-lake/data-lake-1/reviewing-data-structuring-stage-types:outputImage"
+    ],
+    "bytes": 113318,
+    "sha256": "a139d08e3e8b34a2ae5590b58cff03a8b6be76286d5dfb8ff12d7c343b16519f",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/modules/1788606807602_DLKW02_fh-BL9ETsQ.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/modules/1788606807602_DLKW02_fh-BL9ETsQ.png",
+    "localPath": "media/89ed9bd09f20-1788606807602_DLKW02_fh-BL9ETsQ.png",
+    "sources": [
+      "data-lake/data-lake-1/querying-stage-files-from-stage-files-to-clean-views:outputImage"
+    ],
+    "bytes": 113584,
+    "sha256": "6cb7439893e739e1bf07ccb09ca8e98ae9c305e5280bee06b732afefa09ac6b9",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/modules/1788609594981_DLKW03_FLJ55sM80v.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/modules/1788609594981_DLKW03_FLJ55sM80v.png",
+    "localPath": "media/5f4d31bfc2f2-1788609594981_DLKW03_FLJ55sM80v.png",
+    "sources": [
+      "data-lake/data-lake-1/unstructured-data-directory-tables-joins-catalog-views-and-data-lakehouse:outputImage"
+    ],
+    "bytes": 103644,
+    "sha256": "b7c96c33eb20012c67a4774fb14a5226ab37c4d042f315ff5364320a0f74a939",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/modules/1788610498624_DLKW04_yI8cxqgoQ.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/modules/1788610498624_DLKW04_yI8cxqgoQ.png",
+    "localPath": "media/9e57c6527838-1788610498624_DLKW04_yI8cxqgoQ.png",
+    "sources": [
+      "data-lake/data-lake-1/understand-the-data-lake-and-data-lakehouse-pattern:outputImage"
+    ],
+    "bytes": 101059,
+    "sha256": "518ddb8b9ee6c3ce9a5db78b83c2d3b2f8f8d845e37f687c2fd876d34f8bcf0d",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/modules/1788617703407_DLKW05_k0gc5Xqaf.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/modules/1788617703407_DLKW05_k0gc5Xqaf.png",
+    "localPath": "media/3da8bc76d31c-1788617703407_DLKW05_k0gc5Xqaf.png",
+    "sources": [
+      "data-lake/data-lake-1/challenge-lab:outputImage"
+    ],
+    "bytes": 86586,
+    "sha256": "9f7d87331efc3608e07b735aae02c77dda97399e99677a786a8c3478374e9978",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/modules/1792477451791_Dora_06_zpdQctukV.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/modules/1792477451791_Dora_06_zpdQctukV.png",
+    "localPath": "media/76faf2c62642-1792477451791_Dora_06_zpdQctukV.png",
+    "sources": [
+      "data-lake/data-lake-2/semi-structured-geospatial-data:outputImage"
+    ],
+    "bytes": 86371,
+    "sha256": "670d9f64500fa3013bee73880e3daee9ad0790070391977a9aec333706abb163",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/modules/1792484145487_dora_8UIUZG3AW.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/modules/1792484145487_dora_8UIUZG3AW.png",
+    "localPath": "media/79f291cae995-1792484145487_dora_8UIUZG3AW.png",
+    "sources": [
+      "data-lake/data-lake-2/geospatial-functions-boundaries:outputImage"
+    ],
+    "bytes": 59816,
+    "sha256": "6eec0fbbd295b8c2210ea76302a16f8988e433e3619653526c88bf33d0dd8a28",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/modules/1792496866751_dora_igqdg-R7I.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/modules/1792496866751_dora_igqdg-R7I.png",
+    "localPath": "media/8701b02ebb6b-1792496866751_dora_igqdg-R7I.png",
+    "sources": [
+      "data-lake/data-lake-2/openstreetmap-distance-analysis:outputImage"
+    ],
+    "bytes": 62519,
+    "sha256": "3a27291362f0283bc1756c4cd2b40d10688e26016975bc3697edabaa76963577",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/modules/1792648492082_dora_YxgXhHSat.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/modules/1792648492082_dora_YxgXhHSat.png",
+    "localPath": "media/0fa66eebc72f-1792648492082_dora_YxgXhHSat.png",
+    "sources": [
+      "data-lake/data-lake-2/external-tables-materialized-views:outputImage"
+    ],
+    "bytes": 49798,
+    "sha256": "3a01b886e78144a6d85e4c56b1d976776e5c52839462ca89d1036ab9eeaf28e6",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/modules/1796934907618_DNGW01_dBW2DWdSd.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/modules/1796934907618_DNGW01_dBW2DWdSd.png",
+    "localPath": "media/49eecda07ff8-1796934907618_DNGW01_dBW2DWdSd.png",
+    "sources": [
+      "data-engineering/project-kickoff/game-audience-log-ingestion:outputImage"
+    ],
+    "bytes": 55463,
+    "sha256": "9883056c0b04aba780f71bf88f7fc3807e1a5c017cef3f72855833bc819440ef",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/modules/1796935567897_DNGW02_yECeLHier.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/modules/1796935567897_DNGW02_yECeLHier.png",
+    "localPath": "media/5a2299578042-1796935567897_DNGW02_yECeLHier.png",
+    "sources": [
+      "data-engineering/project-kickoff/evolving-json-feed-filtered-view:outputImage"
+    ],
+    "bytes": 50465,
+    "sha256": "12ea6197177ce52e1df4f34ca0fc855126636b86d404a8103b1fc820d59c0f33",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/modules/1796936788222_DNGW03_GmBHuSIvK.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/modules/1796936788222_DNGW03_GmBHuSIvK.png",
+    "localPath": "media/bd385c0402da-1796936788222_DNGW03_GmBHuSIvK.png",
+    "sources": [
+      "data-engineering/ip-geolocation-local-time-enhancement/ip-geolocation-local-time-enhancement-lab:outputImage"
+    ],
+    "bytes": 53538,
+    "sha256": "fc9ce715462e251d9b3b439707993c01527960e01e675306689c7a7da107c899",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/modules/1796937605781_DNGW04_t9ppvW4aG.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/modules/1796937605781_DNGW04_t9ppvW4aG.png",
+    "localPath": "media/5627a917ba74-1796937605781_DNGW04_t9ppvW4aG.png",
+    "sources": [
+      "data-engineering/pipeline-etl-elt/idempotent-merge-task:outputImage"
+    ],
+    "bytes": 57304,
+    "sha256": "37cc02fa630a90e142cf1f87cdfa0b50a051ae6802de7030bfffc93c8a51c70c",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/modules/1796938725168_DNGW05_xz98WuZcy.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/modules/1796938725168_DNGW05_xz98WuZcy.png",
+    "localPath": "media/5ac3d3a3883e-1796938725168_DNGW05_xz98WuZcy.png",
+    "sources": [
+      "data-engineering/pipeline-etl-elt/we-have-a-pipeline:outputImage"
+    ],
+    "bytes": 52299,
+    "sha256": "1b544817bf392f61848fd963e9e90c877cdaafcc26933bc189a6efcb02d54fae",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/modules/1796939799736_DNGW06_YogzJ_9AF.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/modules/1796939799736_DNGW06_YogzJ_9AF.png",
+    "localPath": "media/92f74bbf3e8d-1796939799736_DNGW06_YogzJ_9AF.png",
+    "sources": [
+      "data-engineering/pipeline-etl-elt/time-to-set-up-your-snowpipe:outputImage"
+    ],
+    "bytes": 56448,
+    "sha256": "4fd9bad1831dd8c3f6223558fcd043f1a130f1243916535b01ecd1515d080268",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/modules/1796968830346_Run_the_DORA_Check_knLt9zWqBV.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/modules/1796968830346_Run_the_DORA_Check_knLt9zWqBV.png",
+    "localPath": "media/c11276a7a0d0-1796968830346_Run_the_DORA_Check_knLt9zWqBV.png",
+    "sources": [
+      "data-lake/data-lake-2/apache-iceberg-external-volumes:outputImage"
+    ],
+    "bytes": 85941,
+    "sha256": "e375752fabb9d33b96be9deddf58802d1c096f1cd8d0db7189979a15db05720c",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785082308633_Screenshot_2026-07-26_214131_h_aRExjug.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785082308633_Screenshot_2026-07-26_214131_h_aRExjug.png",
+    "localPath": "media/17e1a27c2660-1785082308633_Screenshot_2026-07-26_214131_h_aRExjug.png",
+    "sources": [
+      "data-engineering/pipeline-etl-elt/idempotent-merge-task:step-6:image",
+      "data-engineering/pipeline-etl-elt/idempotent-merge-task:step-6:image-block"
+    ],
+    "bytes": 22600,
+    "sha256": "ffb7865caf5ac2c993a719204ffba874d20942e9653bb34d46b71b991413b28b",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785167250881_Create_a_New_Database_uYVlXS3qW.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785167250881_Create_a_New_Database_uYVlXS3qW.webp",
+    "localPath": "media/bbe9c4995272-1785167250881_Create_a_New_Database_uYVlXS3qW.webp",
+    "sources": [
+      "data-warehousing/dora-setup-lab-initialisation/db-s-creation:step-1:image",
+      "data-warehousing/dora-setup-lab-initialisation/db-s-creation:step-1:image-block"
+    ],
+    "bytes": 45775,
+    "sha256": "d0df12c329095b5485823ba2b2762b8c39a08e772173313c67dc5216729efaed",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785167257073_view_the_schema_1mlW_R8iB.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785167257073_view_the_schema_1mlW_R8iB.webp",
+    "localPath": "media/f6e1ab0a8e62-1785167257073_view_the_schema_1mlW_R8iB.webp",
+    "sources": [
+      "data-warehousing/dora-setup-lab-initialisation/db-s-creation:step-2:image",
+      "data-warehousing/dora-setup-lab-initialisation/db-s-creation:step-2:image-block"
+    ],
+    "bytes": 39769,
+    "sha256": "d1cc5c8dbdda80f0885f84b7102d77255dcada22964f3144c937cd0b162954f4",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785168672772_Transfer_Ownership_of_Your_Database_to_the_SYSADMIN_Role_zieqTus1g.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785168672772_Transfer_Ownership_of_Your_Database_to_the_SYSADMIN_Role_zieqTus1g.webp",
+    "localPath": "media/fddce964a234-1785168672772_Transfer_Ownership_of_Your_Database_to_the_SYSADMIN_Role_zieqTus1g.webp",
+    "sources": [
+      "data-warehousing/dora-setup-lab-initialisation/db-s-creation:step-4:image",
+      "data-warehousing/dora-setup-lab-initialisation/db-s-creation:step-4:image-block"
+    ],
+    "bytes": 36928,
+    "sha256": "0ad33bd919503f1d45cf07b62417eed6812417e4d1597563e917bad1913e8131",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785168778407_switch_back_to_sysadmin_r8Qcl6v9V.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785168778407_switch_back_to_sysadmin_r8Qcl6v9V.webp",
+    "localPath": "media/b1dd42a8fa94-1785168778407_switch_back_to_sysadmin_r8Qcl6v9V.webp",
+    "sources": [
+      "data-warehousing/dora-setup-lab-initialisation/db-s-creation:step-5:image",
+      "data-warehousing/dora-setup-lab-initialisation/db-s-creation:step-5:image-block"
+    ],
+    "bytes": 42158,
+    "sha256": "30b33bc385092fddf5289954c97b6a08f78cfa2423b40efd1fea852908dda33a",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785169037310_CHALLENGE_LAB_Make_the_Warehouse_Available_to_SYSADMIN_RDLc3E6_C.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785169037310_CHALLENGE_LAB_Make_the_Warehouse_Available_to_SYSADMIN_RDLc3E6_C.webp",
+    "localPath": "media/3bc8d0a396fe-1785169037310_CHALLENGE_LAB_Make_the_Warehouse_Available_to_SYSADMIN_RDLc3E6_C.webp",
+    "sources": [
+      "data-warehousing/dora-setup-lab-initialisation/roles-access:step-3:image",
+      "data-warehousing/dora-setup-lab-initialisation/roles-access:step-3:image-block"
+    ],
+    "bytes": 49715,
+    "sha256": "f3bd798871095721b3c191942ac02e3b9b1435700b674ff8da70770252eb966a",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785169081777_Set_Up_Uncle_Yer_s_Database___Schemas_y95NE7ccD.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785169081777_Set_Up_Uncle_Yer_s_Database___Schemas_y95NE7ccD.webp",
+    "localPath": "media/ca007e990e97-1785169081777_Set_Up_Uncle_Yer_s_Database___Schemas_y95NE7ccD.webp",
+    "sources": [
+      "data-warehousing/dora-setup-lab-initialisation/challenge-lab-uncle-yer:step-1:image",
+      "data-warehousing/dora-setup-lab-initialisation/challenge-lab-uncle-yer:step-1:image-block"
+    ],
+    "bytes": 45244,
+    "sha256": "cb333de80c343c48d70495a0b82bc867d4feb32436051e52c6b90ccec796ec4d",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785169121492_Worksheet_Context_Menus_lo-Y328h7.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785169121492_Worksheet_Context_Menus_lo-Y328h7.webp",
+    "localPath": "media/3d1fd47e0d5f-1785169121492_Worksheet_Context_Menus_lo-Y328h7.webp",
+    "sources": [
+      "data-warehousing/dora-setup-lab-initialisation/challenge-lab-uncle-yer:step-3:image",
+      "data-warehousing/dora-setup-lab-initialisation/challenge-lab-uncle-yer:step-3:image-block"
+    ],
+    "bytes": 60484,
+    "sha256": "03600219e1661c7351fe0ed5c3e264dcb2788aefc1ebd6216f2069fef272861d",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785169187251_View_the_Definition_of_Your_Table_lFH6rW5sA.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785169187251_View_the_Definition_of_Your_Table_lFH6rW5sA.webp",
+    "localPath": "media/71603c9eb151-1785169187251_View_the_Definition_of_Your_Table_lFH6rW5sA.webp",
+    "sources": [
+      "data-warehousing/dora-setup-lab-initialisation/challenge-lab-uncle-yer:step-5:image",
+      "data-warehousing/dora-setup-lab-initialisation/challenge-lab-uncle-yer:step-5:image-block"
+    ],
+    "bytes": 55855,
+    "sha256": "1a0938d00803faa0316222338c14d699dc27c6bc563deb0bc5f57bb9a583ca4a",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785169243015_Add_Two_More_Rows_to_the_ROOT_DEPTH_Table_uZKSCu3vB.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785169243015_Add_Two_More_Rows_to_the_ROOT_DEPTH_Table_uZKSCu3vB.webp",
+    "localPath": "media/33ca224344b0-1785169243015_Add_Two_More_Rows_to_the_ROOT_DEPTH_Table_uZKSCu3vB.webp",
+    "sources": [
+      "data-warehousing/dora-setup-lab-initialisation/challenge-lab-uncle-yer:step-7:image",
+      "data-warehousing/dora-setup-lab-initialisation/challenge-lab-uncle-yer:step-7:image-block"
+    ],
+    "bytes": 19996,
+    "sha256": "b2d70c4e85c61b5e168a20ab8d235fd6a504833918df4b136f4bfe0d507e2d02",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785169500266_Set_Up_A_Resource_Monitor_pf8aqGbWE.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785169500266_Set_Up_A_Resource_Monitor_pf8aqGbWE.webp",
+    "localPath": "media/19510a1342d5-1785169500266_Set_Up_A_Resource_Monitor_pf8aqGbWE.webp",
+    "sources": [
+      "data-warehousing/dora-setup-lab-initialisation/resource-monitor-setup:step-1:image",
+      "data-warehousing/dora-setup-lab-initialisation/resource-monitor-setup:step-1:image-block"
+    ],
+    "bytes": 72928,
+    "sha256": "06119986b1bff4a058758ed70c6cf8d490c3184f6a3d4e9f704228bd0ca963dd",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785169681196_dora_is_working_vCknqR-B6.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785169681196_dora_is_working_vCknqR-B6.webp",
+    "localPath": "media/f4c947eac47a-1785169681196_dora_is_working_vCknqR-B6.webp",
+    "sources": [
+      "data-warehousing/dora-setup-lab-initialisation/dora-lab-setup:step-3:image",
+      "data-warehousing/dora-setup-lab-initialisation/dora-lab-setup:step-3:image-block"
+    ],
+    "bytes": 27572,
+    "sha256": "6aaf71bd4598a0cacc433ae8e554465c6594ad2ffd32827086d02bafe155a6f8",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785170113641_Give_SYSADMIN_Access_to_the_PUBLIC_Schema_4xhdNmp4D.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785170113641_Give_SYSADMIN_Access_to_the_PUBLIC_Schema_4xhdNmp4D.webp",
+    "localPath": "media/164d3b094a52-1785170113641_Give_SYSADMIN_Access_to_the_PUBLIC_Schema_4xhdNmp4D.webp",
+    "sources": [
+      "data-warehousing/dora-setup-lab-initialisation/roles-access:step-1:image",
+      "data-warehousing/dora-setup-lab-initialisation/roles-access:step-1:image-block"
+    ],
+    "bytes": 26092,
+    "sha256": "c16e4b29063ceff6f7c4cee09c1949664ae63380aae87fa0f15b29b944873419",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785170954390_Does_Your_Databases_Page_Look_Like_This__Now_tDsPm9laj.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785170954390_Does_Your_Databases_Page_Look_Like_This__Now_tDsPm9laj.webp",
+    "localPath": "media/39b051c44781-1785170954390_Does_Your_Databases_Page_Look_Like_This__Now_tDsPm9laj.webp",
+    "sources": [
+      "data-warehousing/dora-setup-lab-initialisation/roles-access:step-2:image",
+      "data-warehousing/dora-setup-lab-initialisation/roles-access:step-2:image-block"
+    ],
+    "bytes": 36926,
+    "sha256": "edbe45a96c7077f7708814080a7aa95a42360568bd3732828e3c788e13d34acc",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785171321081_create_your_root_depth_table_SDwRGhnfz.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785171321081_create_your_root_depth_table_SDwRGhnfz.webp",
+    "localPath": "media/74a447b50b74-1785171321081_create_your_root_depth_table_SDwRGhnfz.webp",
+    "sources": [
+      "data-warehousing/dora-setup-lab-initialisation/challenge-lab-uncle-yer:step-4:image",
+      "data-warehousing/dora-setup-lab-initialisation/challenge-lab-uncle-yer:step-4:image-block"
+    ],
+    "bytes": 53000,
+    "sha256": "2d6525395ffbc1dfb032ef207609a50b26cf16392078e6d6fc7c287f7a5693ea",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785171644085_dora_naming_AW7qxBIaG.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785171644085_dora_naming_AW7qxBIaG.webp",
+    "localPath": "media/0bb683f2ca42-1785171644085_dora_naming_AW7qxBIaG.webp",
+    "sources": [
+      "data-warehousing/dora-setup-lab-initialisation/dora-lab-setup:step-1:image",
+      "data-warehousing/dora-setup-lab-initialisation/dora-lab-setup:step-1:image-block"
+    ],
+    "bytes": 35258,
+    "sha256": "7df1f7fcc8d76bedf385e61d7917d543fea241963dcd1bf5045f3926e999dd85",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785171704772_Dora_01_4h3XvMcax.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785171704772_Dora_01_4h3XvMcax.webp",
+    "localPath": "media/ce68ad747767-1785171704772_Dora_01_4h3XvMcax.webp",
+    "sources": [
+      "data-warehousing/dora-setup-lab-initialisation/dora-check:step-2:image"
+    ],
+    "bytes": 28359,
+    "sha256": "31eed289ad57028f0baf937ed8dc287e436a148bc1de84dd96ace25ef7435b01",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785171711631_Dora_02_-t03SMYoc.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785171711631_Dora_02_-t03SMYoc.webp",
+    "localPath": "media/922a268d4cdf-1785171711631_Dora_02_-t03SMYoc.webp",
+    "sources": [
+      "data-warehousing/dora-setup-lab-initialisation/dora-check:step-3:image"
+    ],
+    "bytes": 34214,
+    "sha256": "1e10ca9c10fe9cbd15dcea47eb8ba627087e7ebabf1aaa0fa61474dc3a5faf47",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785172678495_dora_04_fzaNUl7gb.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785172678495_dora_04_fzaNUl7gb.webp",
+    "localPath": "media/b466794a12e0-1785172678495_dora_04_fzaNUl7gb.webp",
+    "sources": [
+      "data-warehousing/dora-setup-lab-initialisation/dora-check:step-5:image"
+    ],
+    "bytes": 49490,
+    "sha256": "2aa779e8f337c481e1d6e4106cf4bac1ded3058e8b324a5e1a10de40bbf47663",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785254070330_re-arrange_order_for_sql_cells_T1eaUofsi.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785254070330_re-arrange_order_for_sql_cells_T1eaUofsi.webp",
+    "localPath": "media/7eec3fd07430-1785254070330_re-arrange_order_for_sql_cells_T1eaUofsi.webp",
+    "sources": [
+      "data-warehousing/data-ingestion/snowflake-notebook:step-5:image",
+      "data-warehousing/data-ingestion/snowflake-notebook:step-5:image-block"
+    ],
+    "bytes": 6936,
+    "sha256": "50e6241c4975d7698b819ad6979218f22c024f1c4df66e2590a21b0b1edf1855",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785254633165_sis_form_5_rows_c2qkwIcmF.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785254633165_sis_form_5_rows_c2qkwIcmF.webp",
+    "localPath": "media/615729c78c4e-1785254633165_sis_form_5_rows_c2qkwIcmF.webp",
+    "sources": [
+      "data-warehousing/data-ingestion/snowflake-notebook:step-6:image",
+      "data-warehousing/data-ingestion/snowflake-notebook:step-6:image-block"
+    ],
+    "bytes": 18525,
+    "sha256": "b2354252f9e71c8e215d64a252f7f45a7ed3af54ed770509f702b7f4f37ead2b",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785255112387_Create_a_Streamlit-in-Snowflake_Data_Entry_Form_PPixMljZp.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785255112387_Create_a_Streamlit-in-Snowflake_Data_Entry_Form_PPixMljZp.webp",
+    "localPath": "media/067b5d6198e7-1785255112387_Create_a_Streamlit-in-Snowflake_Data_Entry_Form_PPixMljZp.webp",
+    "sources": [
+      "data-warehousing/data-ingestion/streamlit-application-snowflake-sis:step-2:image",
+      "data-warehousing/data-ingestion/streamlit-application-snowflake-sis:step-2:image-block"
+    ],
+    "bytes": 34071,
+    "sha256": "d5970a322496b4ee0c2a1f758cc22009bd27c04dd9e9b7df39faaa5167d5fc78",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785255664779_first_pic_of_streamlit_app_oeIejHMCp.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785255664779_first_pic_of_streamlit_app_oeIejHMCp.webp",
+    "localPath": "media/38871b24e8e1-1785255664779_first_pic_of_streamlit_app_oeIejHMCp.webp",
+    "sources": [
+      "data-warehousing/data-ingestion/streamlit-application-snowflake-sis:step-3:image",
+      "data-warehousing/data-ingestion/streamlit-application-snowflake-sis:step-3:image-block"
+    ],
+    "bytes": 27989,
+    "sha256": "8c5175233cf27ce3ee5d2cb6cadbad71ebf830cd1f623625f9f741ca846ab40a",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785256192095_add_input_fields_in_stream_lit_app_qZX9AUs4j.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785256192095_add_input_fields_in_stream_lit_app_qZX9AUs4j.webp",
+    "localPath": "media/46ee24524393-1785256192095_add_input_fields_in_stream_lit_app_qZX9AUs4j.webp",
+    "sources": [
+      "data-warehousing/data-ingestion/streamlit-application-snowflake-sis:step-4:image",
+      "data-warehousing/data-ingestion/streamlit-application-snowflake-sis:step-4:image-block"
+    ],
+    "bytes": 16269,
+    "sha256": "382acf9540f2e26a7b7243ccf8854bfadb765763c31d9b97dd541dc2b7d61388",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785257458597_Create_a_Snowflake_Stage_Object_Cl8_A3iyn.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785257458597_Create_a_Snowflake_Stage_Object_Cl8_A3iyn.webp",
+    "localPath": "media/186171d36e49-1785257458597_Create_a_Snowflake_Stage_Object_Cl8_A3iyn.webp",
+    "sources": [
+      "data-warehousing/data-ingestion/data-staging:step-1:image",
+      "data-warehousing/data-ingestion/data-staging:step-1:image-block"
+    ],
+    "bytes": 54964,
+    "sha256": "abf7e094df2b87ea8a3407f1a830d957bec0ee091b452ce3196396944c252896",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785258527314_Load_a_File_into_Your_Stage_5n9jFalHS.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785258527314_Load_a_File_into_Your_Stage_5n9jFalHS.webp",
+    "localPath": "media/9d7917f2e258-1785258527314_Load_a_File_into_Your_Stage_5n9jFalHS.webp",
+    "sources": [
+      "data-warehousing/data-staging/staging-txt-file-csv-data:step-1:image",
+      "data-warehousing/data-staging/staging-txt-file-csv-data:step-1:image-block"
+    ],
+    "bytes": 31030,
+    "sha256": "32d105797accba567b3873d936485964d1022802d6065ae47e57dc629ac4ea0b",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785299141568_dora_03_xgBXNdX_U.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785299141568_dora_03_xgBXNdX_U.webp",
+    "localPath": "media/66b0ecec1a59-1785299141568_dora_03_xgBXNdX_U.webp",
+    "sources": [
+      "data-warehousing/dora-setup-lab-initialisation/dora-check:step-4:image"
+    ],
+    "bytes": 55223,
+    "sha256": "3a5c7c2ffa795045101683f233a290b4ffdaf6f39753976bcead6ea55fe452b5",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785299157468_dora_05_jxAdz3C4R.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785299157468_dora_05_jxAdz3C4R.webp",
+    "localPath": "media/cc22ac666834-1785299157468_dora_05_jxAdz3C4R.webp",
+    "sources": [
+      "data-warehousing/dora-setup-lab-initialisation/dora-check:step-6:image"
+    ],
+    "bytes": 55577,
+    "sha256": "df42dae9e475e8bfc80964d4f98618b70bf3c55c90e281859d0578a029379b8a",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785346424260_DORA11_fPnIhQPqV.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785346424260_DORA11_fPnIhQPqV.webp",
+    "localPath": "media/348dd33e98c5-1785346424260_DORA11_fPnIhQPqV.webp",
+    "sources": [
+      "data-warehousing/data-staging/staging-txt-file-csv-data:step-3:image",
+      "data-warehousing/data-staging/staging-txt-file-csv-data:step-3:image-block"
+    ],
+    "bytes": 135411,
+    "sha256": "16bd52e8ec8a39d864b22fe1e61011852e23f6e56d183fdd062ae948c738155e",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785349010531_VEGETABLE_DETAILS_PLANT_HEIGHT_-_Challenge_Lab_-_DIY__Data_Staging__ydKMgjL8L.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785349010531_VEGETABLE_DETAILS_PLANT_HEIGHT_-_Challenge_Lab_-_DIY__Data_Staging__ydKMgjL8L.webp",
+    "localPath": "media/26d0764d37d9-1785349010531_VEGETABLE_DETAILS_PLANT_HEIGHT_-_Challenge_Lab_-_DIY__Data_Staging.webp",
+    "sources": [
+      "data-warehousing/data-staging/challenge-lab-diy-data-staging:step-2:image",
+      "data-warehousing/data-staging/challenge-lab-diy-data-staging:step-2:image-block"
+    ],
+    "bytes": 75723,
+    "sha256": "afd56bdf1eeefa4c099fda95f646da035813f7bab51310e7681188a8694b11f2",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785349126929_Challenge_Lab_-_DIY__Data_Staging__-_FF_VI465r8cD.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785349126929_Challenge_Lab_-_DIY__Data_Staging__-_FF_VI465r8cD.webp",
+    "localPath": "media/79c591d53bbd-1785349126929_Challenge_Lab_-_DIY__Data_Staging__-_FF_VI465r8cD.webp",
+    "sources": [
+      "data-warehousing/data-staging/challenge-lab-diy-data-staging:step-3:image",
+      "data-warehousing/data-staging/challenge-lab-diy-data-staging:step-3:image-block"
+    ],
+    "bytes": 73252,
+    "sha256": "2ed2e1fe912a6693b4ec0cb55a349d5ac6a64bcdcd0bffdb7be007e71022ba75",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785349218403_Challenge_Lab_-_DIY__Data_Staging__-_LOAD_FILE_ereZZxVDE.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785349218403_Challenge_Lab_-_DIY__Data_Staging__-_LOAD_FILE_ereZZxVDE.webp",
+    "localPath": "media/a4604b37abac-1785349218403_Challenge_Lab_-_DIY__Data_Staging__-_LOAD_FILE_ereZZxVDE.webp",
+    "sources": [
+      "data-warehousing/data-staging/challenge-lab-diy-data-staging:step-4:image",
+      "data-warehousing/data-staging/challenge-lab-diy-data-staging:step-4:image-block"
+    ],
+    "bytes": 82969,
+    "sha256": "17440c8e074f2cfade175e1bc6e51677eec79dcac2f6d8e7002de7e158d6a4de",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785350082523_DORA_13_axd9bXpKA.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785350082523_DORA_13_axd9bXpKA.webp",
+    "localPath": "media/3c4bfb711f47-1785350082523_DORA_13_axd9bXpKA.webp",
+    "sources": [
+      "data-warehousing/data-staging/dora-challenge:step-1:image",
+      "data-warehousing/data-staging/dora-challenge:step-1:image-block"
+    ],
+    "bytes": 133229,
+    "sha256": "91fed46c1be6924f07f5d04cd1cee12045f36b75debf0266f81ddbd561469c81",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785350164261_DORA_14_cOoYKxVzn.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785350164261_DORA_14_cOoYKxVzn.webp",
+    "localPath": "media/31e03d3dba44-1785350164261_DORA_14_cOoYKxVzn.webp",
+    "sources": [
+      "data-warehousing/data-staging/dora-challenge:step-2:image",
+      "data-warehousing/data-staging/dora-challenge:step-2:image-block"
+    ],
+    "bytes": 119955,
+    "sha256": "6775e137413d7a275197fb1a161e8fa86d20fa2f39239cbce9bfa29aa831f4f1",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785359022369_REAL_WORLD_SCENARIO_-_1_-_DB_N9xy9otsm.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785359022369_REAL_WORLD_SCENARIO_-_1_-_DB_N9xy9otsm.webp",
+    "localPath": "media/ce394fc708c5-1785359022369_REAL_WORLD_SCENARIO_-_1_-_DB_N9xy9otsm.webp",
+    "sources": [
+      "data-warehousing/data-staging/real-world-scenario-i:step-1:image"
+    ],
+    "bytes": 65882,
+    "sha256": "6e9b2d906e8df0ecb24cc0d22adade7d57d898ea2b80990ea00bd6cade9d8c03",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785359120757_REAL_WORLD_SCENARIO_-_1_-_Book_JjyocBgvC.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785359120757_REAL_WORLD_SCENARIO_-_1_-_Book_JjyocBgvC.webp",
+    "localPath": "media/72fa41bf21b0-1785359120757_REAL_WORLD_SCENARIO_-_1_-_Book_JjyocBgvC.webp",
+    "sources": [
+      "data-warehousing/data-staging/real-world-scenario-i:step-2:image"
+    ],
+    "bytes": 120464,
+    "sha256": "8f8ab6df00f1018fe9cbb431c1531a3aff0bcb2adb863ff52b42489b2c0094ed",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785359236512_REAL_WORLD_SCENARIO_-_1_-_Author_pgE10F77H.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785359236512_REAL_WORLD_SCENARIO_-_1_-_Author_pgE10F77H.webp",
+    "localPath": "media/f209aa8f243d-1785359236512_REAL_WORLD_SCENARIO_-_1_-_Author_pgE10F77H.webp",
+    "sources": [
+      "data-warehousing/data-staging/real-world-scenario-i:step-3:image"
+    ],
+    "bytes": 80004,
+    "sha256": "e38be50a31c629f6d52b43d0d3f2b0bdd0164933e63b71d3caf55743d83d164f",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785359313669_REAL_WORLD_SCENARIO_-_1_-_SEQ_mgz1cHJ_-.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785359313669_REAL_WORLD_SCENARIO_-_1_-_SEQ_mgz1cHJ_-.webp",
+    "localPath": "media/fc6a785d8a94-1785359313669_REAL_WORLD_SCENARIO_-_1_-_SEQ_mgz1cHJ.webp",
+    "sources": [
+      "data-warehousing/data-staging/real-world-scenario-i:step-4:image"
+    ],
+    "bytes": 72171,
+    "sha256": "858f954bc667befa494046defe0d79e6475470eedfc5b5035237efb87018904e",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785359384738_REAL_WORLD_SCENARIO_-_1_-_SEQ_-REC_lC6nxvDBh.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785359384738_REAL_WORLD_SCENARIO_-_1_-_SEQ_-REC_lC6nxvDBh.webp",
+    "localPath": "media/7cdfd74be1eb-1785359384738_REAL_WORLD_SCENARIO_-_1_-_SEQ_-REC_lC6nxvDBh.webp",
+    "sources": [
+      "data-warehousing/data-staging/real-world-scenario-i:step-5:image"
+    ],
+    "bytes": 116673,
+    "sha256": "81f87bd44b621d39e48a9184672f9104758506d44c9d8b788f1da7279d15a83b",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785359523214_REAL_WORLD_SCENARIO_-_1_-_REL_9ygGPS9Ap.webp",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1785359523214_REAL_WORLD_SCENARIO_-_1_-_REL_9ygGPS9Ap.webp",
+    "localPath": "media/692037928b5e-1785359523214_REAL_WORLD_SCENARIO_-_1_-_REL_9ygGPS9Ap.webp",
+    "sources": [
+      "data-warehousing/data-staging/real-world-scenario-i:step-6:image"
+    ],
+    "bytes": 79120,
+    "sha256": "df134dbd6e302624871d4a401938b1ba3ae98bbe389828061021459223cbd93d",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1786473510469_dngw_dora_working_FervCL2B0.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1786473510469_dngw_dora_working_FervCL2B0.png",
+    "localPath": "media/e6ab842d9185-1786473510469_dngw_dora_working_FervCL2B0.png",
+    "sources": [
+      "data-engineering/project-kickoff/set-up-dora:step-3:image",
+      "data-engineering/project-kickoff/set-up-dora:step-3:image-block"
+    ],
+    "bytes": 39872,
+    "sha256": "c4bf821a23a35ed60f44c2305cb9a31124a06c96b332802d1bb3e0e1cf901ae4",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788599768684_Screenshot_2026-09-05_144232_rsAHz78Un.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788599768684_Screenshot_2026-09-05_144232_rsAHz78Un.png",
+    "localPath": "media/7e9ead017414-1788599768684_Screenshot_2026-09-05_144232_rsAHz78Un.png",
+    "sources": [
+      "data-lake/data-lake-1/dora-integration:step-3:image",
+      "data-lake/data-lake-1/dora-integration:step-3:image-block"
+    ],
+    "bytes": 113045,
+    "sha256": "4bab33a07cf11a49da5531af7cd279459309376f67acc77276ec60d084d02c3d",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788600038997_Screenshot_2026-09-05_142609_V8iU8CXUk.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788600038997_Screenshot_2026-09-05_142609_V8iU8CXUk.png",
+    "localPath": "media/94f0a4675cb1-1788600038997_Screenshot_2026-09-05_142609_V8iU8CXUk.png",
+    "sources": [
+      "data-lake/data-lake-1/dora-integration:step-1:image",
+      "data-lake/data-lake-1/dora-integration:step-1:image-block"
+    ],
+    "bytes": 82119,
+    "sha256": "c0aa92179a404aece36896f38d9c769ef5564eb9775ce5001f75ea5dbd6b8f34",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788600048989_Screenshot_2026-09-05_142736_GS8L0ygVi.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788600048989_Screenshot_2026-09-05_142736_GS8L0ygVi.png",
+    "localPath": "media/1ac27964ed8c-1788600048989_Screenshot_2026-09-05_142736_GS8L0ygVi.png",
+    "sources": [
+      "data-lake/data-lake-1/dora-integration:step-2:image",
+      "data-lake/data-lake-1/dora-integration:step-2:image-block"
+    ],
+    "bytes": 83184,
+    "sha256": "55e960679944934d2f72d7a4ad7a81de3f989d45b1468447fac6e4c4f0d3f04b",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788604349294_Screenshot_2026-09-05_153113_SWeFvX9rc.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788604349294_Screenshot_2026-09-05_153113_SWeFvX9rc.png",
+    "localPath": "media/fc6ef4bd009c-1788604349294_Screenshot_2026-09-05_153113_SWeFvX9rc.png",
+    "sources": [
+      "data-lake/data-lake-1/reviewing-data-structuring-stage-types:step-2:image",
+      "data-lake/data-lake-1/reviewing-data-structuring-stage-types:step-2:image-block"
+    ],
+    "bytes": 110423,
+    "sha256": "39a7931a20ee967f58360ea27960d708de961a148ce1d2bd927e48caf59c5bc1",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788604461319_Verify_the_table.__9_Mh2e1y.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788604461319_Verify_the_table.__9_Mh2e1y.png",
+    "localPath": "media/fe9c5b9658a9-1788604461319_Verify_the_table.__9_Mh2e1y.png",
+    "sources": [
+      "data-lake/data-lake-1/reviewing-data-structuring-stage-types:step-3:image",
+      "data-lake/data-lake-1/reviewing-data-structuring-stage-types:step-3:image-block"
+    ],
+    "bytes": 180356,
+    "sha256": "d5923a3524d2325ef8c9c5e4509a719f60ead287fdf9c2db096d25bd185cca17",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788604853088_Zena_s_Athleisure_Product_Catalog__NqL8ca_ZB.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788604853088_Zena_s_Athleisure_Product_Catalog__NqL8ca_ZB.png",
+    "localPath": "media/3a1482da2fe8-1788604853088_Zena_s_Athleisure_Product_Catalog__NqL8ca_ZB.png",
+    "sources": [
+      "data-lake/data-lake-1/reviewing-data-structuring-stage-types:step-4:image",
+      "data-lake/data-lake-1/reviewing-data-structuring-stage-types:step-4:image-block"
+    ],
+    "bytes": 93083,
+    "sha256": "04da157745549bda3b2c5972e790bc1abb8a6db5a39921439625728f6d62816d",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788604922358_Create_SWEATSUITS_Internal_Stage_jaUTbEDFz.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788604922358_Create_SWEATSUITS_Internal_Stage_jaUTbEDFz.png",
+    "localPath": "media/f6725b440bf2-1788604922358_Create_SWEATSUITS_Internal_Stage_jaUTbEDFz.png",
+    "sources": [
+      "data-lake/data-lake-1/reviewing-data-structuring-stage-types:step-5:image",
+      "data-lake/data-lake-1/reviewing-data-structuring-stage-types:step-5:image-block"
+    ],
+    "bytes": 102390,
+    "sha256": "517c1b15efa13f51a45c36fd4644f948723ec49c1103eff81f9f239ef373f873",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788604978339_Create_PRODUCT_METADATA_Stage_Xgt0txF7s.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788604978339_Create_PRODUCT_METADATA_Stage_Xgt0txF7s.png",
+    "localPath": "media/c0f9b420f58b-1788604978339_Create_PRODUCT_METADATA_Stage_Xgt0txF7s.png",
+    "sources": [
+      "data-lake/data-lake-1/reviewing-data-structuring-stage-types:step-6:image",
+      "data-lake/data-lake-1/reviewing-data-structuring-stage-types:step-6:image-block"
+    ],
+    "bytes": 105384,
+    "sha256": "e8a83e2c69a759232a9e81f464bf1bf9a39c45eff8397a3a7f3d8b469c6b28a7",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788605032622_VERIFICATION_QU05wTkDI.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788605032622_VERIFICATION_QU05wTkDI.png",
+    "localPath": "media/2a71d3284f71-1788605032622_VERIFICATION_QU05wTkDI.png",
+    "sources": [
+      "data-lake/data-lake-1/reviewing-data-structuring-stage-types:step-7:image",
+      "data-lake/data-lake-1/reviewing-data-structuring-stage-types:step-7:image-block"
+    ],
+    "bytes": 91108,
+    "sha256": "c9cb2277aec9937245c19377b799f9e57a1eaed88868ace977ddbeb4df401c51",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788606556234_Inspect_the_PRODUCT_METADATA_Stage_Hj8234i0W.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788606556234_Inspect_the_PRODUCT_METADATA_Stage_Hj8234i0W.png",
+    "localPath": "media/e74f34bc2765-1788606556234_Inspect_the_PRODUCT_METADATA_Stage_Hj8234i0W.png",
+    "sources": [
+      "data-lake/data-lake-1/querying-stage-files-from-stage-files-to-clean-views:step-2:image",
+      "data-lake/data-lake-1/querying-stage-files-from-stage-files-to-clean-views:step-2:image-block"
+    ],
+    "bytes": 98796,
+    "sha256": "e88e2a670bc55a042223e3c3c27e437cdda1c79e978f787019ca6ceb5de375d4",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788606566703_Query_One_File_at_a_Time_jyPvLK7MI.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788606566703_Query_One_File_at_a_Time_jyPvLK7MI.png",
+    "localPath": "media/98d325eadb69-1788606566703_Query_One_File_at_a_Time_jyPvLK7MI.png",
+    "sources": [
+      "data-lake/data-lake-1/querying-stage-files-from-stage-files-to-clean-views:step-3:image",
+      "data-lake/data-lake-1/querying-stage-files-from-stage-files-to-clean-views:step-3:image-block"
+    ],
+    "bytes": 78805,
+    "sha256": "78c3e791286672bd8c7c78911699c6b7ffe99b265982e507e6cd318a08e3d0ed",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788606596886_File_Format_Experiment_1_Caret_as_Record_Delimiter_w94TkbCQB.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788606596886_File_Format_Experiment_1_Caret_as_Record_Delimiter_w94TkbCQB.png",
+    "localPath": "media/93676b66c671-1788606596886_File_Format_Experiment_1_Caret_as_Record_Delimiter_w94TkbCQB.png",
+    "sources": [
+      "data-lake/data-lake-1/querying-stage-files-from-stage-files-to-clean-views:step-5:image",
+      "data-lake/data-lake-1/querying-stage-files-from-stage-files-to-clean-views:step-5:image-block"
+    ],
+    "bytes": 117396,
+    "sha256": "17ca606d424c062e6164442f75972afc0f7a0f0975b04e91f779cee2e1b6f2b7",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788606606872_File_Format_Experiment_2_Caret_as_Field_Delimiter_9uaTLx767.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788606606872_File_Format_Experiment_2_Caret_as_Field_Delimiter_9uaTLx767.png",
+    "localPath": "media/98fb2e93c017-1788606606872_File_Format_Experiment_2_Caret_as_Field_Delimiter_9uaTLx767.png",
+    "sources": [
+      "data-lake/data-lake-1/querying-stage-files-from-stage-files-to-clean-views:step-6:image",
+      "data-lake/data-lake-1/querying-stage-files-from-stage-files-to-clean-views:step-6:image-block"
+    ],
+    "bytes": 100386,
+    "sha256": "e3885fa36ec06fecdfd98cb03d7057d72d2a22cc63a7ea527fd203afa4c3bb8a",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788606618358_Create_the_Correct_Product_Coordination_File_Format_BCFaGwX6K.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788606618358_Create_the_Correct_Product_Coordination_File_Format_BCFaGwX6K.png",
+    "localPath": "media/399630b54208-1788606618358_Create_the_Correct_Product_Coordination_File_Format_BCFaGwX6K.png",
+    "sources": [
+      "data-lake/data-lake-1/querying-stage-files-from-stage-files-to-clean-views:step-7:image",
+      "data-lake/data-lake-1/querying-stage-files-from-stage-files-to-clean-views:step-7:image-block"
+    ],
+    "bytes": 118077,
+    "sha256": "cce3681ae15930c563f3f523b4da48ff17076abe3a313fa144b3019b7de5d82c",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788606685257_Repurpose_ZMD_FILE_FORMAT_1_for_sweatsuit_sizes.txt_VIHW8Tmg4.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788606685257_Repurpose_ZMD_FILE_FORMAT_1_for_sweatsuit_sizes.txt_VIHW8Tmg4.png",
+    "localPath": "media/e1235268a945-1788606685257_Repurpose_ZMD_FILE_FORMAT_1_for_sweatsuit_sizes.txt_VIHW8Tmg4.png",
+    "sources": [
+      "data-lake/data-lake-1/querying-stage-files-from-stage-files-to-clean-views:step-8:image",
+      "data-lake/data-lake-1/querying-stage-files-from-stage-files-to-clean-views:step-8:image-block"
+    ],
+    "bytes": 38706,
+    "sha256": "6baaaedb71867ed2f5bb126a4ea451c6cfcf9e807b5613df6e1fbf94e8e99469",
+    "contentType": "image/webp"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788606708683_Repurpose_ZMD_FILE_FORMAT_2_for_Product-Line_Data_KNL1VrSTF.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788606708683_Repurpose_ZMD_FILE_FORMAT_2_for_Product-Line_Data_KNL1VrSTF.png",
+    "localPath": "media/a07c9d12f484-1788606708683_Repurpose_ZMD_FILE_FORMAT_2_for_Product-Line_Data_KNL1VrSTF.png",
+    "sources": [
+      "data-lake/data-lake-1/querying-stage-files-from-stage-files-to-clean-views:step-9:image",
+      "data-lake/data-lake-1/querying-stage-files-from-stage-files-to-clean-views:step-9:image-block"
+    ],
+    "bytes": 154834,
+    "sha256": "f5a39656a1c5b2d5eea1d55ff18cf9e046b33685d0e0c9744ae5cc252f12f164",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788606725100_Remove_Hidden_CRLF_Characters_and_Empty_Rows_z2EAiJDaC.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788606725100_Remove_Hidden_CRLF_Characters_and_Empty_Rows_z2EAiJDaC.png",
+    "localPath": "media/cc5c9490ea6d-1788606725100_Remove_Hidden_CRLF_Characters_and_Empty_Rows_z2EAiJDaC.png",
+    "sources": [
+      "data-lake/data-lake-1/querying-stage-files-from-stage-files-to-clean-views:step-10:image",
+      "data-lake/data-lake-1/querying-stage-files-from-stage-files-to-clean-views:step-10:image-block"
+    ],
+    "bytes": 93090,
+    "sha256": "e9cc18add82fc21c9368d5cedec8a2f37a96d787de59eec8c62d5a51bfb58eb0",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788606738923_Create_the_SWEATSUIT_SIZES_View_0rPO8lPk1.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788606738923_Create_the_SWEATSUIT_SIZES_View_0rPO8lPk1.png",
+    "localPath": "media/5684e4d15658-1788606738923_Create_the_SWEATSUIT_SIZES_View_0rPO8lPk1.png",
+    "sources": [
+      "data-lake/data-lake-1/querying-stage-files-from-stage-files-to-clean-views:step-11:image",
+      "data-lake/data-lake-1/querying-stage-files-from-stage-files-to-clean-views:step-11:image-block"
+    ],
+    "bytes": 108206,
+    "sha256": "c472aa661efe70a01faad5422104e92325593cfb70dfbf4a893523222f968801",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788606762261_Create_the_SWEATBAND_PRODUCT_LINE_View_fkdWQxotD.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788606762261_Create_the_SWEATBAND_PRODUCT_LINE_View_fkdWQxotD.png",
+    "localPath": "media/a890877cc77c-1788606762261_Create_the_SWEATBAND_PRODUCT_LINE_View_fkdWQxotD.png",
+    "sources": [
+      "data-lake/data-lake-1/querying-stage-files-from-stage-files-to-clean-views:step-12:image",
+      "data-lake/data-lake-1/querying-stage-files-from-stage-files-to-clean-views:step-12:image-block"
+    ],
+    "bytes": 182233,
+    "sha256": "bed33669379c21a05891cced7acfed749e60d89db81cbbab9ac85b91852acc80",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788606779017_SWEATBAND_COORDINATION_view_lO6qn6V11f.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788606779017_SWEATBAND_COORDINATION_view_lO6qn6V11f.png",
+    "localPath": "media/5bf0ea22c88c-1788606779017_SWEATBAND_COORDINATION_view_lO6qn6V11f.png",
+    "sources": [
+      "data-lake/data-lake-1/querying-stage-files-from-stage-files-to-clean-views:step-13:image",
+      "data-lake/data-lake-1/querying-stage-files-from-stage-files-to-clean-views:step-13:image-block"
+    ],
+    "bytes": 138008,
+    "sha256": "c62245eb712e6be9e486369935288c5449458f027253f80b231c7e67332656d9",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788608889270_Verify_the_prerequisite_views_yRFpQUAVB.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788608889270_Verify_the_prerequisite_views_yRFpQUAVB.png",
+    "localPath": "media/dea94852e85d-1788608889270_Verify_the_prerequisite_views_yRFpQUAVB.png",
+    "sources": [
+      "data-lake/data-lake-1/unstructured-data-directory-tables-joins-catalog-views-and-data-lakehouse:step-1:image",
+      "data-lake/data-lake-1/unstructured-data-directory-tables-joins-catalog-views-and-data-lakehouse:step-1:image-block"
+    ],
+    "bytes": 114615,
+    "sha256": "afbb2c4cb4b7e576bde89c9f66c94b8f42106ecbf1db74b6b8d25f12faba9cb2",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788609053253_Understand_why_image_files_behave_differently_sSZpgy6wt.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788609053253_Understand_why_image_files_behave_differently_sSZpgy6wt.png",
+    "localPath": "media/1de6a884c650-1788609053253_Understand_why_image_files_behave_differently_sSZpgy6wt.png",
+    "sources": [
+      "data-lake/data-lake-1/unstructured-data-directory-tables-joins-catalog-views-and-data-lakehouse:step-2:image",
+      "data-lake/data-lake-1/unstructured-data-directory-tables-joins-catalog-views-and-data-lakehouse:step-2:image-block"
+    ],
+    "bytes": 79744,
+    "sha256": "a3ca9474fa8b6a0ea6f90d6291da897ecac82efeb807c5b818e70a1e17f77a06",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788609106747_Explore_built-in_staged-file_metadata_columns_kq8_Ye8-O.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788609106747_Explore_built-in_staged-file_metadata_columns_kq8_Ye8-O.png",
+    "localPath": "media/17da5d4a83fb-1788609106747_Explore_built-in_staged-file_metadata_columns_kq8_Ye8-O.png",
+    "sources": [
+      "data-lake/data-lake-1/unstructured-data-directory-tables-joins-catalog-views-and-data-lakehouse:step-3:image",
+      "data-lake/data-lake-1/unstructured-data-directory-tables-joins-catalog-views-and-data-lakehouse:step-3:image-block"
+    ],
+    "bytes": 152547,
+    "sha256": "85bba629b80c008536263c4d3f49020eae09fbcdac44dd44792df3605ac78d4f",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788609144024_Query_the_Directory_Table_Chwdl717F.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788609144024_Query_the_Directory_Table_Chwdl717F.png",
+    "localPath": "media/65e619671126-1788609144024_Query_the_Directory_Table_Chwdl717F.png",
+    "sources": [
+      "data-lake/data-lake-1/unstructured-data-directory-tables-joins-catalog-views-and-data-lakehouse:step-4:image",
+      "data-lake/data-lake-1/unstructured-data-directory-tables-joins-catalog-views-and-data-lakehouse:step-4:image-block"
+    ],
+    "bytes": 299546,
+    "sha256": "46e91076f3639c35a66de69a53f59fd07295c0333aafce9fce0f735439c64400",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788609311478_Apply_functions_to_Directory_Table_columns_ideGYXWnP.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788609311478_Apply_functions_to_Directory_Table_columns_ideGYXWnP.png",
+    "localPath": "media/c0279326363f-1788609311478_Apply_functions_to_Directory_Table_columns_ideGYXWnP.png",
+    "sources": [
+      "data-lake/data-lake-1/unstructured-data-directory-tables-joins-catalog-views-and-data-lakehouse:step-5:image",
+      "data-lake/data-lake-1/unstructured-data-directory-tables-joins-catalog-views-and-data-lakehouse:step-5:image-block"
+    ],
+    "bytes": 164230,
+    "sha256": "19341978c8cd1e74762bfc7221bbf02b7decac5b7c4e7cafb24ed26e2eebc921",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788609329133_2-Apply_functions_to_Directory_Table_columns-2_G4QOptdr5.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788609329133_2-Apply_functions_to_Directory_Table_columns-2_G4QOptdr5.png",
+    "localPath": "media/21689a4f562f-1788609329133_2-Apply_functions_to_Directory_Table_columns-2_G4QOptdr5.png",
+    "sources": [
+      "data-lake/data-lake-1/unstructured-data-directory-tables-joins-catalog-views-and-data-lakehouse:step-5:image-block"
+    ],
+    "bytes": 244893,
+    "sha256": "1262616830616483edfcfdf4408b49ac3d1dc95bc91e4d1ec044e0046c55628b",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788609352254_Join_the_Directory_Table_with_an_internal_product_table_98yI1LwBy.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788609352254_Join_the_Directory_Table_with_an_internal_product_table_98yI1LwBy.png",
+    "localPath": "media/8127dd76f21f-1788609352254_Join_the_Directory_Table_with_an_internal_product_table_98yI1LwBy.png",
+    "sources": [
+      "data-lake/data-lake-1/unstructured-data-directory-tables-joins-catalog-views-and-data-lakehouse:step-6:image",
+      "data-lake/data-lake-1/unstructured-data-directory-tables-joins-catalog-views-and-data-lakehouse:step-6:image-block"
+    ],
+    "bytes": 68979,
+    "sha256": "8c46f03c1704b737a2110ddcb7d3288886f4e755a17c9ed6e67b15c54bf6c34f",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788609416921_Insert_all_10_product_records_jaE4ZJwoA.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788609416921_Insert_all_10_product_records_jaE4ZJwoA.png",
+    "localPath": "media/7d8544ca4a98-1788609416921_Insert_all_10_product_records_jaE4ZJwoA.png",
+    "sources": [
+      "data-lake/data-lake-1/unstructured-data-directory-tables-joins-catalog-views-and-data-lakehouse:step-7:image",
+      "data-lake/data-lake-1/unstructured-data-directory-tables-joins-catalog-views-and-data-lakehouse:step-7:image-block"
+    ],
+    "bytes": 167500,
+    "sha256": "3f251c5aadd0650b4ecb703db08df1cac8fa4eb59de0bfc10db8883d1fad500b",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788609458783_Join_on_the_common_filename_a8iOUi4yI.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788609458783_Join_on_the_common_filename_a8iOUi4yI.png",
+    "localPath": "media/fc5442ae4724-1788609458783_Join_on_the_common_filename_a8iOUi4yI.png",
+    "sources": [
+      "data-lake/data-lake-1/unstructured-data-directory-tables-joins-catalog-views-and-data-lakehouse:step-8:image",
+      "data-lake/data-lake-1/unstructured-data-directory-tables-joins-catalog-views-and-data-lakehouse:step-8:image-block"
+    ],
+    "bytes": 257887,
+    "sha256": "7ce2495f980db51d7ff2f6e31e3559cac27e8c5d0031c32a4a57a80cdd55b56b",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788609497463_Create_the_PRODUCT_LIST_view__rCSoBjJex.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788609497463_Create_the_PRODUCT_LIST_view__rCSoBjJex.png",
+    "localPath": "media/1633c0287bc4-1788609497463_Create_the_PRODUCT_LIST_view__rCSoBjJex.png",
+    "sources": [
+      "data-lake/data-lake-1/unstructured-data-directory-tables-joins-catalog-views-and-data-lakehouse:step-9:image",
+      "data-lake/data-lake-1/unstructured-data-directory-tables-joins-catalog-views-and-data-lakehouse:step-9:image-block"
+    ],
+    "bytes": 251454,
+    "sha256": "27fc189859c6b6776e67ded5a853c2d7f7e14aa1597439ddd08710e6e7323669",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788609557840_Step_1_-_Verify_each_input_view_eaSUh_Bru.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788609557840_Step_1_-_Verify_each_input_view_eaSUh_Bru.png",
+    "localPath": "media/cdad31259737-1788609557840_Step_1_-_Verify_each_input_view_eaSUh_Bru.png",
+    "sources": [
+      "data-lake/data-lake-1/unstructured-data-directory-tables-joins-catalog-views-and-data-lakehouse:step-10:image",
+      "data-lake/data-lake-1/unstructured-data-directory-tables-joins-catalog-views-and-data-lakehouse:step-10:image-block"
+    ],
+    "bytes": 64816,
+    "sha256": "6599bb9ba6c7c4d6ac2a7c0c4c4ec4b81caa5c4849a4d0fee212f7127b8a10cb",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788609567374_Step_2_-_Preview_the_Cartesian_product_5xzDhg0la.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788609567374_Step_2_-_Preview_the_Cartesian_product_5xzDhg0la.png",
+    "localPath": "media/2b63779dc1bf-1788609567374_Step_2_-_Preview_the_Cartesian_product_5xzDhg0la.png",
+    "sources": [
+      "data-lake/data-lake-1/unstructured-data-directory-tables-joins-catalog-views-and-data-lakehouse:step-10:image-block"
+    ],
+    "bytes": 279533,
+    "sha256": "de3caad05d57b4b922b180c28594fe92dfa351dc024bf45d39389709e54f5fbe",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788609578082_Step_3_-_Create_the_CATALOG_view_dAl1jxsmB.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788609578082_Step_3_-_Create_the_CATALOG_view_dAl1jxsmB.png",
+    "localPath": "media/226837d1490d-1788609578082_Step_3_-_Create_the_CATALOG_view_dAl1jxsmB.png",
+    "sources": [
+      "data-lake/data-lake-1/unstructured-data-directory-tables-joins-catalog-views-and-data-lakehouse:step-10:image-block"
+    ],
+    "bytes": 79541,
+    "sha256": "01cb3981db815c961b115da5380ba5eb1d987ed73e3f386d85b4d6db0642459f",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788610408162_Create_the_upsell_mapping_table_wrCthzvCJ.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788610408162_Create_the_upsell_mapping_table_wrCthzvCJ.png",
+    "localPath": "media/ef244a009202-1788610408162_Create_the_upsell_mapping_table_wrCthzvCJ.png",
+    "sources": [
+      "data-lake/data-lake-1/understand-the-data-lake-and-data-lakehouse-pattern:step-1:image",
+      "data-lake/data-lake-1/understand-the-data-lake-and-data-lakehouse-pattern:step-1:image-block"
+    ],
+    "bytes": 111686,
+    "sha256": "cefd3440c236b961f663589b6fd3fa62a7aa86ddcbfb8441b5298b90a84aa0de",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788610431813_Create_CATALOG_FOR_WEBSITE_ysVO5p7gM.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788610431813_Create_CATALOG_FOR_WEBSITE_ysVO5p7gM.png",
+    "localPath": "media/aa3fe14bf570-1788610431813_Create_CATALOG_FOR_WEBSITE_ysVO5p7gM.png",
+    "sources": [
+      "data-lake/data-lake-1/understand-the-data-lake-and-data-lakehouse-pattern:step-2:image",
+      "data-lake/data-lake-1/understand-the-data-lake-and-data-lakehouse-pattern:step-2:image-block"
+    ],
+    "bytes": 86379,
+    "sha256": "bad266e5c818534a5729cd868ae036c240169f6c1743add2bdb95326e8126275",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788610478595_Verify_the_website_view_nAVtADimz.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788610478595_Verify_the_website_view_nAVtADimz.png",
+    "localPath": "media/1eaac879dd81-1788610478595_Verify_the_website_view_nAVtADimz.png",
+    "sources": [
+      "data-lake/data-lake-1/understand-the-data-lake-and-data-lakehouse-pattern:step-3:image",
+      "data-lake/data-lake-1/understand-the-data-lake-and-data-lakehouse-pattern:step-3:image-block"
+    ],
+    "bytes": 265086,
+    "sha256": "8d2a672af1dbb0682a3c53a1572f3da5846f7f539740b380a4f8ac96fe0990c9",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788617069508_Step_2_Create_the_database_O60BNHe9E.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788617069508_Step_2_Create_the_database_O60BNHe9E.png",
+    "localPath": "media/9d5cf46709d9-1788617069508_Step_2_Create_the_database_O60BNHe9E.png",
+    "sources": [
+      "data-lake/data-lake-1/challenge-lab:step-2:image",
+      "data-lake/data-lake-1/challenge-lab:step-2:image-block"
+    ],
+    "bytes": 66034,
+    "sha256": "5260774e3b09afbcc77cc87dea3a4b29dac4abf5e5034edaa308b83bf84b0e42",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788617108467_Set_the_database_context_aqllLuOHv.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788617108467_Set_the_database_context_aqllLuOHv.png",
+    "localPath": "media/1917e4b81c4c-1788617108467_Set_the_database_context_aqllLuOHv.png",
+    "sources": [
+      "data-lake/data-lake-1/challenge-lab:step-3:image",
+      "data-lake/data-lake-1/challenge-lab:step-3:image-block"
+    ],
+    "bytes": 54094,
+    "sha256": "ab66dec93b91949d1871283adadda6ad92d4e6ce9083b716e518d8e5fa757cee",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788617195030_Remove_the_default_PUBLIC_schema_AFjRDDm9w.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788617195030_Remove_the_default_PUBLIC_schema_AFjRDDm9w.png",
+    "localPath": "media/a8dccfe91720-1788617195030_Remove_the_default_PUBLIC_schema_AFjRDDm9w.png",
+    "sources": [
+      "data-lake/data-lake-1/challenge-lab:step-4:image",
+      "data-lake/data-lake-1/challenge-lab:step-4:image-block"
+    ],
+    "bytes": 53347,
+    "sha256": "2b75ecc2a474a004064117afd607060bfcfa4ae79fdd567e6f14b9b3f3240d48",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788617258583_Create_the_TRAILS_schema_VzPHJrSa4.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788617258583_Create_the_TRAILS_schema_VzPHJrSa4.png",
+    "localPath": "media/69289ae068d1-1788617258583_Create_the_TRAILS_schema_VzPHJrSa4.png",
+    "sources": [
+      "data-lake/data-lake-1/challenge-lab:step-5:image",
+      "data-lake/data-lake-1/challenge-lab:step-5:image-block"
+    ],
+    "bytes": 58019,
+    "sha256": "a503a815e37cade30a28679d422007c29cda92852584c07048471c4d0c96bf81",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788617348169_Step_7_Confirm_the_context_5xnSEy-iC.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788617348169_Step_7_Confirm_the_context_5xnSEy-iC.png",
+    "localPath": "media/18856c7413f0-1788617348169_Step_7_Confirm_the_context_5xnSEy-iC.png",
+    "sources": [
+      "data-lake/data-lake-1/challenge-lab:step-7:image",
+      "data-lake/data-lake-1/challenge-lab:step-7:image-block"
+    ],
+    "bytes": 67040,
+    "sha256": "b12c9686843907c7cd4f5bb9a80794b9a321df67705dfcc664e4fad70fba96fa",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788617368732_Create_the_GeoJSON_stage_amDKWGNRE.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788617368732_Create_the_GeoJSON_stage_amDKWGNRE.png",
+    "localPath": "media/bb3bef9676bb-1788617368732_Create_the_GeoJSON_stage_amDKWGNRE.png",
+    "sources": [
+      "data-lake/data-lake-1/challenge-lab:step-8:image",
+      "data-lake/data-lake-1/challenge-lab:step-8:image-block"
+    ],
+    "bytes": 63074,
+    "sha256": "5f817b21b8bcf84da16aa29c03e8c0db3176b851abdecefadd150de1c94002a4",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788617380126_Step_9_Create_the_Parquet_stage_yheu0rUPW.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788617380126_Step_9_Create_the_Parquet_stage_yheu0rUPW.png",
+    "localPath": "media/b41b2a4d94c6-1788617380126_Step_9_Create_the_Parquet_stage_yheu0rUPW.png",
+    "sources": [
+      "data-lake/data-lake-1/challenge-lab:step-9:image",
+      "data-lake/data-lake-1/challenge-lab:step-9:image-block"
+    ],
+    "bytes": 65270,
+    "sha256": "516373b9e4eb9435f1c8e13c2cb8297200bb1f388f3d2b5508550e05b4b4c73b",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788617421858_Verify_both_stages_FfHpVKUrv.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788617421858_Verify_both_stages_FfHpVKUrv.png",
+    "localPath": "media/699db3c8b071-1788617421858_Verify_both_stages_FfHpVKUrv.png",
+    "sources": [
+      "data-lake/data-lake-1/challenge-lab:step-10:image",
+      "data-lake/data-lake-1/challenge-lab:step-10:image-block"
+    ],
+    "bytes": 93674,
+    "sha256": "b26d22a72494d1d565128d60f1d5ea86e33c59c4d8556193f691c9c83f88b004",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788617447976_Step_11_Upload_the_GeoJSON_files_Xd96X2eoS.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788617447976_Step_11_Upload_the_GeoJSON_files_Xd96X2eoS.png",
+    "localPath": "media/d7da2f0f7340-1788617447976_Step_11_Upload_the_GeoJSON_files_Xd96X2eoS.png",
+    "sources": [
+      "data-lake/data-lake-1/challenge-lab:step-11:image",
+      "data-lake/data-lake-1/challenge-lab:step-11:image-block"
+    ],
+    "bytes": 89288,
+    "sha256": "4312a12eb7e6cad336a466a6e794e1adf9e49fd7a9ceb74bdc6fa86c43631f00",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788617468819_Step_12_Upload_the_Parquet_file_2SqsBYnY3.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788617468819_Step_12_Upload_the_Parquet_file_2SqsBYnY3.png",
+    "localPath": "media/13f89c987d71-1788617468819_Step_12_Upload_the_Parquet_file_2SqsBYnY3.png",
+    "sources": [
+      "data-lake/data-lake-1/challenge-lab:step-12:image",
+      "data-lake/data-lake-1/challenge-lab:step-12:image-block"
+    ],
+    "bytes": 80962,
+    "sha256": "6fed4c901d78ed1bdb3d90d5175b2d2e25a4dbd245c962b84f69eeb31ddd156d",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788617504179_Step_13_Verify_the_uploaded_files_RfHTEdJtC.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788617504179_Step_13_Verify_the_uploaded_files_RfHTEdJtC.png",
+    "localPath": "media/9592c74dc509-1788617504179_Step_13_Verify_the_uploaded_files_RfHTEdJtC.png",
+    "sources": [
+      "data-lake/data-lake-1/challenge-lab:step-13:image",
+      "data-lake/data-lake-1/challenge-lab:step-13:image-block"
+    ],
+    "bytes": 52845,
+    "sha256": "9f0b611c16cc61a476b4ffe763602659448d3738605308ec71586e0703d64436",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788617527084_Step_14_Create_the_JSON_file_format_N-S55xpFd.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788617527084_Step_14_Create_the_JSON_file_format_N-S55xpFd.png",
+    "localPath": "media/b4a330eda03a-1788617527084_Step_14_Create_the_JSON_file_format_N-S55xpFd.png",
+    "sources": [
+      "data-lake/data-lake-1/challenge-lab:step-14:image",
+      "data-lake/data-lake-1/challenge-lab:step-14:image-block"
+    ],
+    "bytes": 57259,
+    "sha256": "6c44679dca6ca893350b4db78993c5f73e47fcce43048d3559a9eccb64fe459e",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788617544500_Step_15_Create_the_Parquet_file_format_6uphwUbLi.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788617544500_Step_15_Create_the_Parquet_file_format_6uphwUbLi.png",
+    "localPath": "media/ee7559574141-1788617544500_Step_15_Create_the_Parquet_file_format_6uphwUbLi.png",
+    "sources": [
+      "data-lake/data-lake-1/challenge-lab:step-15:image",
+      "data-lake/data-lake-1/challenge-lab:step-15:image-block"
+    ],
+    "bytes": 58358,
+    "sha256": "242f8e97d7b54dcf14079a8be7a2a107cac20de5d07b257118ec0b5bf38aef2f",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788617561764_Step_16_Verify_the_file_formats_8zEShHjKo.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788617561764_Step_16_Verify_the_file_formats_8zEShHjKo.png",
+    "localPath": "media/f7e5e8de214c-1788617561764_Step_16_Verify_the_file_formats_8zEShHjKo.png",
+    "sources": [
+      "data-lake/data-lake-1/challenge-lab:step-16:image",
+      "data-lake/data-lake-1/challenge-lab:step-16:image-block"
+    ],
+    "bytes": 86516,
+    "sha256": "4c31675acb5189605804f99c8e808ea27a4179c4f8b5ef25fab4fb1e2ca82a97",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788617581937_Step_17_Test_the_Parquet_file_6JKFqiLpl.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788617581937_Step_17_Test_the_Parquet_file_6JKFqiLpl.png",
+    "localPath": "media/3fb6e4394465-1788617581937_Step_17_Test_the_Parquet_file_6JKFqiLpl.png",
+    "sources": [
+      "data-lake/data-lake-1/challenge-lab:step-17:image",
+      "data-lake/data-lake-1/challenge-lab:step-17:image-block"
+    ],
+    "bytes": 293234,
+    "sha256": "febefad3628463015be4849a251c25f59e08811a84e8d22320bb8a8fd3d5004f",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1788617593918_Step_18_Test_the_GeoJSON_files_hqGXUNx5y.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1788617593918_Step_18_Test_the_GeoJSON_files_hqGXUNx5y.png",
+    "localPath": "media/ebb3eb6bccba-1788617593918_Step_18_Test_the_GeoJSON_files_hqGXUNx5y.png",
+    "sources": [
+      "data-lake/data-lake-1/challenge-lab:step-18:image",
+      "data-lake/data-lake-1/challenge-lab:step-18:image-block"
+    ],
+    "bytes": 127355,
+    "sha256": "56da0bc4e0657fd5fff48ebc1c2928d239dbc2c81dbdfb21836afcb9a7d37768",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792477180623_Parse_the_Parquet_data_joCbPZIUH.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792477180623_Parse_the_Parquet_data_joCbPZIUH.png",
+    "localPath": "media/c2f37f4628ba-1792477180623_Parse_the_Parquet_data_joCbPZIUH.png",
+    "sources": [
+      "data-lake/data-lake-2/semi-structured-geospatial-data:step-1:image",
+      "data-lake/data-lake-2/semi-structured-geospatial-data:step-1:image-block"
+    ],
+    "bytes": 219779,
+    "sha256": "6733d3d1219be733bfdb95240c232883858f2f6f6be086dd7167c314a53a93e4",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792477226932_Extract_the_trail_columns_Siuhm5FZl.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792477226932_Extract_the_trail_columns_Siuhm5FZl.png",
+    "localPath": "media/ee000caf2ed9-1792477226932_Extract_the_trail_columns_Siuhm5FZl.png",
+    "sources": [
+      "data-lake/data-lake-2/semi-structured-geospatial-data:step-2:image",
+      "data-lake/data-lake-2/semi-structured-geospatial-data:step-2:image-block"
+    ],
+    "bytes": 95288,
+    "sha256": "b581c27971cb2d2edd55689f84292213b79ffbcb8315d4e4ee958d79ba9f5c73",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792477254735_Create_the_CHERRY_CREEK_TRAIL_view_sNmz-pdh4s.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792477254735_Create_the_CHERRY_CREEK_TRAIL_view_sNmz-pdh4s.png",
+    "localPath": "media/13bda969accf-1792477254735_Create_the_CHERRY_CREEK_TRAIL_view_sNmz-pdh4s.png",
+    "sources": [
+      "data-lake/data-lake-2/semi-structured-geospatial-data:step-3:image",
+      "data-lake/data-lake-2/semi-structured-geospatial-data:step-3:image-block"
+    ],
+    "bytes": 90021,
+    "sha256": "aaaa4abb64f84d28dfc04abdf8af80be777e79869f1a88dd2722159e4e7d46b5",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792477285672_Verify_the_view_2Rk9bJ4dZ.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792477285672_Verify_the_view_2Rk9bJ4dZ.png",
+    "localPath": "media/5470955f24dd-1792477285672_Verify_the_view_2Rk9bJ4dZ.png",
+    "sources": [
+      "data-lake/data-lake-2/semi-structured-geospatial-data:step-4:image",
+      "data-lake/data-lake-2/semi-structured-geospatial-data:step-4:image-block"
+    ],
+    "bytes": 104292,
+    "sha256": "1b9e3915a4ca871b69d9a5863bbcffbe4c7e481a6be77d4f89de64b8695ac3d0",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792477299460_Create_WKT_points_and_lines_BRx_1KSbR.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792477299460_Create_WKT_points_and_lines_BRx_1KSbR.png",
+    "localPath": "media/ea74453aaaac-1792477299460_Create_WKT_points_and_lines_BRx_1KSbR.png",
+    "sources": [
+      "data-lake/data-lake-2/semi-structured-geospatial-data:step-5:image",
+      "data-lake/data-lake-2/semi-structured-geospatial-data:step-5:image-block"
+    ],
+    "bytes": 125568,
+    "sha256": "d6c2b417bd6e80538cf60854164b9dc8bcfb53e70c5eef689d5f711889972d77",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792477323074_Create_a_10-point_LINESTRING_F7nU6tZQaM.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792477323074_Create_a_10-point_LINESTRING_F7nU6tZQaM.png",
+    "localPath": "media/54d26508ab63-1792477323074_Create_a_10-point_LINESTRING_F7nU6tZQaM.png",
+    "sources": [
+      "data-lake/data-lake-2/semi-structured-geospatial-data:step-6:image",
+      "data-lake/data-lake-2/semi-structured-geospatial-data:step-6:image-block"
+    ],
+    "bytes": 38824,
+    "sha256": "0b6f1d45329c7dfb9a059ecfc061c9f62923b03fd65cfaff26021b5e378fa92d",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792477397761_Extract_the_nested_GeoJSON_fields_gKFnbN7M-.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792477397761_Extract_the_nested_GeoJSON_fields_gKFnbN7M-.png",
+    "localPath": "media/0b2111338bcb-1792477397761_Extract_the_nested_GeoJSON_fields_gKFnbN7M.png",
+    "sources": [
+      "data-lake/data-lake-2/semi-structured-geospatial-data:step-8:image",
+      "data-lake/data-lake-2/semi-structured-geospatial-data:step-8:image-block"
+    ],
+    "bytes": 139647,
+    "sha256": "66c26eac8471c8c20d85e116f1f7af8b33b103589c1d46cd87c450e6ee5871d8",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792477415488_Create_the_DENVER_AREA_TRAILS_view_NeZFgeV1p.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792477415488_Create_the_DENVER_AREA_TRAILS_view_NeZFgeV1p.png",
+    "localPath": "media/ba60d8de3d85-1792477415488_Create_the_DENVER_AREA_TRAILS_view_NeZFgeV1p.png",
+    "sources": [
+      "data-lake/data-lake-2/semi-structured-geospatial-data:step-9:image",
+      "data-lake/data-lake-2/semi-structured-geospatial-data:step-9:image-block"
+    ],
+    "bytes": 80728,
+    "sha256": "727ac2c1af9b9c2bd0df5f42be97babee564a3830d86650d5433c849cc039db2",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792477426043_10.Verify_the_view_Y0ZZtZbLZ.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792477426043_10.Verify_the_view_Y0ZZtZbLZ.png",
+    "localPath": "media/77d00dd07099-1792477426043_10.Verify_the_view_Y0ZZtZbLZ.png",
+    "sources": [
+      "data-lake/data-lake-2/semi-structured-geospatial-data:step-10:image",
+      "data-lake/data-lake-2/semi-structured-geospatial-data:step-10:image-block"
+    ],
+    "bytes": 72855,
+    "sha256": "279d197d121b23f9b47030cf2649491a8d10332a07b11be91fef15433531261f",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792483243637_Verify_Existing_Objects_vCcz-9dU_.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792483243637_Verify_Existing_Objects_vCcz-9dU_.png",
+    "localPath": "media/f5a32729782f-1792483243637_Verify_Existing_Objects_vCcz-9dU.png",
+    "sources": [
+      "data-lake/data-lake-2/geospatial-functions-boundaries:step-2:image",
+      "data-lake/data-lake-2/geospatial-functions-boundaries:step-2:image-block"
+    ],
+    "bytes": 79116,
+    "sha256": "6489ab891d70446b9a207ea326d304789604db64e514853bacb97b66b1a24d5a",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792483949715_Calculate_Trail_Length_-39HRTm7L.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792483949715_Calculate_Trail_Length_-39HRTm7L.png",
+    "localPath": "media/636d8d1964a1-1792483949715_Calculate_Trail_Length_-39HRTm7L.png",
+    "sources": [
+      "data-lake/data-lake-2/geospatial-functions-boundaries:step-4:image",
+      "data-lake/data-lake-2/geospatial-functions-boundaries:step-4:image-block"
+    ],
+    "bytes": 43916,
+    "sha256": "1774e2d8e6ad3d899ca76233c0e227339b6e00ff5ea4955d1424bc23bdc16c14",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792483972403_Update_DENVER_AREA_TRAILS_View_pyQNzgDNk.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792483972403_Update_DENVER_AREA_TRAILS_View_pyQNzgDNk.png",
+    "localPath": "media/bc15bd2d2077-1792483972403_Update_DENVER_AREA_TRAILS_View_pyQNzgDNk.png",
+    "sources": [
+      "data-lake/data-lake-2/geospatial-functions-boundaries:step-5:image",
+      "data-lake/data-lake-2/geospatial-functions-boundaries:step-5:image-block"
+    ],
+    "bytes": 58587,
+    "sha256": "d1c5b291c3a38c029fdb6c1f556122bf162e6051da435e94361ccddab83baa32",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792483993523_Create_DENVER_AREA_TRAILS_2_bwmLq0vum.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792483993523_Create_DENVER_AREA_TRAILS_2_bwmLq0vum.png",
+    "localPath": "media/8f7d333bed48-1792483993523_Create_DENVER_AREA_TRAILS_2_bwmLq0vum.png",
+    "sources": [
+      "data-lake/data-lake-2/geospatial-functions-boundaries:step-6:image",
+      "data-lake/data-lake-2/geospatial-functions-boundaries:step-6:image-block"
+    ],
+    "bytes": 49020,
+    "sha256": "cf43db084b8a51a223980cb2ed07a75911dc51654c031895b6fcb5739fb92208",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792484015011_Combine_All_Trails_KThwL0xlQ.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792484015011_Combine_All_Trails_KThwL0xlQ.png",
+    "localPath": "media/0459f77138c6-1792484015011_Combine_All_Trails_KThwL0xlQ.png",
+    "sources": [
+      "data-lake/data-lake-2/geospatial-functions-boundaries:step-7:image",
+      "data-lake/data-lake-2/geospatial-functions-boundaries:step-7:image-block"
+    ],
+    "bytes": 106830,
+    "sha256": "8d2912b47d3899151ac4eb0f47384529f046146af7196beb1f6e9a5ed6e95540",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792484060381_Calculate_Trail_Boundaries_IKEKMdwVB.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792484060381_Calculate_Trail_Boundaries_IKEKMdwVB.png",
+    "localPath": "media/8d7aba85def5-1792484060381_Calculate_Trail_Boundaries_IKEKMdwVB.png",
+    "sources": [
+      "data-lake/data-lake-2/geospatial-functions-boundaries:step-8:image",
+      "data-lake/data-lake-2/geospatial-functions-boundaries:step-8:image-block"
+    ],
+    "bytes": 84034,
+    "sha256": "a7a74f3d1b6ae866e5c797a4bc2e63df090dd61220918bec4695058ac8b62be8",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792484083599_Create_TRAILS_AND_BOUNDARIES_View_erduu2Tzh.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792484083599_Create_TRAILS_AND_BOUNDARIES_View_erduu2Tzh.png",
+    "localPath": "media/9f23ae19d946-1792484083599_Create_TRAILS_AND_BOUNDARIES_View_erduu2Tzh.png",
+    "sources": [
+      "data-lake/data-lake-2/geospatial-functions-boundaries:step-9:image",
+      "data-lake/data-lake-2/geospatial-functions-boundaries:step-9:image-block"
+    ],
+    "bytes": 55919,
+    "sha256": "df81b0a826e4a434125dca3feae48094db7faa3531bac9da045c6fb2e20eb8f6",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792484103311_Generate_Bounding_Box_Polygon_fTgCVDRTb.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792484103311_Generate_Bounding_Box_Polygon_fTgCVDRTb.png",
+    "localPath": "media/533f9be2fee7-1792484103311_Generate_Bounding_Box_Polygon_fTgCVDRTb.png",
+    "sources": [
+      "data-lake/data-lake-2/geospatial-functions-boundaries:step-10:image",
+      "data-lake/data-lake-2/geospatial-functions-boundaries:step-10:image-block"
+    ],
+    "bytes": 44767,
+    "sha256": "0fd6e75bcee094dcfa262c2586015de21b032fb9ef28c90348a69bf0444279e0",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792484125494_Verification_pIMmscib4.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792484125494_Verification_pIMmscib4.png",
+    "localPath": "media/2583e2a2dc24-1792484125494_Verification_pIMmscib4.png",
+    "sources": [
+      "data-lake/data-lake-2/geospatial-functions-boundaries:step-11:image",
+      "data-lake/data-lake-2/geospatial-functions-boundaries:step-11:image-block"
+    ],
+    "bytes": 98176,
+    "sha256": "414d40d55fc48c974fd1e2a449f725a53b2f0e9b13ba12b3c530894284015ac9",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792496413846_Access_OpenStreetMap_Denver_Data_6A9-LMz9t.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792496413846_Access_OpenStreetMap_Denver_Data_6A9-LMz9t.png",
+    "localPath": "media/404653cc7e18-1792496413846_Access_OpenStreetMap_Denver_Data_6A9-LMz9t.png",
+    "sources": [
+      "data-lake/data-lake-2/openstreetmap-distance-analysis:step-1:image",
+      "data-lake/data-lake-2/openstreetmap-distance-analysis:step-1:image-block"
+    ],
+    "bytes": 108411,
+    "sha256": "61312026ec4e94ae4824d946b7cdd0bd7eb241cebec529c0dfd6388e021b9bf5",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792496430175_Denver_Data_-_databasedbget_86XuRe1Mhd.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792496430175_Denver_Data_-_databasedbget_86XuRe1Mhd.png",
+    "localPath": "media/e4583f518afb-1792496430175_Denver_Data_-_databasedbget_86XuRe1Mhd.png",
+    "sources": [
+      "data-lake/data-lake-2/openstreetmap-distance-analysis:step-1:image-block"
+    ],
+    "bytes": 45286,
+    "sha256": "afe1c35637570abdc55102198011e90d29431a9caa2509043357103dd46459d5",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792496442391_denverdata-name_YykKrPQbP.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792496442391_denverdata-name_YykKrPQbP.png",
+    "localPath": "media/df3af4535b36-1792496442391_denverdata-name_YykKrPQbP.png",
+    "sources": [
+      "data-lake/data-lake-2/openstreetmap-distance-analysis:step-1:image-block"
+    ],
+    "bytes": 50745,
+    "sha256": "9bff836a17d0149740dd0a0a77fcfed876140ee78e40584e639dcf15ef856e89",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792496564092_OpenStreetMap___Distance_Analysis_Obunh_Gui.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792496564092_OpenStreetMap___Distance_Analysis_Obunh_Gui.png",
+    "localPath": "media/813c0da01b3c-1792496564092_OpenStreetMap___Distance_Analysis_Obunh_Gui.png",
+    "sources": [
+      "data-lake/data-lake-2/openstreetmap-distance-analysis:step-2:image",
+      "data-lake/data-lake-2/openstreetmap-distance-analysis:step-2:image-block"
+    ],
+    "bytes": 62870,
+    "sha256": "89dfe6555b1a4e0f2fc7e8ae963be1ba51e1fd8feb1b41a505567d1d24e7cc62",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792496573067_openstreet-map_distance-analysis-2_xDjytQ0Lk.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792496573067_openstreet-map_distance-analysis-2_xDjytQ0Lk.png",
+    "localPath": "media/f58bdab32df5-1792496573067_openstreet-map_distance-analysis-2_xDjytQ0Lk.png",
+    "sources": [
+      "data-lake/data-lake-2/openstreetmap-distance-analysis:step-2:image-block"
+    ],
+    "bytes": 36315,
+    "sha256": "6a080f69f25290e6a2919157acf0dc11cf1c6efa8644f64aa84852b1615c1a27",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792496590136_Create_the_Distance_UDFs_X2UesuZgp.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792496590136_Create_the_Distance_UDFs_X2UesuZgp.png",
+    "localPath": "media/0b7478bc9397-1792496590136_Create_the_Distance_UDFs_X2UesuZgp.png",
+    "sources": [
+      "data-lake/data-lake-2/openstreetmap-distance-analysis:step-3:image",
+      "data-lake/data-lake-2/openstreetmap-distance-analysis:step-3:image-block"
+    ],
+    "bytes": 79743,
+    "sha256": "c76fad87efa29825edaccacda5c4b0465d58cc399060dc0dca2969aaf3795667",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792496601941_UDF_2___accept_a_GEOGRAPHY_object_1BdQjM1Nu.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792496601941_UDF_2___accept_a_GEOGRAPHY_object_1BdQjM1Nu.png",
+    "localPath": "media/ccfe82a3ede3-1792496601941_UDF_2___accept_a_GEOGRAPHY_object_1BdQjM1Nu.png",
+    "sources": [
+      "data-lake/data-lake-2/openstreetmap-distance-analysis:step-4:image",
+      "data-lake/data-lake-2/openstreetmap-distance-analysis:step-4:image-block"
+    ],
+    "bytes": 65821,
+    "sha256": "f18a52b643d0d4acd0f264a93e55a97d086844d841efd87d7668c203d4bb9baa",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792496622264_BUILD-THE-COMPETITION-VIEW_98_-vDRRE.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792496622264_BUILD-THE-COMPETITION-VIEW_98_-vDRRE.png",
+    "localPath": "media/26e039a51768-1792496622264_BUILD-THE-COMPETITION-VIEW_98_-vDRRE.png",
+    "sources": [
+      "data-lake/data-lake-2/openstreetmap-distance-analysis:step-5:image",
+      "data-lake/data-lake-2/openstreetmap-distance-analysis:step-5:image-block"
+    ],
+    "bytes": 79112,
+    "sha256": "1bac710664f5acb35a8cfb1b42dd416f9c98b6498a11abcb5854253c5f812fcf",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792496751183_Create_the_Bike-Shop_View_dFwEStFvh.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792496751183_Create_the_Bike-Shop_View_dFwEStFvh.png",
+    "localPath": "media/af061772e28a-1792496751183_Create_the_Bike-Shop_View_dFwEStFvh.png",
+    "sources": [
+      "data-lake/data-lake-2/openstreetmap-distance-analysis:step-6:image",
+      "data-lake/data-lake-2/openstreetmap-distance-analysis:step-6:image-block"
+    ],
+    "bytes": 47566,
+    "sha256": "2f1b37a5ce9c8d27ef342153fdac40b18bc92a2ae994430b7ed501b07890cf85",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792496766522_VERIFICATION_Nx79zpkWo.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792496766522_VERIFICATION_Nx79zpkWo.png",
+    "localPath": "media/dcfc98fb7260-1792496766522_VERIFICATION_Nx79zpkWo.png",
+    "sources": [
+      "data-lake/data-lake-2/openstreetmap-distance-analysis:step-7:image",
+      "data-lake/data-lake-2/openstreetmap-distance-analysis:step-7:image-block"
+    ],
+    "bytes": 43012,
+    "sha256": "a5fddd7dd5278738b0647391bdcd0ceae8122898c7cb6d6fc47e4c3cb2943eaa",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792648397764_Set_the_Worksheet_Context_IKEUxhMKn.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792648397764_Set_the_Worksheet_Context_IKEUxhMKn.png",
+    "localPath": "media/991d9dce4a9c-1792648397764_Set_the_Worksheet_Context_IKEUxhMKn.png",
+    "sources": [
+      "data-lake/data-lake-2/external-tables-materialized-views:step-1:image",
+      "data-lake/data-lake-2/external-tables-materialized-views:step-1:image-block"
+    ],
+    "bytes": 36246,
+    "sha256": "dc990643e141d392698932d5784b633c3fcce1fc0d8f8e0a43335d03619fa78d",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792648410061_Create_the_External_S3_Stage_WVYu3GvhR.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792648410061_Create_the_External_S3_Stage_WVYu3GvhR.png",
+    "localPath": "media/89413aded48d-1792648410061_Create_the_External_S3_Stage_WVYu3GvhR.png",
+    "sources": [
+      "data-lake/data-lake-2/external-tables-materialized-views:step-2:image",
+      "data-lake/data-lake-2/external-tables-materialized-views:step-2:image-block"
+    ],
+    "bytes": 101470,
+    "sha256": "89e34d313e2eedf4110f9fd868d3565c4d794ba337f21bf9ec77a2505b80b0e9",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792648423302_Create_the_External_Table_use_account_admin_xiWyJJ1eq.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792648423302_Create_the_External_Table_use_account_admin_xiWyJJ1eq.png",
+    "localPath": "media/de0a8351edbe-1792648423302_Create_the_External_Table_use_account_admin_xiWyJJ1eq.png",
+    "sources": [
+      "data-lake/data-lake-2/external-tables-materialized-views:step-3:image",
+      "data-lake/data-lake-2/external-tables-materialized-views:step-3:image-block"
+    ],
+    "bytes": 64195,
+    "sha256": "fa4e8fb9253a92fbde994ed8c8fdeb46558d759b440869b05cfdee4a72fe1bd2",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792648439381_Validate_the_table_fR_Tbjvouc.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792648439381_Validate_the_table_fR_Tbjvouc.png",
+    "localPath": "media/89aa4faecdcf-1792648439381_Validate_the_table_fR_Tbjvouc.png",
+    "sources": [
+      "data-lake/data-lake-2/external-tables-materialized-views:step-4:image",
+      "data-lake/data-lake-2/external-tables-materialized-views:step-4:image-block"
+    ],
+    "bytes": 34890,
+    "sha256": "a47a070a86f1ecdd6ac41c008b58648f1d5bac84131d4f3640facccf7db5e2a4",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792648617981_validate-the-view_gWeMPjlOi.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792648617981_validate-the-view_gWeMPjlOi.png",
+    "localPath": "media/11523d0b40dc-1792648617981_validate-the-view_gWeMPjlOi.png",
+    "sources": [
+      "data-lake/data-lake-2/external-tables-materialized-views:step-6:image",
+      "data-lake/data-lake-2/external-tables-materialized-views:step-6:image-block"
+    ],
+    "bytes": 34079,
+    "sha256": "fba56cfacb367fb0928de632d431dc73a0a72824fed1e1b42dd78a77f92264cd",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1792648706686_Create_the_Secure_Materialized_View_DMxP3ygau.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1792648706686_Create_the_Secure_Materialized_View_DMxP3ygau.png",
+    "localPath": "media/876f84c584ce-1792648706686_Create_the_Secure_Materialized_View_DMxP3ygau.png",
+    "sources": [
+      "data-lake/data-lake-2/external-tables-materialized-views:step-5:image",
+      "data-lake/data-lake-2/external-tables-materialized-views:step-5:image-block"
+    ],
+    "bytes": 46084,
+    "sha256": "6366301cac64611d163d6580dbb895acca88ce88baf84fb90a545078803cb354",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796579095570_Fill_out_the_signup_form_EPgC68IZ1.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796579095570_Fill_out_the_signup_form_EPgC68IZ1.png",
+    "localPath": "media/0b5e3fe88c89-1796579095570_Fill_out_the_signup_form_EPgC68IZ1.png",
+    "sources": [
+      "data-warehousing/account-creation/snowflake-account-creation-snowflake-university-onboarding:step-3:image",
+      "data-warehousing/account-creation/snowflake-account-creation-snowflake-university-onboarding:step-3:image-block"
+    ],
+    "bytes": 28632,
+    "sha256": "10598aa44058229ce3871ab4f68ca4937f871db385c9eaf51e4c2af60d81dd0d",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796579107822_Select_Snowflake_configuration_EowyF7Wh5.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796579107822_Select_Snowflake_configuration_EowyF7Wh5.png",
+    "localPath": "media/ea96d048fc8c-1796579107822_Select_Snowflake_configuration_EowyF7Wh5.png",
+    "sources": [
+      "data-warehousing/account-creation/snowflake-account-creation-snowflake-university-onboarding:step-4:image",
+      "data-warehousing/account-creation/snowflake-account-creation-snowflake-university-onboarding:step-4:image-block"
+    ],
+    "bytes": 30719,
+    "sha256": "687a7e35a7cc7603ccf3c4080daa831a49403df5e84e1ab319435564307472d9",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796579180598_click_the_activation_link_uSCGLXt-e.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796579180598_click_the_activation_link_uSCGLXt-e.png",
+    "localPath": "media/387121d46ecc-1796579180598_click_the_activation_link_uSCGLXt-e.png",
+    "sources": [
+      "data-warehousing/account-creation/snowflake-account-creation-snowflake-university-onboarding:step-5:image",
+      "data-warehousing/account-creation/snowflake-account-creation-snowflake-university-onboarding:step-5:image-block"
+    ],
+    "bytes": 93957,
+    "sha256": "8fefd502061dfeb7dbbb7bda7e9d8c205461c21cfc5198ad8db31b70a77912e0",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796579203810_click_the_activation_link_i1Q-wfpPvI.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796579203810_click_the_activation_link_i1Q-wfpPvI.png",
+    "localPath": "media/bdc47bd2852f-1796579203810_click_the_activation_link_i1Q-wfpPvI.png",
+    "sources": [
+      "data-warehousing/account-creation/snowflake-account-creation-snowflake-university-onboarding:step-6:image",
+      "data-warehousing/account-creation/snowflake-account-creation-snowflake-university-onboarding:step-6:image-block"
+    ],
+    "bytes": 93957,
+    "sha256": "8fefd502061dfeb7dbbb7bda7e9d8c205461c21cfc5198ad8db31b70a77912e0",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796580078885_Sign_in_to_Snowsight_jlRH4YEg2.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796580078885_Sign_in_to_Snowsight_jlRH4YEg2.png",
+    "localPath": "media/8aded2c5ef78-1796580078885_Sign_in_to_Snowsight_jlRH4YEg2.png",
+    "sources": [
+      "data-warehousing/account-creation/snowflake-account-creation-snowflake-university-onboarding:step-7:image",
+      "data-warehousing/account-creation/snowflake-account-creation-snowflake-university-onboarding:step-7:image-block"
+    ],
+    "bytes": 130041,
+    "sha256": "30f8d9fd357719b1d5525b629f8395fef8700520bfb8fbe6677aeaea2187c9f3",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796580095358_Record_account_setup_details_eG2UyW3kV.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796580095358_Record_account_setup_details_eG2UyW3kV.png",
+    "localPath": "media/546e05c3f6bd-1796580095358_Record_account_setup_details_eG2UyW3kV.png",
+    "sources": [
+      "data-warehousing/account-creation/snowflake-account-creation-snowflake-university-onboarding:step-8:image",
+      "data-warehousing/account-creation/snowflake-account-creation-snowflake-university-onboarding:step-8:image-block"
+    ],
+    "bytes": 102021,
+    "sha256": "eb0e8aacc5591c29693206dc2fae51d1134cfd8e5189a67d154537b1a54fe6b1",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796580127427_Open_Snowflake_University_39u9g98eV.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796580127427_Open_Snowflake_University_39u9g98eV.png",
+    "localPath": "media/e8a2c1cd07d8-1796580127427_Open_Snowflake_University_39u9g98eV.png",
+    "sources": [
+      "data-warehousing/account-creation/snowflake-account-creation-snowflake-university-onboarding:step-9:image",
+      "data-warehousing/account-creation/snowflake-account-creation-snowflake-university-onboarding:step-9:image-block"
+    ],
+    "bytes": 180376,
+    "sha256": "5dc4235dbfd971a38e54b602770092fb7b913528f7fc7284bf6111098c051c8f",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796580184280_Create_or_access_your_learning_profile_gixoq9KuK.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796580184280_Create_or_access_your_learning_profile_gixoq9KuK.png",
+    "localPath": "media/1270d18b5d61-1796580184280_Create_or_access_your_learning_profile_gixoq9KuK.png",
+    "sources": [
+      "data-warehousing/account-creation/snowflake-account-creation-snowflake-university-onboarding:step-10:image",
+      "data-warehousing/account-creation/snowflake-account-creation-snowflake-university-onboarding:step-10:image-block"
+    ],
+    "bytes": 466874,
+    "sha256": "02aa9f352cae6e696a14cc63c631156edb70669b5102062d924b290d20c42c10",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796580250488_Screenshot_2026-12-06_232207_XczUaVlso.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796580250488_Screenshot_2026-12-06_232207_XczUaVlso.png",
+    "localPath": "media/6db862b73b68-1796580250488_Screenshot_2026-12-06_232207_XczUaVlso.png",
+    "sources": [
+      "data-warehousing/account-creation/snowflake-account-creation-snowflake-university-onboarding:step-11:image",
+      "data-warehousing/account-creation/snowflake-account-creation-snowflake-university-onboarding:step-11:image-block"
+    ],
+    "bytes": 67915,
+    "sha256": "4c604745331a20e30973d7cf2c5c226fe8a0f81eeb398850ee6f2525ec969be8",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796580264156_Screenshot_2026-12-06_232231_9B9h-Tv0a.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796580264156_Screenshot_2026-12-06_232231_9B9h-Tv0a.png",
+    "localPath": "media/0d3f1ef9ac38-1796580264156_Screenshot_2026-12-06_232231_9B9h-Tv0a.png",
+    "sources": [
+      "data-warehousing/account-creation/snowflake-account-creation-snowflake-university-onboarding:step-11:image-block"
+    ],
+    "bytes": 40020,
+    "sha256": "b8430a36195b35b354e293de6b0b9dba820079bb708e33456fac07b22751c2d4",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796580283424_Screenshot_2026-12-06_232506_bPEJEv5c5.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796580283424_Screenshot_2026-12-06_232506_bPEJEv5c5.png",
+    "localPath": "media/edac24eff1a9-1796580283424_Screenshot_2026-12-06_232506_bPEJEv5c5.png",
+    "sources": [
+      "data-warehousing/account-creation/snowflake-account-creation-snowflake-university-onboarding:step-12:image",
+      "data-warehousing/account-creation/snowflake-account-creation-snowflake-university-onboarding:step-12:image-block"
+    ],
+    "bytes": 35217,
+    "sha256": "9d9a677de0a639b1ac837f84589409cf4de53dd086b6d5043587b5c571b7abf4",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796580311196_Screenshot_2026-12-06_232525_HnsYlen6R.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796580311196_Screenshot_2026-12-06_232525_HnsYlen6R.png",
+    "localPath": "media/baf25186688d-1796580311196_Screenshot_2026-12-06_232525_HnsYlen6R.png",
+    "sources": [
+      "data-warehousing/account-creation/snowflake-account-creation-snowflake-university-onboarding:step-12:image-block"
+    ],
+    "bytes": 30374,
+    "sha256": "57fefe71988b26efbac6f02eadb281611d971de833e19e6463a56f8b39344740",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796580329011_Screenshot_2026-12-06_232733_s8QNKde7QN.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796580329011_Screenshot_2026-12-06_232733_s8QNKde7QN.png",
+    "localPath": "media/f5a82440e6ba-1796580329011_Screenshot_2026-12-06_232733_s8QNKde7QN.png",
+    "sources": [
+      "data-warehousing/account-creation/snowflake-account-creation-snowflake-university-onboarding:step-13:image",
+      "data-warehousing/account-creation/snowflake-account-creation-snowflake-university-onboarding:step-13:image-block"
+    ],
+    "bytes": 32012,
+    "sha256": "9d57d47039e6d76dc2b40d874e26684f9c8c72c28fe2530b9335cc64b465e8c2",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796580339195_Screenshot_2026-12-06_232748_tbacfMMTg.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796580339195_Screenshot_2026-12-06_232748_tbacfMMTg.png",
+    "localPath": "media/59e44ba07e48-1796580339195_Screenshot_2026-12-06_232748_tbacfMMTg.png",
+    "sources": [
+      "data-warehousing/account-creation/snowflake-account-creation-snowflake-university-onboarding:step-13:image-block"
+    ],
+    "bytes": 34587,
+    "sha256": "e6f9c7ae97760cea12d4b1fc93a46b7c95f319c10399f9ba7c69e86aa37683da",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796934484218_uni-kishore_oxcLZ9F2R.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796934484218_uni-kishore_oxcLZ9F2R.png",
+    "localPath": "media/f448ce04a8d4-1796934484218_uni-kishore_oxcLZ9F2R.png",
+    "sources": [
+      "data-engineering/project-kickoff/game-audience-log-ingestion:step-3:image",
+      "data-engineering/project-kickoff/game-audience-log-ingestion:step-3:image-block"
+    ],
+    "bytes": 84416,
+    "sha256": "1378bb5aa75107bcdbac74a94a2e4a695db3da21e5bc03ceeefea2392da0c3e7",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796934583569_unni-querylog_tzI-s9xBd.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796934583569_unni-querylog_tzI-s9xBd.png",
+    "localPath": "media/414acd0b2ec4-1796934583569_unni-querylog_tzI-s9xBd.png",
+    "sources": [
+      "data-engineering/project-kickoff/game-audience-log-ingestion:step-4:image",
+      "data-engineering/project-kickoff/game-audience-log-ingestion:step-4:image-block"
+    ],
+    "bytes": 331531,
+    "sha256": "18ca1bcf883edef7fd7590bf643119e884a454e5654e3d7e91b9ebadc034b70d",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796934633803_unikishore-copy_SzFIdKjIRY.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796934633803_unikishore-copy_SzFIdKjIRY.png",
+    "localPath": "media/dace289f8240-1796934633803_unikishore-copy_SzFIdKjIRY.png",
+    "sources": [
+      "data-engineering/project-kickoff/game-audience-log-ingestion:step-5:image",
+      "data-engineering/project-kickoff/game-audience-log-ingestion:step-5:image-block"
+    ],
+    "bytes": 60047,
+    "sha256": "46661af4b4548a9b014079c47c22024df6de9c54fee02f9eeb04319668584be9",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796934691970_uni-rawlog-query_J_3bjKssm.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796934691970_uni-rawlog-query_J_3bjKssm.png",
+    "localPath": "media/8322d4791ef5-1796934691970_uni-rawlog-query_J_3bjKssm.png",
+    "sources": [
+      "data-engineering/project-kickoff/game-audience-log-ingestion:step-5:image-block"
+    ],
+    "bytes": 315058,
+    "sha256": "9fde09ead79cdb16c340cd97d0afe90bf8df2000ec4c2941d91d96eacd11b426",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796934751534_uni-select_ZlVW3Jsha.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796934751534_uni-select_ZlVW3Jsha.png",
+    "localPath": "media/06b4f222dd8a-1796934751534_uni-select_ZlVW3Jsha.png",
+    "sources": [
+      "data-engineering/project-kickoff/game-audience-log-ingestion:step-6:image",
+      "data-engineering/project-kickoff/game-audience-log-ingestion:step-6:image-block"
+    ],
+    "bytes": 309212,
+    "sha256": "61e99a6d0d292c8f50c1fd07de92f745d7f0ac39f3446c70c2ea0f32d66d82fd",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796934823034_uni_logscount_R3ytElt4n.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796934823034_uni_logscount_R3ytElt4n.png",
+    "localPath": "media/ac6e70d9f4ea-1796934823034_uni_logscount_R3ytElt4n.png",
+    "sources": [
+      "data-engineering/project-kickoff/game-audience-log-ingestion:step-8:image",
+      "data-engineering/project-kickoff/game-audience-log-ingestion:step-8:image-block"
+    ],
+    "bytes": 45820,
+    "sha256": "2da3dc367063be9edcd61dfbdc3125296ee4aeb224b103876b157e9296393071",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796935132106_TimeStamp_zxez71AZS.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796935132106_TimeStamp_zxez71AZS.png",
+    "localPath": "media/9991c9f679d9-1796935132106_TimeStamp_zxez71AZS.png",
+    "sources": [
+      "data-engineering/project-kickoff/evolving-json-feed-filtered-view:step-2:image",
+      "data-engineering/project-kickoff/evolving-json-feed-filtered-view:step-2:image-block"
+    ],
+    "bytes": 44089,
+    "sha256": "b3c66b6cb8e4b66afbb0552a248f6bea2d79f805ecebe47669a2642a42562bc6",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796935207964_updated_feed_7Rv7Qg2d4.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796935207964_updated_feed_7Rv7Qg2d4.png",
+    "localPath": "media/9e7169828de8-1796935207964_updated_feed_7Rv7Qg2d4.png",
+    "sources": [
+      "data-engineering/project-kickoff/evolving-json-feed-filtered-view:step-4:image",
+      "data-engineering/project-kickoff/evolving-json-feed-filtered-view:step-4:image-block"
+    ],
+    "bytes": 233358,
+    "sha256": "d2d5fc10d39f06027921cb5f10ac0b175dc1815a545a4bc851a62095118b7b21",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796935294033_copyinto-updatedfeed_M5Qd1QHUI.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796935294033_copyinto-updatedfeed_M5Qd1QHUI.png",
+    "localPath": "media/c5f6cf687e35-1796935294033_copyinto-updatedfeed_M5Qd1QHUI.png",
+    "sources": [
+      "data-engineering/project-kickoff/evolving-json-feed-filtered-view:step-4:image-block"
+    ],
+    "bytes": 30588,
+    "sha256": "6f3a21b172613346bc7075ee779f73f4bff8c39a80c4ba4fed701f6399fead83",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796935357271_Compare_the_Two__BVwc7Rm8-.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796935357271_Compare_the_Two__BVwc7Rm8-.png",
+    "localPath": "media/ecff04bf11e0-1796935357271_Compare_the_Two__BVwc7Rm8.png",
+    "sources": [
+      "data-engineering/project-kickoff/evolving-json-feed-filtered-view:step-4:image-block"
+    ],
+    "bytes": 217626,
+    "sha256": "13e2dee2f3fd5b63356e4e0fcd7b496305e0b38d385517eef8ed1578c059843a",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796935448623_iltered_log_rows_quNQlS6f5.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796935448623_iltered_log_rows_quNQlS6f5.png",
+    "localPath": "media/4e2e38528062-1796935448623_iltered_log_rows_quNQlS6f5.png",
+    "sources": [
+      "data-engineering/project-kickoff/evolving-json-feed-filtered-view:step-5:image",
+      "data-engineering/project-kickoff/evolving-json-feed-filtered-view:step-5:image-block"
+    ],
+    "bytes": 44537,
+    "sha256": "db0a1dd2f03f30a211be2dfc3c709ccf878d11d9ee90340ba76a8b44db39a433",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796935493853_Investigate_Prajina_KkONgnSOD.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796935493853_Investigate_Prajina_KkONgnSOD.png",
+    "localPath": "media/87f22ed2b518-1796935493853_Investigate_Prajina_KkONgnSOD.png",
+    "sources": [
+      "data-engineering/project-kickoff/evolving-json-feed-filtered-view:step-5:image-block"
+    ],
+    "bytes": 57897,
+    "sha256": "00cde75bc6fa7bd5b59579da69e2782d81dc63950b160952874615fe2343710f",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796935725863_Confirm_the_DNGW02_g0EGYju8p.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796935725863_Confirm_the_DNGW02_g0EGYju8p.png",
+    "localPath": "media/a316deb71c69-1796935725863_Confirm_the_DNGW02_g0EGYju8p.png",
+    "sources": [
+      "data-engineering/ip-geolocation-local-time-enhancement/ip-geolocation-local-time-enhancement-lab:step-1:image",
+      "data-engineering/ip-geolocation-local-time-enhancement/ip-geolocation-local-time-enhancement-lab:step-1:image-block"
+    ],
+    "bytes": 93154,
+    "sha256": "9ec750df8cf4d77e2ffd5c2ecc8ff614ebb1dda8c71c02e7037ddbcff0ee999a",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796935770704_enhanced_layer_DXzGaEOszy.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796935770704_enhanced_layer_DXzGaEOszy.png",
+    "localPath": "media/8beb152f951b-1796935770704_enhanced_layer_DXzGaEOszy.png",
+    "sources": [
+      "data-engineering/ip-geolocation-local-time-enhancement/ip-geolocation-local-time-enhancement-lab:step-2:image",
+      "data-engineering/ip-geolocation-local-time-enhancement/ip-geolocation-local-time-enhancement-lab:step-2:image-block"
+    ],
+    "bytes": 38319,
+    "sha256": "e9921ab2846001869577b883c7607a60b6a07c2ad6a26a0f05d8d3d0fa5a6b89",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796935808218_Parse_Prajinas_IP_Address_toRDf1h0y.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796935808218_Parse_Prajinas_IP_Address_toRDf1h0y.png",
+    "localPath": "media/577a07180197-1796935808218_Parse_Prajinas_IP_Address_toRDf1h0y.png",
+    "sources": [
+      "data-engineering/ip-geolocation-local-time-enhancement/ip-geolocation-local-time-enhancement-lab:step-3:image",
+      "data-engineering/ip-geolocation-local-time-enhancement/ip-geolocation-local-time-enhancement-lab:step-3:image-block"
+    ],
+    "bytes": 56669,
+    "sha256": "9f458b2c03a3cbdf3d06303cf14c29b43151af0baac94d87227f77298d8af555",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796935876509_Test_PARSE_IP_KgzZ6UUWZ.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796935876509_Test_PARSE_IP_KgzZ6UUWZ.png",
+    "localPath": "media/be5d4fee64d6-1796935876509_Test_PARSE_IP_KgzZ6UUWZ.png",
+    "sources": [
+      "data-engineering/ip-geolocation-local-time-enhancement/ip-geolocation-local-time-enhancement-lab:step-4:image",
+      "data-engineering/ip-geolocation-local-time-enhancement/ip-geolocation-local-time-enhancement-lab:step-4:image-block"
+    ],
+    "bytes": 49783,
+    "sha256": "de369c14912b0ddc08dd4d2ec9a625c71eaa7e99bdef4df4b4714ea73f28564d",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796936027510_IPInfo_Marketplace_w5lFfQYhq.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796936027510_IPInfo_Marketplace_w5lFfQYhq.png",
+    "localPath": "media/84bf379041d4-1796936027510_IPInfo_Marketplace_w5lFfQYhq.png",
+    "sources": [
+      "data-engineering/ip-geolocation-local-time-enhancement/ip-geolocation-local-time-enhancement-lab:step-5:image",
+      "data-engineering/ip-geolocation-local-time-enhancement/ip-geolocation-local-time-enhancement-lab:step-5:image-block"
+    ],
+    "bytes": 165695,
+    "sha256": "4ea087751bb9409e18af6014a7367fcf628865a687ce508f31c13298c3563c93",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796936145224_IPINFO_GEOLOC_get_s2Zsm_QKf.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796936145224_IPINFO_GEOLOC_get_s2Zsm_QKf.png",
+    "localPath": "media/3feec7a7a687-1796936145224_IPINFO_GEOLOC_get_s2Zsm_QKf.png",
+    "sources": [
+      "data-engineering/ip-geolocation-local-time-enhancement/ip-geolocation-local-time-enhancement-lab:step-5:image-block"
+    ],
+    "bytes": 58145,
+    "sha256": "cb99baeeb2c23cf31f3946cd2e96c17278f6d999ec03d97178bb4917e1d2f9e0",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796936233422_IPINFO_GEOLOC.DEMO.LOCATION_r2rIKeSv9.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796936233422_IPINFO_GEOLOC.DEMO.LOCATION_r2rIKeSv9.png",
+    "localPath": "media/f70b1fc21c05-1796936233422_IPINFO_GEOLOC.DEMO.LOCATION_r2rIKeSv9.png",
+    "sources": [
+      "data-engineering/ip-geolocation-local-time-enhancement/ip-geolocation-local-time-enhancement-lab:step-5:image-block"
+    ],
+    "bytes": 250836,
+    "sha256": "9284c027e34e490fe78384098b82ee31012db0fb32e1f4eb61e3db0996eab550",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796936285964_Test_IP-to-Location_Joins_i014dzbql.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796936285964_Test_IP-to-Location_Joins_i014dzbql.png",
+    "localPath": "media/90533a7b42ac-1796936285964_Test_IP-to-Location_Joins_i014dzbql.png",
+    "sources": [
+      "data-engineering/ip-geolocation-local-time-enhancement/ip-geolocation-local-time-enhancement-lab:step-6:image",
+      "data-engineering/ip-geolocation-local-time-enhancement/ip-geolocation-local-time-enhancement-lab:step-6:image-block"
+    ],
+    "bytes": 65096,
+    "sha256": "7d010ceb84669bc56702ac1aee628060b794f59ebb7edb456fee1f597c3c318f",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796936336157_Basic_join_for_all_log_rows_v416gk5aD.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796936336157_Basic_join_for_all_log_rows_v416gk5aD.png",
+    "localPath": "media/612d6bb337df-1796936336157_Basic_join_for_all_log_rows_v416gk5aD.png",
+    "sources": [
+      "data-engineering/ip-geolocation-local-time-enhancement/ip-geolocation-local-time-enhancement-lab:step-7:image",
+      "data-engineering/ip-geolocation-local-time-enhancement/ip-geolocation-local-time-enhancement-lab:step-7:image-block"
+    ],
+    "bytes": 265331,
+    "sha256": "c41ba7ed80d62629defe2388b207a9d1a23f46bcbed159942baaa4190356bcd2",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796936429722_Efficient_IPInfo-function_join_M1lpy7waL.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796936429722_Efficient_IPInfo-function_join_M1lpy7waL.png",
+    "localPath": "media/c6a7a313087a-1796936429722_Efficient_IPInfo-function_join_M1lpy7waL.png",
+    "sources": [
+      "data-engineering/ip-geolocation-local-time-enhancement/ip-geolocation-local-time-enhancement-lab:step-8:image",
+      "data-engineering/ip-geolocation-local-time-enhancement/ip-geolocation-local-time-enhancement-lab:step-8:image-block"
+    ],
+    "bytes": 234560,
+    "sha256": "482029fd5e0106e5ad56d732f6d6b8cfcabacfaa151be9765f67da07186da9c7",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796936505661_Add_Local_Time_and_Day_Name_CLB_mUPpW.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796936505661_Add_Local_Time_and_Day_Name_CLB_mUPpW.png",
+    "localPath": "media/e1e2ff2afda0-1796936505661_Add_Local_Time_and_Day_Name_CLB_mUPpW.png",
+    "sources": [
+      "data-engineering/ip-geolocation-local-time-enhancement/ip-geolocation-local-time-enhancement-lab:step-9:image",
+      "data-engineering/ip-geolocation-local-time-enhancement/ip-geolocation-local-time-enhancement-lab:step-9:image-block"
+    ],
+    "bytes": 259370,
+    "sha256": "9c42e3757ad7aa0f1c473ebfba30287e2a0d050efef8db7fdac156ff04707602",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796936579456_Add_the_local_weekday_vFhIVgGxB.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796936579456_Add_the_local_weekday_vFhIVgGxB.png",
+    "localPath": "media/87b9a90a9c71-1796936579456_Add_the_local_weekday_vFhIVgGxB.png",
+    "sources": [
+      "data-engineering/ip-geolocation-local-time-enhancement/ip-geolocation-local-time-enhancement-lab:step-10:image",
+      "data-engineering/ip-geolocation-local-time-enhancement/ip-geolocation-local-time-enhancement-lab:step-10:image-block"
+    ],
+    "bytes": 275173,
+    "sha256": "0bb9776648c000446565cc011240425641a17196039e02b3afbde9b16748d9db",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796936641794_Create_the_Time-of-Day_Lookup_jHaIv1m3L.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796936641794_Create_the_Time-of-Day_Lookup_jHaIv1m3L.png",
+    "localPath": "media/fd056267a689-1796936641794_Create_the_Time-of-Day_Lookup_jHaIv1m3L.png",
+    "sources": [
+      "data-engineering/ip-geolocation-local-time-enhancement/ip-geolocation-local-time-enhancement-lab:step-11:image",
+      "data-engineering/ip-geolocation-local-time-enhancement/ip-geolocation-local-time-enhancement-lab:step-11:image-block"
+    ],
+    "bytes": 38774,
+    "sha256": "4b1dc9c777bbb2fb9d7ae4c2d3d5a2f93dc7f9b8ef12328aee284eab95ec7b87",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796936714956_Build_the_Complete_Enhanced_SELECT_W_-34b-XP.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796936714956_Build_the_Complete_Enhanced_SELECT_W_-34b-XP.png",
+    "localPath": "media/088ed4fb4520-1796936714956_Build_the_Complete_Enhanced_SELECT_W_-34b-XP.png",
+    "sources": [
+      "data-engineering/ip-geolocation-local-time-enhancement/ip-geolocation-local-time-enhancement-lab:step-12:image",
+      "data-engineering/ip-geolocation-local-time-enhancement/ip-geolocation-local-time-enhancement-lab:step-12:image-block"
+    ],
+    "bytes": 264070,
+    "sha256": "101dfda195491808794ea430a9d73d2cd4bdd6f74d832ac0e916597aa5de2ce2",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796936881912_INVALID_IPS_XdNDaZ_Qk.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796936881912_INVALID_IPS_XdNDaZ_Qk.png",
+    "localPath": "media/a7e2efc7478d-1796936881912_INVALID_IPS_XdNDaZ_Qk.png",
+    "sources": [
+      "data-engineering/pipeline-etl-elt/idempotent-merge-task:step-1:image",
+      "data-engineering/pipeline-etl-elt/idempotent-merge-task:step-1:image-block"
+    ],
+    "bytes": 35964,
+    "sha256": "cd72ef0167ded88f7559fb41e2064a92cf817e5b3aa27ac6703d43662b8bc49f",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796937006525_truncate_and_reload_G1S8eNz8p6.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796937006525_truncate_and_reload_G1S8eNz8p6.png",
+    "localPath": "media/8f1544823fba-1796937006525_truncate_and_reload_G1S8eNz8p6.png",
+    "sources": [
+      "data-engineering/pipeline-etl-elt/idempotent-merge-task:step-2:image",
+      "data-engineering/pipeline-etl-elt/idempotent-merge-task:step-2:image-block"
+    ],
+    "bytes": 38926,
+    "sha256": "23d98c0d075882de010676c80c481a916f9800dca8da05e27990c5b11624a6c7",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796937269873_Idempotency_test_AmZg-YH4O.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796937269873_Idempotency_test_AmZg-YH4O.png",
+    "localPath": "media/370e57629b6b-1796937269873_Idempotency_test_AmZg-YH4O.png",
+    "sources": [
+      "data-engineering/pipeline-etl-elt/idempotent-merge-task:step-4:image",
+      "data-engineering/pipeline-etl-elt/idempotent-merge-task:step-4:image-block"
+    ],
+    "bytes": 38170,
+    "sha256": "c418e78b0df354e92ea15acf2ae5bd5ffdc8b2f710c013956fe3ec7fb0439378",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796937379982_TASK_AGS_GAME_AUDIENCE.RAW.LOAD_LOGS_ENHANCED_-37S5CETs.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796937379982_TASK_AGS_GAME_AUDIENCE.RAW.LOAD_LOGS_ENHANCED_-37S5CETs.png",
+    "localPath": "media/dcac74d5ca4b-1796937379982_TASK_AGS_GAME_AUDIENCE.RAW.LOAD_LOGS_ENHANCED_-37S5CETs.png",
+    "sources": [
+      "data-engineering/pipeline-etl-elt/idempotent-merge-task:step-5:image",
+      "data-engineering/pipeline-etl-elt/idempotent-merge-task:step-5:image-block"
+    ],
+    "bytes": 76632,
+    "sha256": "cd0034d4f7dfb5284882d64cb508009b78c914aabbcebc30b577b2a690d6c8f1",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796937770427_Confirm_DNGW04_and_Set_Context_qpZilZGQX.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796937770427_Confirm_DNGW04_and_Set_Context_qpZilZGQX.png",
+    "localPath": "media/534e21089c35-1796937770427_Confirm_DNGW04_and_Set_Context_qpZilZGQX.png",
+    "sources": [
+      "data-engineering/pipeline-etl-elt/we-have-a-pipeline:step-1:image",
+      "data-engineering/pipeline-etl-elt/we-have-a-pipeline:step-1:image-block"
+    ],
+    "bytes": 34854,
+    "sha256": "6471727257b9c30ff4eab13398a023606366242c1b18a5beb4d17e88ebcb5aa5",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796937876064_pipe_stage_SGs4MNYDR.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796937876064_pipe_stage_SGs4MNYDR.png",
+    "localPath": "media/14fd6e4e52fd-1796937876064_pipe_stage_SGs4MNYDR.png",
+    "sources": [
+      "data-engineering/pipeline-etl-elt/we-have-a-pipeline:step-2:image",
+      "data-engineering/pipeline-etl-elt/we-have-a-pipeline:step-2:image-block"
+    ],
+    "bytes": 261116,
+    "sha256": "7016aa2ca97f48238572acfc02aeba28a4e5b2391f41f091f9954862854b639e",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796937944496_load_all_stage_files_-En7w--mc.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796937944496_load_all_stage_files_-En7w--mc.png",
+    "localPath": "media/373175aa9685-1796937944496_load_all_stage_files_-En7w--mc.png",
+    "sources": [
+      "data-engineering/pipeline-etl-elt/we-have-a-pipeline:step-3:image",
+      "data-engineering/pipeline-etl-elt/we-have-a-pipeline:step-3:image-block"
+    ],
+    "bytes": 197618,
+    "sha256": "ace232d942e63e7b1291de045595042d41bfc88daaa8ced38a9e7a4f2e652b44",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796938084877_task_Manual_test_VlX5J7Sq6.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796938084877_task_Manual_test_VlX5J7Sq6.png",
+    "localPath": "media/8485610857ca-1796938084877_task_Manual_test_VlX5J7Sq6.png",
+    "sources": [
+      "data-engineering/pipeline-etl-elt/we-have-a-pipeline:step-4:image",
+      "data-engineering/pipeline-etl-elt/we-have-a-pipeline:step-4:image-block"
+    ],
+    "bytes": 43087,
+    "sha256": "aacd66eabefdff12470eae9052cadf938b813c3b9553397f6684ea946774b3e9",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796938148622_PL_LOGS_Parsing_9BXz5EX-f.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796938148622_PL_LOGS_Parsing_9BXz5EX-f.png",
+    "localPath": "media/b8a0f4a2ce83-1796938148622_PL_LOGS_Parsing_9BXz5EX-f.png",
+    "sources": [
+      "data-engineering/pipeline-etl-elt/we-have-a-pipeline:step-5:image",
+      "data-engineering/pipeline-etl-elt/we-have-a-pipeline:step-5:image-block"
+    ],
+    "bytes": 39979,
+    "sha256": "c9c8405fa0ab8411b90c7ae8525f1449346eb6ead4cb0193b63b593c3a258082",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796938221673_MERGE_Pipeline_at_PL_LOGS_ZEZY_6H1Cm.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796938221673_MERGE_Pipeline_at_PL_LOGS_ZEZY_6H1Cm.png",
+    "localPath": "media/ddeaa09128cb-1796938221673_MERGE_Pipeline_at_PL_LOGS_ZEZY_6H1Cm.png",
+    "sources": [
+      "data-engineering/pipeline-etl-elt/we-have-a-pipeline:step-6:image",
+      "data-engineering/pipeline-etl-elt/we-have-a-pipeline:step-6:image-block"
+    ],
+    "bytes": 41674,
+    "sha256": "a6e1a98b44178426e808951ac32389459eb2421c49f838ed45bfe482bcde3457",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796938432572_Check_scheduled_history_PegmbIwQh.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796938432572_Check_scheduled_history_PegmbIwQh.png",
+    "localPath": "media/d80bb6ea05ff-1796938432572_Check_scheduled_history_PegmbIwQh.png",
+    "sources": [
+      "data-engineering/pipeline-etl-elt/we-have-a-pipeline:step-12:image",
+      "data-engineering/pipeline-etl-elt/we-have-a-pipeline:step-12:image-block"
+    ],
+    "bytes": 70334,
+    "sha256": "0f2aa52abf05c47810c2a64b42c2f3feed3d3571aa75683583a20ae9b9454224",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796939371333_Confirm_DNGW05_and_start_for_6_I9XWghrqa.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796939371333_Confirm_DNGW05_and_start_for_6_I9XWghrqa.png",
+    "localPath": "media/767c7cbe1697-1796939371333_Confirm_DNGW05_and_start_for_6_I9XWghrqa.png",
+    "sources": [
+      "data-engineering/pipeline-etl-elt/time-to-set-up-your-snowpipe:step-1:image",
+      "data-engineering/pipeline-etl-elt/time-to-set-up-your-snowpipe:step-1:image-block"
+    ],
+    "bytes": 54742,
+    "sha256": "d1dca072361c10e956bbb699d3bc19624f6c192b617c2404e583cbb8185e78a8",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796939427483_Preview_Metadata_HzxnoJTFu.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796939427483_Preview_Metadata_HzxnoJTFu.png",
+    "localPath": "media/408fa7e6a213-1796939427483_Preview_Metadata_HzxnoJTFu.png",
+    "sources": [
+      "data-engineering/pipeline-etl-elt/time-to-set-up-your-snowpipe:step-2:image",
+      "data-engineering/pipeline-etl-elt/time-to-set-up-your-snowpipe:step-2:image-block"
+    ],
+    "bytes": 219756,
+    "sha256": "ce2d7d0627626b862be816ab1ee66d25738d962d2f0ba25f88b296fbd56197c8",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796939487992_improved_COPY_INTO_PWtV7orLa.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796939487992_improved_COPY_INTO_PWtV7orLa.png",
+    "localPath": "media/9d147c0bbc3b-1796939487992_improved_COPY_INTO_PWtV7orLa.png",
+    "sources": [
+      "data-engineering/pipeline-etl-elt/time-to-set-up-your-snowpipe:step-4:image",
+      "data-engineering/pipeline-etl-elt/time-to-set-up-your-snowpipe:step-4:image-block"
+    ],
+    "bytes": 162887,
+    "sha256": "4eae206d40ec30b203e8f9944f87d7c363fcb9cc9b2347191a7ba309fd9f68cd",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796939597125_staret_and_check_the_pipe_xWlIXQD43.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796939597125_staret_and_check_the_pipe_xWlIXQD43.png",
+    "localPath": "media/77fcf5c70868-1796939597125_staret_and_check_the_pipe_xWlIXQD43.png",
+    "sources": [
+      "data-engineering/pipeline-etl-elt/time-to-set-up-your-snowpipe:step-7:image",
+      "data-engineering/pipeline-etl-elt/time-to-set-up-your-snowpipe:step-7:image-block"
+    ],
+    "bytes": 62791,
+    "sha256": "5d695ff654376f3e46cb33ac69f1ca323265805d908cf105ed112e87e8803642",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796939655038_Verify_Continuous_Pipe_Activity_QrJu-jgls.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796939655038_Verify_Continuous_Pipe_Activity_QrJu-jgls.png",
+    "localPath": "media/f43a7c33cf86-1796939655038_Verify_Continuous_Pipe_Activity_QrJu-jgls.png",
+    "sources": [
+      "data-engineering/pipeline-etl-elt/time-to-set-up-your-snowpipe:step-8:image",
+      "data-engineering/pipeline-etl-elt/time-to-set-up-your-snowpipe:step-8:image-block"
+    ],
+    "bytes": 175576,
+    "sha256": "a20c881341509dae743f0f4c5baac5124267c5dbc3eb496fe52878d3f2a5ea04",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796967721346_Confirm_Account_and_Source_Data_IE_-DXIum.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796967721346_Confirm_Account_and_Source_Data_IE_-DXIum.png",
+    "localPath": "media/1c7fe900a755-1796967721346_Confirm_Account_and_Source_Data_IE_-DXIum.png",
+    "sources": [
+      "data-lake/data-lake-2/apache-iceberg-external-volumes:step-1:image",
+      "data-lake/data-lake-2/apache-iceberg-external-volumes:step-1:image-block"
+    ],
+    "bytes": 67029,
+    "sha256": "00ad4e4f25f6c1a6d942c05fdc6b66fa2be233af0f705c4334abd4ff07d1c120",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796967791842_Create_the_External_Volume_RKeqRLQ7A.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796967791842_Create_the_External_Volume_RKeqRLQ7A.png",
+    "localPath": "media/1d397d7bc28c-1796967791842_Create_the_External_Volume_RKeqRLQ7A.png",
+    "sources": [
+      "data-lake/data-lake-2/apache-iceberg-external-volumes:step-2:image",
+      "data-lake/data-lake-2/apache-iceberg-external-volumes:step-2:image-block"
+    ],
+    "bytes": 86859,
+    "sha256": "3be62e8c78e638b35eead9b0ff90f22959d7a1c5222125f9f25580c445389152",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796968273214_Authorize_the_Generated_AWS_User_XeVj3mcVo.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796968273214_Authorize_the_Generated_AWS_User_XeVj3mcVo.png",
+    "localPath": "media/14e40f94e2d8-1796968273214_Authorize_the_Generated_AWS_User_XeVj3mcVo.png",
+    "sources": [
+      "data-lake/data-lake-2/apache-iceberg-external-volumes:step-4:image",
+      "data-lake/data-lake-2/apache-iceberg-external-volumes:step-4:image-block"
+    ],
+    "bytes": 118046,
+    "sha256": "fe1d9d417aeedca599777e778cd256be66fa55dcb29be13f789e80fbad7bdcfe",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796968639023_Create_100_rows_from_the_DLKW09_view_JLPaWNMkMB.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796968639023_Create_100_rows_from_the_DLKW09_view_JLPaWNMkMB.png",
+    "localPath": "media/d854d57921c5-1796968639023_Create_100_rows_from_the_DLKW09_view_JLPaWNMkMB.png",
+    "sources": [
+      "data-lake/data-lake-2/apache-iceberg-external-volumes:step-7:image",
+      "data-lake/data-lake-2/apache-iceberg-external-volumes:step-7:image-block"
+    ],
+    "bytes": 82697,
+    "sha256": "0ed6b1095ff63cd8f5a04748961ba9b1ddeb7b586ca4d03673508d65650f4072",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796968714482_Validate_the_table_Qcd7-lnZA.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796968714482_Validate_the_table_Qcd7-lnZA.png",
+    "localPath": "media/ca0940a218c8-1796968714482_Validate_the_table_Qcd7-lnZA.png",
+    "sources": [
+      "data-lake/data-lake-2/apache-iceberg-external-volumes:step-8:image",
+      "data-lake/data-lake-2/apache-iceberg-external-volumes:step-8:image-block"
+    ],
+    "bytes": 62762,
+    "sha256": "4b3c718ad4f7fc18c41c816b9fcb918e688ed48199969222fbdadb8abf1c1580",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1796968771128_Update_the_Iceberg_Table_ADJjhE_ru.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1796968771128_Update_the_Iceberg_Table_ADJjhE_ru.png",
+    "localPath": "media/009b3f2505c3-1796968771128_Update_the_Iceberg_Table_ADJjhE_ru.png",
+    "sources": [
+      "data-lake/data-lake-2/apache-iceberg-external-volumes:step-9:image",
+      "data-lake/data-lake-2/apache-iceberg-external-volumes:step-9:image-block"
+    ],
+    "bytes": 64872,
+    "sha256": "68257c91d17f1fd7f09dc889d76734d05cab13ec72b4fff726d93e5900ce455b",
+    "contentType": "image/jpeg"
+  },
+  {
+    "url": "https://ik.imagekit.io/atominc/labdocs/steps/1797024132196_Document_gv4A_1VnM.png",
+    "finalUrl": "https://ik.imagekit.io/atominc/labdocs/steps/1797024132196_Document_gv4A_1VnM.png",
+    "localPath": "media/a5b70b13e4a3-1797024132196_Document_gv4A_1VnM.png",
+    "sources": [
+      "test-course/test-lab/test-module:step-1:image",
+      "test-course/test-lab/test-module:step-1:image-block"
+    ],
+    "bytes": 30581,
+    "sha256": "0d778ca66d73b7d9d1bdc7a090bb7baa746eb23140a86749507879cf3947be69",
+    "contentType": "image/png"
+  },
+  {
+    "url": "https://www.atomcode.dev/assets/hero-startup.svg",
+    "finalUrl": "https://www.atomcode.dev/assets/hero-startup.svg",
+    "localPath": "media/7a3e83f04b58-hero-startup.svg",
+    "sources": [
+      "test-course/test-lab/test-module:downloadButtons"
+    ],
+    "bytes": 27653,
+    "sha256": "32e794590eaa2bc6e8ca667dcd7e844c8cea55dbd27ab0942a4e14d99db067a5",
+    "contentType": "image/svg+xml"
+  }
+]

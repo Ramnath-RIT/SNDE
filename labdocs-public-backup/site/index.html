@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Publicly open Atom LabDocs courses backed up as a local interactive lab library.">
+    <meta name="author" content="Atom">
+    <title>Atom LabDocs — Interactive Lab Procedure Documentation</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="/original-theme.css">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body class="_5Hl15a_variable font-sans antialiased bg-background text-foreground">
+    <div class="flex min-h-screen flex-col bg-muted/20">
+      <header class="sticky top-0 z-40 border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div class="flex h-16 w-full items-center justify-between gap-3 px-4 md:px-6">
+          <button type="button" class="flex items-center gap-2.5 text-left" data-action="root" aria-label="Atom LabDocs home">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16"></path></svg>
+            </span>
+            <span class="leading-tight"><span class="block text-base font-bold tracking-tight">Atom LabDocs</span><span class="hidden text-[11px] text-muted-foreground sm:block">Interactive lab documentations by ATOM OSS</span></span>
+          </button>
+          <div class="flex items-center gap-2">
+            <div class="flex items-center rounded-lg border bg-muted/40 p-0.5" aria-label="View mode">
+              <span class="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium bg-background text-foreground shadow-sm">Public</span>
+              <span class="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground opacity-50" title="Admin is not included in this public backup">Admin</span>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main id="app" class="w-full flex-1 px-4 py-6 md:py-8 md:px-6"><div class="loading">Loading…</div></main>
+      <footer class="border-t px-4 py-5 text-center text-xs text-muted-foreground md:px-6">Atom LabDocs · Publicly open local backup · Original content from <a class="underline" href="https://labdocs.atomapps.space/" target="_blank" rel="noreferrer noopener">labdocs.atomapps.space</a></footer>
+    </div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

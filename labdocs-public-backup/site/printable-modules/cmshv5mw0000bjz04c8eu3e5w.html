@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Apache Iceberg &amp; External Volumes</title>
+<style>
+@page {
+  size: A4;
+  margin: 20mm 18mm 20mm 18mm;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  color: #1a1a2e;
+  line-height: 1.6;
+  font-size: 11pt;
+}
+
+/* ── Sharp edges everywhere in the PDF ── */
+*, *::before, *::after {
+  border-radius: 0 !important;
+}
+
+/* ── Print overlay bar: visible on screen, hidden when printing ── */
+.print-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background: #0284c7;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  padding: 0.6em 1.5em;
+  font-size: 0.85em;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.print-bar button {
+  background: #fff;
+  color: #0284c7;
+  border: none;
+  border-radius: 6px;
+  padding: 0.4em 1.2em;
+  font-size: 0.85em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.print-bar button:hover { opacity: 0.85; }
+.print-bar .close-btn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.5);
+  padding: 0.3em 0.8em;
+  font-weight: 500;
+}
+
+@media print {
+  .print-bar { display: none !important; }
+  body { padding-top: 0 !important; }
+}
+
+.rich-content { line-height: 1.7; }
+.rich-content p { margin: 0.5em 0; }
+.rich-content h1 { font-size: 1.6em; margin: 0.8em 0 0.4em; font-weight: 700; }
+.rich-content h2 { font-size: 1.3em; margin: 0.6em 0 0.3em; font-weight: 600; }
+.rich-content h3 { font-size: 1.1em; margin: 0.5em 0 0.3em; font-weight: 600; }
+.rich-content ul, .rich-content ol { margin: 0.5em 0; padding-left: 1.5em; }
+.rich-content li { margin: 0.2em 0; }
+.rich-content blockquote { border-left: 3px solid #0284c7; margin: 0.8em 0; padding: 0.4em 1em; background: #0284c711; font-style: italic; }
+.rich-content code { background: #f1f3f5; padding: 0.15em 0.4em; border-radius: 0; font-size: 0.9em; font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace; }
+.rich-content pre { background: #282c34; color: #abb2bf; padding: 1em 1.25em; border-radius: 0; overflow-x: auto; margin: 0.8em 0; font-size: 0.85em; line-height: 1.5; }
+.rich-content pre code { background: transparent; padding: 0; color: inherit; }
+.rich-content a { color: #0284c7; text-decoration: underline; }
+.rich-content strong { font-weight: 700; }
+.rich-content em { font-style: italic; }
+.rich-content img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.5em 0; }
+.rich-content table { width: 100%; border-collapse: collapse; margin: 0.8em 0; }
+.rich-content th, .rich-content td { border: 1px solid #d1d5db; padding: 0.5em 0.75em; text-align: left; }
+.rich-content th { background: #f3f4f6; font-weight: 600; }
+
+.page { max-width: 100%; padding: 0; }
+body { padding-top: 3em; } /* room for the print bar */
+.cover { background: linear-gradient(135deg, #0284c718, #0284c708); border-radius: 12px; padding: 2em 2.5em; margin-bottom: 2em; border: 1px solid #0284c730; }
+.cover h1 { font-size: 1.8em; font-weight: 800; color: #0284c7; margin: 0 0 0.5em; }
+.cover .breadcrumb { display: flex; align-items: center; gap: 0.5em; font-size: 0.85em; color: #6b7280; margin-bottom: 0.8em; }
+.cover .breadcrumb span { background: #f3f4f6; padding: 0.2em 0.6em; border-radius: 4px; }
+.cover .breadcrumb .arrow { background: none; padding: 0; color: #9ca3af; }
+.section-tag { display: inline-flex; align-items: center; gap: 0.5em; background: #0284c715; border: 1px solid #0284c730; color: #6b7280; padding: 0.3em 0.8em; border-radius: 20px; font-size: 0.75em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1em; }
+.step-section { margin: 2em 0; page-break-inside: avoid; }
+.step-header { display: flex; align-items: center; gap: 0.8em; margin-bottom: 1em; }
+.step-number { display: inline-flex; align-items: center; justify-content: center; width: 2.2em; height: 2.2em; border-radius: 50%; background: #0284c7; color: #fff; font-weight: 700; font-size: 0.9em; flex-shrink: 0; }
+.step-title { font-size: 1.2em; font-weight: 700; color: #0284c7; }
+.step-body { background: #f8fafc; border-radius: 8px; padding: 1em 1.5em; border: 1px solid #e5e7eb; }
+.code-block { background: #282c34; border-radius: 8px; overflow: hidden; margin: 0.8em 0; page-break-inside: avoid; }
+.code-block-header { display: flex; align-items: center; justify-content: space-between; background: #1e222a; padding: 0.5em 1em; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.code-block-header .dots { display: flex; gap: 0.4em; }
+.code-block-header .dot { width: 0.75em; height: 0.75em; border-radius: 50%; }
+.code-block-header .dot-red { background: #ff5f56; }
+.code-block-header .dot-yellow { background: #ffbd2e; }
+.code-block-header .dot-green { background: #27c93f; }
+.code-block-header .lang-label { color: #abb2bf; font-size: 0.8em; margin-left: 1em; font-weight: 500; }
+.code-block-body { padding: 1em 1.25em; overflow-x: auto; font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace; font-size: 0.8em; line-height: 1.5; color: #abb2bf; white-space: pre-wrap; word-break: break-word; }
+.code-label { display: flex; align-items: center; gap: 0.5em; font-size: 0.8em; font-weight: 600; color: #6b7280; margin-bottom: 0.5em; }
+.step-image { margin: 1em 0; page-break-inside: avoid; }
+.step-image img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e5e7eb; }
+.step-image .caption { text-align: center; font-size: 0.8em; color: #6b7280; margin-top: 0.3em; }
+.image-label { display: flex; align-items: center; gap: 0.5em; font-size: 0.8em; font-weight: 600; color: #6b7280; margin-bottom: 0.5em; }
+.flow-section { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1em 1.5em; margin: 1em 0; }
+.flow-section h4 { font-size: 0.8em; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.8em; }
+.flow-diagram { display: flex; flex-direction: column; align-items: center; gap: 0.5em; }
+.flow-node { display: inline-flex; align-items: center; justify-content: center; padding: 0.5em 1.5em; border-radius: 8px; font-size: 0.85em; font-weight: 600; min-width: 6em; }
+.flow-node.start { background: #0284c7; color: #fff; border-radius: 20px; }
+.flow-node.end { background: #ef4444; color: #fff; border-radius: 20px; }
+.flow-node.process { background: #f3f4f6; color: #1a1a2e; border: 1px solid #d1d5db; }
+.flow-node.decision { background: #fef3c7; color: #92400e; border: 1px solid #fbbf24; }
+.flow-node.io { background: #dbeafe; color: #1e40af; border: 1px solid #3b82f6; }
+.flow-arrow { color: #9ca3af; font-size: 1.2em; }
+.output-section { margin: 2em 0; page-break-inside: avoid; }
+.explanation-section { margin: 1.5em 0; padding-left: 1.5em; border-left: 3px solid #0284c766; }
+</style>
+</head>
+<body>
+
+<!-- Print / Save-as-PDF overlay bar (hidden when printing) -->
+<div class="print-bar">
+  <span>Save as PDF:</span>
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <button class="close-btn" onclick="this.parentElement.remove(); document.body.style.paddingTop='0';">Close bar</button>
+</div>
+
+<div class="page">
+
+<div class="cover">
+  <div class="breadcrumb">
+    <span>Data Lake</span>
+    <span class="arrow">→</span>
+    <span>DATA LAKE 2</span>
+  </div>
+  <h1>Apache Iceberg &amp; External Volumes</h1>
+  <div class="explanation-section"><div class="rich-content"><p>Apache Iceberg is an open table format designed for managing large datasets in data lakes. It supports efficient data storage, querying, and modification across different data processing platforms. Snowflake supports Apache Iceberg tables using external volumes, which allow data and metadata to be stored in external cloud storage such as Amazon S3. In this experiment, an external volume is configured, an Iceberg database and table are created, and trail data is transferred from an existing Snowflake materialized view. The experiment also demonstrates data validation and updating records in an Iceberg table.</p></div></div>
+</div>
+
+
+<div style="margin: 2em 0; page-break-inside: avoid;">
+  <div class="section-tag">📋 Overview &amp; Flow</div>
+  <div class="rich-content"><p> </p></div>
+  
+  <div class="flow-section">
+    <h4>Flow Diagram</h4>
+    <div class="flow-diagram">
+      <div class="flow-node start">Confirm Account and Source Data</div><div class="flow-arrow">↓</div><div class="flow-node process">Create the External Volume</div><div class="flow-arrow">↓</div><div class="flow-node process">Inspect the Generated Volume Details</div><div class="flow-arrow">↓</div><div class="flow-node process">Authorize the Generated AWS User</div><div class="flow-arrow">↓</div><div class="flow-node process">Create the Iceberg Database</div><div class="flow-arrow">↓</div><div class="flow-node process">Generate a Unique Iceberg Table Name</div><div class="flow-arrow">↓</div><div class="flow-node process">Create 100 Rows from the DLKW09 View</div><div class="flow-arrow">↓</div><div class="flow-node process">Validate the Table</div><div class="flow-arrow">↓</div><div class="flow-node process">Update the Iceberg Table</div><div class="flow-arrow">↓</div><div class="flow-node io">Output</div>
+    </div>
+  </div>
+  
+</div>
+
+
+<div class="section-tag">📝 Lab Procedure</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">1</div>
+    <div class="step-title">Confirm Account and Source Data</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">USE ROLE ACCOUNTADMIN;
+
+ SELECT CURRENT_ACCOUNT() AS account_locator,
+    	CURRENT_REGION() AS account_region;
+
+ SELECT COUNT(*) AS source_rows
+ FROM MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.SMV_CHERRY_CREEK_TRAIL;</div>
+    </div><div class="rich-content"><p>The Snowflake environment is verified by selecting the <code>ACCOUNTADMIN</code> role and retrieving the account identifier and region information. The existing <code>SMV_CHERRY_CREEK_TRAIL</code> materialized view is checked to confirm the availability of source data. The expected source contains 3526 records, which are used for creating the Iceberg table.</p></div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1796967721346_Confirm_Account_and_Source_Data_IE_-DXIum.png" alt="Step illustration" />
+      
+    </div><div class="rich-content"><table style="width: 586px;"><colgroup><col style="width: 586px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="586" style="background-color: rgb(226, 240, 217);"><p><span style="color: rgb(23, 54, 93);"><strong>CHECKPOINT&nbsp; </strong></span><span style="color: rgb(0, 0, 0);">Confirm the platform and source before continuing.<br>Expected: CURRENT_REGION indicates AWS US West/Oregon, and SOURCE_ROWS = 3526.</span></p></td></tr></tbody></table><p></p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">2</div>
+    <div class="step-title">Create the External Volume</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">USE ROLE ACCOUNTADMIN;
+
+ CREATE OR REPLACE EXTERNAL VOLUME iceberg_external_volume
+ STORAGE_LOCATIONS =
+ (
+ 	(
+     	NAME = &#039;iceberg-s3-us-west-2&#039;
+     	STORAGE_PROVIDER = &#039;S3&#039;
+     	STORAGE_BASE_URL = &#039;s3://uni-dlkw-iceberg&#039;
+     	STORAGE_AWS_ROLE_ARN =
+             &#039;arn:aws:iam::321463406630:role/dlkw_iceberg_role&#039;
+     	STORAGE_AWS_EXTERNAL_ID = &#039;dlkw_iceberg_id&#039;
+ 	)
+ );</div>
+    </div><div class="rich-content"><p>An external volume named <code>ICEBERG_EXTERNAL_VOLUME</code> is created to connect Snowflake with Amazon S3 storage. The volume is configured using the S3 bucket location, AWS IAM role, and external ID. This external volume provides the storage configuration required for managing Apache Iceberg table data outside Snowflake's internal storage.</p></div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1796967791842_Create_the_External_Volume_RKeqRLQ7A.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">3</div>
+    <div class="step-title">Inspect the generated volume details</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><table style="width: 586px;"><colgroup><col style="width: 586px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="586" style="background-color: rgb(226, 240, 217);"><p><span style="color: rgb(23, 54, 93);"><strong>CHECKPOINT&nbsp; </strong></span><span style="color: rgb(0, 0, 0);">In the STORAGE_LOCATION_1 property value, locate and copy STORAGE_AWS_IAM_USER_ARN.<br>Expected: The value begins with arn:aws:iam:: and ends with a Snowflake-generated user name.</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="586" style="background-color: rgb(244, 177, 131);"><p><span style="color: rgb(23, 54, 93);"><strong>COPY THE USER ARN&nbsp; </strong></span><span style="color: rgb(0, 0, 0);">Copy STORAGE_AWS_IAM_USER_ARN, not STORAGE_AWS_ROLE_ARN. The role ARN belongs to the course; the generated user ARN identifies your Snowflake account.</span></p></td></tr></tbody></table><p>The external volume configuration is examined using the <code>DESC EXTERNAL VOLUME</code> command. This displays storage properties and authentication information. The Snowflake-generated <code>STORAGE_AWS_IAM_USER_ARN</code> is identified and copied for configuring access permissions to the external S3 storage location.</p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">DESC EXTERNAL VOLUME iceberg_external_volume;</div>
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">4</div>
+    <div class="step-title">Authorize the Generated AWS User</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p><span style="color: rgb(0, 0, 0);">1. &nbsp; &nbsp; &nbsp; Open the Snowflake University course-registration page and note your UNI_ID and Secret UUID.</span></p><p><span style="color: rgb(0, 0, 0);">2. &nbsp; &nbsp; &nbsp; Use Access YSA and sign in with those values.</span></p><p><span style="color: rgb(0, 0, 0);">3. &nbsp; &nbsp; &nbsp; Open the Badge Management / Trial Account information for Badge 4: DLKW.</span></p><p><span style="color: rgb(0, 0, 0);">4. &nbsp; &nbsp; &nbsp; Confirm your Account Identifier and Account Locator.</span></p><p><span style="color: rgb(0, 0, 0);">5. &nbsp; &nbsp; &nbsp; Paste the copied STORAGE_AWS_IAM_USER_ARN into Iceberg Volume User.</span></p><p><span style="color: rgb(0, 0, 0);">6. &nbsp; &nbsp; &nbsp; Click Update Trial Account Info.</span></p><p><span style="color: rgb(0, 0, 0);">7. &nbsp; &nbsp; &nbsp; Wait about 10 minutes before creating the Iceberg table. If the first attempt gives a permission error, wait 5 more minutes and retry.</span></p><table style="width: 590px;"><colgroup><col style="width: 590px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="590" style="background-color: rgb(226, 240, 217);"><p><span style="color: rgb(23, 54, 93);"><strong>CHECKPOINT&nbsp; </strong></span><span style="color: rgb(0, 0, 0);">Return to the YSA form and confirm the Iceberg Volume User value was saved.</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="590" style="background-color: rgb(244, 177, 131);"><p><span style="color: rgb(23, 54, 93);"><strong>TIME WINDOW&nbsp; </strong></span><span style="color: rgb(0, 0, 0);">The course notes that learner access may remain in the shared policy for about two days. If several days pass, reopen the app and save again to refresh your authorization window.</span></p></td></tr></tbody></table><p><br></p></div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1796968273214_Authorize_the_Generated_AWS_User_XeVj3mcVo.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">5</div>
+    <div class="step-title">Create the Iceberg Database</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><table style="width: 586px;"><colgroup><col style="width: 586px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="586" style="background-color: rgb(226, 240, 217);"><p><span style="color: rgb(23, 54, 93);"><strong>CHECKPOINT&nbsp; </strong></span><span style="color: rgb(0, 0, 0);">Inspect Data » Databases.<br>Expected: MY_ICEBERG_DB exists and uses ICEBERG_EXTERNAL_VOLUME as its default external volume.</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="586" style="background-color: rgb(234, 243, 245);"><p><span style="color: rgb(23, 54, 93);"><strong>CATALOG MODE&nbsp; </strong></span><span style="color: rgb(0, 0, 0);">CATALOG = 'SNOWFLAKE' means Snowflake manages the Iceberg catalog while the table data and metadata are stored in the configured external volume.</span></p></td></tr></tbody></table><p>A database named <code>MY_ICEBERG_DB</code> is created using the Snowflake-managed Iceberg catalog. The database is configured with <code>CATALOG = 'SNOWFLAKE'</code> and the previously created external volume. This allows Snowflake to manage the Iceberg catalog while storing the table data and metadata in external cloud storage.</p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">USE ROLE ACCOUNTADMIN;
+
+
+ CREATE DATABASE MY_ICEBERG_DB
+ CATALOG = &#039;SNOWFLAKE&#039;
+ EXTERNAL_VOLUME = &#039;iceberg_external_volume&#039;;
+
+ USE DATABASE MY_ICEBERG_DB;
+ USE SCHEMA PUBLIC;</div>
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">6</div>
+    <div class="step-title">Create and Populate the Iceberg Table (Generate a Unique Iceberg Table Name)</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p>A unique table name is generated using the current Snowflake account identifier. The prefix <code>CCT_</code> is combined with the account value and stored in the session variable <code>TABLE_NAME</code>. This naming method helps identify the Iceberg table and avoids conflicts with tables created by other users.</p></div>
+    <div class="code-label">⌨ Generate a unique table name</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SET table_name = &#039;CCT_&#039; || CURRENT_ACCOUNT();
+
+ SELECT $table_name AS iceberg_table_name;
+
+</div>
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">7</div>
+    <div class="step-title">Create 100 rows from the DLKW09 view</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">CREATE ICEBERG TABLE IDENTIFIER($table_name) (
+ 	point_id NUMBER(10,0),
+ 	trail_name STRING,
+ 	coord_pair STRING,
+ 	distance_to_melanies DECIMAL(20,10),
+ 	user_name STRING
+ )
+ BASE_LOCATION = $table_name
+ AS
+ SELECT TOP 100
+ 	point_id,
+ 	trail_name,
+ 	coord_pair,
+ 	distance_to_melanies,
+ 	CURRENT_USER()
+ FROM MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.SMV_CHERRY_CREEK_TRAIL;</div>
+    </div><div class="rich-content"><p>An Apache Iceberg table is created using the data from the <code>SMV_CHERRY_CREEK_TRAIL</code> materialized view. The table includes point ID, trail name, coordinate pair, distance to Melanie's Café, and user name. The first 100 records are selected from the source view and inserted into the Iceberg table during its creation.</p></div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1796968639023_Create_100_rows_from_the_DLKW09_view_JLPaWNMkMB.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">8</div>
+    <div class="step-title">Validate the table</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p>The created Iceberg table is verified using SQL SELECT and COUNT queries. The records are retrieved and arranged according to their point IDs to examine the stored information. The total number of records is checked to ensure that the table contains the expected 100 rows.</p><table style="width: 586px;"><colgroup><col style="width: 586px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="586" style="background-color: rgb(226, 240, 217);"><p><span style="color: rgb(23, 54, 93);"><strong>CHECKPOINT&nbsp; </strong></span><span style="color: rgb(0, 0, 0);">The table behaves like a normal Snowflake table.<br>Expected: ICEBERG_ROW_COUNT = 100.</span></p></td></tr></tbody></table><p></p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT *
+ FROM IDENTIFIER($table_name)
+ ORDER BY point_id;
+
+ SELECT COUNT(*) AS iceberg_row_count
+ FROM IDENTIFIER($table_name);</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1796968714482_Validate_the_table_Qcd7-lnZA.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">9</div>
+    <div class="step-title">Update the Iceberg Table</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p>The Iceberg table is updated using an SQL <code>UPDATE</code> statement. The <code>USER_NAME</code> column is modified for the record having <code>POINT_ID = 1</code>, assigning the value <code>I am amazing!!</code>. A SELECT query is executed to verify that the modification has been applied successfully. This demonstrates the ability to update existing records in an Apache Iceberg table.</p><table style="width: 586px;"><colgroup><col style="width: 586px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="586" style="background-color: rgb(226, 240, 217);"><p><span style="color: rgb(23, 54, 93);"><strong>CHECKPOINT&nbsp; </strong></span><span style="color: rgb(0, 0, 0);">The row with POINT_ID = 1 contains the updated text.<br>Expected: USER_NAME = I am amazing!!</span></p></td></tr></tbody></table><table style="width: 586px;"><colgroup><col style="width: 586px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="586" style="background-color: rgb(244, 177, 131);"><p><span style="color: rgb(23, 54, 93);"><strong>SESSION NOTE&nbsp; </strong></span><span style="color: rgb(0, 0, 0);">If $TABLE_NAME is undefined because you opened a new worksheet/session, rerun: SET table_name = 'CCT_' || CURRENT_ACCOUNT();</span></p></td></tr></tbody></table><p></p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">UPDATE IDENTIFIER($table_name)
+ SET user_name = &#039;I am amazing!!&#039;
+ WHERE point_id = 1;
+
+ SELECT point_id, user_name
+ FROM IDENTIFIER($table_name)
+ WHERE point_id = 1;
+
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1796968771128_Update_the_Iceberg_Table_ADJjhE_ru.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+
+
+<div class="output-section">
+  <div class="section-tag">🖥 Expected Output</div>
+  <h2 style="font-size: 1.3em; font-weight: 700; color: #0284c7; margin-bottom: 1em;">Output</h2>
+  <div class="rich-content" style="background: #f8fafc; border-radius: 8px; padding: 1em 1.5em; border: 1px solid #e5e7eb;"><p><span style="color: rgb(0, 0, 0);"><strong>Run the DORA Check</strong></span></p><p>The final output is validated using the DORA <code>DLKW10</code> grading query provided on page 7 of the PDF. The query checks the row count of the Iceberg table created in <code>MY_ICEBERG_DB</code> using Snowflake's <code>INFORMATION_SCHEMA.TABLES</code>. It identifies the table using the <code>CCT_%</code> naming pattern and compares the actual row count with the expected value of 100.</p><table style="width: 586px;"><colgroup><col style="width: 586px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="586" style="background-color: rgb(226, 240, 217);"><p></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="586" style="background-color: rgb(252, 228, 214);"><p><span style="color: rgb(23, 54, 93);"><strong>DO NOT MODIFY&nbsp; </strong></span><span style="color: rgb(0, 0, 0);">Keep the step, database, CCT_% naming pattern, table type, expected value, and description unchanged. Fix the Iceberg table if grading fails.</span></p></td></tr></tbody></table><p>Thus, an external volume was configured to connect Snowflake with Amazon S3 storage, and an Apache Iceberg database and table were created. The table was populated with 100 trail records from the existing materialized view, and an update operation was performed to modify a record. Successful completion can be verified using the <code>DLKW10</code> grading query.</p></div>
+  
+  <div class="code-label">⌨ Output Code</div>
+  <div class="code-block">
+    <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+    <div class="code-block-body">SELECT GRADER(step, (actual = expected), actual, expected, description)
+    	AS graded_results
+ FROM (
+ 	SELECT
+     	&#039;DLKW10&#039; AS step,
+     	(
+         	SELECT row_count
+         	FROM MY_ICEBERG_DB.INFORMATION_SCHEMA.TABLES
+         	WHERE table_catalog = &#039;MY_ICEBERG_DB&#039;
+           	AND table_name LIKE &#039;CCT_%&#039;
+           	AND table_type = &#039;BASE TABLE&#039;
+     	) AS actual,
+     	100 AS expected,
+     	&#039;Iceberg table created and populated!&#039; AS description
+ );
+
+</div>
+  </div>
+  
+  
+  <div class="step-image">
+    <div class="image-label">🖼 Output Image</div>
+    <img src="https://ik.imagekit.io/atominc/labdocs/modules/1796968830346_Run_the_DORA_Check_knLt9zWqBV.png" alt="Output illustration" />
+    
+  </div>
+  
+</div>
+
+
+</div>
+</body>
+</html>

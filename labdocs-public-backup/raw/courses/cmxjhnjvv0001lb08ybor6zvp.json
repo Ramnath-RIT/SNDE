@@ -1,0 +1,38 @@
+{
+  "id": "cmxjhnjvv0001lb08ybor6zvp",
+  "groupId": "cmxjhmtuz0000js08lqa5gd26",
+  "title": "Test Course",
+  "icon": null,
+  "color": null,
+  "order": 19,
+  "hidden": false,
+  "locked": false,
+  "createdAt": "2026-12-11T21:18:56.875Z",
+  "updatedAt": "2026-12-11T21:18:56.875Z",
+  "group": {
+    "id": "cmxjhmtuz0000js08lqa5gd26",
+    "name": "Beta Test v7.24",
+    "icon": null,
+    "color": "#7c3aed",
+    "order": 9,
+    "createdAt": "2026-12-11T21:18:23.147Z",
+    "updatedAt": "2026-12-11T21:18:23.147Z"
+  },
+  "labs": [
+    {
+      "id": "cmxjho8at0002l907sbvm9r0q",
+      "courseId": "cmxjhnjvv0001lb08ybor6zvp",
+      "title": "Test Lab",
+      "order": 0,
+      "hidden": false,
+      "locked": false,
+      "linkType": "browse",
+      "linkUrl": "https://www.atomcode.dev",
+      "createdAt": "2026-12-11T21:19:28.518Z",
+      "updatedAt": "2026-12-11T21:19:28.518Z",
+      "_count": {
+        "modules": 1
+      }
+    }
+  ]
+}

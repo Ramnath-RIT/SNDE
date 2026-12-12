@@ -1,0 +1,11 @@
+{
+  "name": "atom-labdocs-public-backup-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone local rendering of publicly open Atom LabDocs courses.",
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node build-site.mjs"
+  }
+}

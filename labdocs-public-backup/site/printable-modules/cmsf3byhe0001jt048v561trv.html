@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Semi-Structured &amp; Geospatial Data</title>
+<style>
+@page {
+  size: A4;
+  margin: 20mm 18mm 20mm 18mm;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  color: #1a1a2e;
+  line-height: 1.6;
+  font-size: 11pt;
+}
+
+/* ── Sharp edges everywhere in the PDF ── */
+*, *::before, *::after {
+  border-radius: 0 !important;
+}
+
+/* ── Print overlay bar: visible on screen, hidden when printing ── */
+.print-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background: #0284c7;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  padding: 0.6em 1.5em;
+  font-size: 0.85em;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.print-bar button {
+  background: #fff;
+  color: #0284c7;
+  border: none;
+  border-radius: 6px;
+  padding: 0.4em 1.2em;
+  font-size: 0.85em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.print-bar button:hover { opacity: 0.85; }
+.print-bar .close-btn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.5);
+  padding: 0.3em 0.8em;
+  font-weight: 500;
+}
+
+@media print {
+  .print-bar { display: none !important; }
+  body { padding-top: 0 !important; }
+}
+
+.rich-content { line-height: 1.7; }
+.rich-content p { margin: 0.5em 0; }
+.rich-content h1 { font-size: 1.6em; margin: 0.8em 0 0.4em; font-weight: 700; }
+.rich-content h2 { font-size: 1.3em; margin: 0.6em 0 0.3em; font-weight: 600; }
+.rich-content h3 { font-size: 1.1em; margin: 0.5em 0 0.3em; font-weight: 600; }
+.rich-content ul, .rich-content ol { margin: 0.5em 0; padding-left: 1.5em; }
+.rich-content li { margin: 0.2em 0; }
+.rich-content blockquote { border-left: 3px solid #0284c7; margin: 0.8em 0; padding: 0.4em 1em; background: #0284c711; font-style: italic; }
+.rich-content code { background: #f1f3f5; padding: 0.15em 0.4em; border-radius: 0; font-size: 0.9em; font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace; }
+.rich-content pre { background: #282c34; color: #abb2bf; padding: 1em 1.25em; border-radius: 0; overflow-x: auto; margin: 0.8em 0; font-size: 0.85em; line-height: 1.5; }
+.rich-content pre code { background: transparent; padding: 0; color: inherit; }
+.rich-content a { color: #0284c7; text-decoration: underline; }
+.rich-content strong { font-weight: 700; }
+.rich-content em { font-style: italic; }
+.rich-content img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.5em 0; }
+.rich-content table { width: 100%; border-collapse: collapse; margin: 0.8em 0; }
+.rich-content th, .rich-content td { border: 1px solid #d1d5db; padding: 0.5em 0.75em; text-align: left; }
+.rich-content th { background: #f3f4f6; font-weight: 600; }
+
+.page { max-width: 100%; padding: 0; }
+body { padding-top: 3em; } /* room for the print bar */
+.cover { background: linear-gradient(135deg, #0284c718, #0284c708); border-radius: 12px; padding: 2em 2.5em; margin-bottom: 2em; border: 1px solid #0284c730; }
+.cover h1 { font-size: 1.8em; font-weight: 800; color: #0284c7; margin: 0 0 0.5em; }
+.cover .breadcrumb { display: flex; align-items: center; gap: 0.5em; font-size: 0.85em; color: #6b7280; margin-bottom: 0.8em; }
+.cover .breadcrumb span { background: #f3f4f6; padding: 0.2em 0.6em; border-radius: 4px; }
+.cover .breadcrumb .arrow { background: none; padding: 0; color: #9ca3af; }
+.section-tag { display: inline-flex; align-items: center; gap: 0.5em; background: #0284c715; border: 1px solid #0284c730; color: #6b7280; padding: 0.3em 0.8em; border-radius: 20px; font-size: 0.75em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1em; }
+.step-section { margin: 2em 0; page-break-inside: avoid; }
+.step-header { display: flex; align-items: center; gap: 0.8em; margin-bottom: 1em; }
+.step-number { display: inline-flex; align-items: center; justify-content: center; width: 2.2em; height: 2.2em; border-radius: 50%; background: #0284c7; color: #fff; font-weight: 700; font-size: 0.9em; flex-shrink: 0; }
+.step-title { font-size: 1.2em; font-weight: 700; color: #0284c7; }
+.step-body { background: #f8fafc; border-radius: 8px; padding: 1em 1.5em; border: 1px solid #e5e7eb; }
+.code-block { background: #282c34; border-radius: 8px; overflow: hidden; margin: 0.8em 0; page-break-inside: avoid; }
+.code-block-header { display: flex; align-items: center; justify-content: space-between; background: #1e222a; padding: 0.5em 1em; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.code-block-header .dots { display: flex; gap: 0.4em; }
+.code-block-header .dot { width: 0.75em; height: 0.75em; border-radius: 50%; }
+.code-block-header .dot-red { background: #ff5f56; }
+.code-block-header .dot-yellow { background: #ffbd2e; }
+.code-block-header .dot-green { background: #27c93f; }
+.code-block-header .lang-label { color: #abb2bf; font-size: 0.8em; margin-left: 1em; font-weight: 500; }
+.code-block-body { padding: 1em 1.25em; overflow-x: auto; font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace; font-size: 0.8em; line-height: 1.5; color: #abb2bf; white-space: pre-wrap; word-break: break-word; }
+.code-label { display: flex; align-items: center; gap: 0.5em; font-size: 0.8em; font-weight: 600; color: #6b7280; margin-bottom: 0.5em; }
+.step-image { margin: 1em 0; page-break-inside: avoid; }
+.step-image img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e5e7eb; }
+.step-image .caption { text-align: center; font-size: 0.8em; color: #6b7280; margin-top: 0.3em; }
+.image-label { display: flex; align-items: center; gap: 0.5em; font-size: 0.8em; font-weight: 600; color: #6b7280; margin-bottom: 0.5em; }
+.flow-section { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1em 1.5em; margin: 1em 0; }
+.flow-section h4 { font-size: 0.8em; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.8em; }
+.flow-diagram { display: flex; flex-direction: column; align-items: center; gap: 0.5em; }
+.flow-node { display: inline-flex; align-items: center; justify-content: center; padding: 0.5em 1.5em; border-radius: 8px; font-size: 0.85em; font-weight: 600; min-width: 6em; }
+.flow-node.start { background: #0284c7; color: #fff; border-radius: 20px; }
+.flow-node.end { background: #ef4444; color: #fff; border-radius: 20px; }
+.flow-node.process { background: #f3f4f6; color: #1a1a2e; border: 1px solid #d1d5db; }
+.flow-node.decision { background: #fef3c7; color: #92400e; border: 1px solid #fbbf24; }
+.flow-node.io { background: #dbeafe; color: #1e40af; border: 1px solid #3b82f6; }
+.flow-arrow { color: #9ca3af; font-size: 1.2em; }
+.output-section { margin: 2em 0; page-break-inside: avoid; }
+.explanation-section { margin: 1.5em 0; padding-left: 1.5em; border-left: 3px solid #0284c766; }
+</style>
+</head>
+<body>
+
+<!-- Print / Save-as-PDF overlay bar (hidden when printing) -->
+<div class="print-bar">
+  <span>Save as PDF:</span>
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <button class="close-btn" onclick="this.parentElement.remove(); document.body.style.paddingTop='0';">Close bar</button>
+</div>
+
+<div class="page">
+
+<div class="cover">
+  <div class="breadcrumb">
+    <span>Data Lake</span>
+    <span class="arrow">→</span>
+    <span>DATA LAKE 2</span>
+  </div>
+  <h1>Semi-Structured &amp; Geospatial Data</h1>
+  <div class="explanation-section"><div class="rich-content"><p>To process and analyse semi-structured and geospatial data in Snowflake by extracting information from Parquet and GeoJSON files, creating database views, and generating geographical representations using WKT formats.</p><p>Semi-structured data is a type of data that does not follow a fixed tabular structure but contains organizational elements such as keys, values, and nested objects. Common examples include JSON, XML, and Parquet files.</p><p>Geospatial data represents geographical locations and shapes using coordinates such as latitude and longitude. Snowflake supports the processing of semi-structured and geospatial data through SQL queries.</p></div></div>
+</div>
+
+
+<div style="margin: 2em 0; page-break-inside: avoid;">
+  <div class="section-tag">📋 Overview &amp; Flow</div>
+  <div class="rich-content"><p>In this experiment, trail data stored in Parquet and GeoJSON formats is processed to extract geographical coordinates, create structured views, and generate point and line representations of trail locations.</p></div>
+  
+  <div class="flow-section">
+    <h4>Flow Diagram</h4>
+    <div class="flow-diagram">
+      <div class="flow-node start">Parse the Parquet data</div><div class="flow-arrow">↓</div><div class="flow-node start">Extract the trail columns</div><div class="flow-arrow">↓</div><div class="flow-node process">Create the CHERRY_CREEK_TRAIL view</div><div class="flow-arrow">↓</div><div class="flow-node process">Verify the view</div><div class="flow-arrow">↓</div><div class="flow-node process">Create WKT points and lines</div><div class="flow-arrow">↓</div><div class="flow-node process">Create a 10-point LINESTRING</div><div class="flow-arrow">↓</div><div class="flow-node process">Create the longer trail</div><div class="flow-arrow">↓</div><div class="flow-node decision">Extract the nested GeoJSON fields</div><div class="flow-arrow">↓</div><div class="flow-node process">Create the DENVER_AREA_TRAILS view</div><div class="flow-arrow">↓</div><div class="flow-node io">Verify the DENVER_AREA_TRAILS View</div>
+    </div>
+  </div>
+  
+</div>
+
+
+<div class="section-tag">📝 Lab Procedure</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">1</div>
+    <div class="step-title">Parse the Parquet data</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Inspect the nested Parquet structure</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT *
+FROM @MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.TRAILS_PARQUET
+(
+    FILE_FORMAT =&gt;
+        MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.FF_PARQUET
+);
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1792477180623_Parse_the_Parquet_data_joCbPZIUH.png" alt="Step illustration" />
+      
+    </div><div class="rich-content"><p>The Parquet file containing geographical trail data is accessed using Snowflake SQL. The file is stored in an external or internal stage and is read using the specified Parquet file format. This step helps inspect the nested structure and understand the available data fields.</p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">2</div>
+    <div class="step-title">Extract the trail columns</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p>The required trail information is extracted from the Parquet file using SQL queries. Fields such as point ID, trail name, latitude, and longitude are selected and converted into appropriate data types. The extracted records are arranged according to their point IDs to maintain the sequence of trail locations.</p><p></p><p></p><p><span style="color: rgb(0, 0, 0);">Use the workshop mapping exactly. The source fields appear to be misleadingly named, so </span><span style="color: rgb(24, 128, 56);">latitude</span><span style="color: rgb(0, 0, 0);"> becomes </span><span style="color: rgb(24, 128, 56);">LNG</span><span style="color: rgb(0, 0, 0);"> and </span><span style="color: rgb(24, 128, 56);">longitude</span><span style="color: rgb(0, 0, 0);"> becomes </span><span style="color: rgb(24, 128, 56);">LAT</span><span style="color: rgb(0, 0, 0);">.</span></p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT
+    $1:sequence_1 AS POINT_ID,
+    $1:trail_name::VARCHAR AS TRAIL_NAME,
+    $1:latitude::NUMBER(11,8) AS LNG,
+    $1:longitude::NUMBER(11,8) AS LAT
+FROM @MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.TRAILS_PARQUET
+(
+    FILE_FORMAT =&gt;
+        MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.FF_PARQUET
+)
+ORDER BY POINT_ID;
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1792477226932_Extract_the_trail_columns_Siuhm5FZl.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">3</div>
+    <div class="step-title">Create the CHERRY_CREEK_TRAIL view</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p>A database view named <code>CHERRY_CREEK_TRAIL</code> is created to organize the extracted trail information. The view contains point identification, trail name, geographical coordinates, and coordinate pairs. It provides a structured representation of the Parquet data for further geospatial processing.</p><p></p><p></p><p><span style="color: rgb(24, 128, 56);">ORDER BY</span><span style="color: rgb(0, 0, 0);"> is better placed in the query that consumes the view rather than inside the view.</span></p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">CREATE OR REPLACE VIEW
+MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.CHERRY_CREEK_TRAIL AS
+SELECT
+    $1:sequence_1 AS POINT_ID,
+    $1:trail_name::VARCHAR AS TRAIL_NAME,
+    $1:latitude::NUMBER(11,8) AS LNG,
+    $1:longitude::NUMBER(11,8) AS LAT,
+    LNG || &#039; &#039; || LAT AS COORD_PAIR
+FROM @MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.TRAILS_PARQUET
+(
+    FILE_FORMAT =&gt;
+        MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.FF_PARQUET
+);
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1792477254735_Create_the_CHERRY_CREEK_TRAIL_view_sNmz-pdh4s.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">4</div>
+    <div class="step-title">Verify the view</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT *
+FROM MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.CHERRY_CREEK_TRAIL
+ORDER BY POINT_ID;
+</div>
+    </div><div class="rich-content"><p>The created <code>CHERRY_CREEK_TRAIL</code> view is verified by retrieving its records using an SQL query. The output is checked to ensure that all required columns, including point ID, trail name, longitude, latitude, and coordinate pair, are present.</p><p></p><p><span style="color: rgb(0, 0, 0);">Expected columns:</span></p><p><span style="color: rgb(0, 0, 0);">POINT_ID</span></p><p><span style="color: rgb(0, 0, 0);">TRAIL_NAME</span></p><p><span style="color: rgb(0, 0, 0);">LNG</span></p><p><span style="color: rgb(0, 0, 0);">LAT</span></p><p><span style="color: rgb(0, 0, 0);">COORD_PAIR</span></p><p><br></p></div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1792477285672_Verify_the_view_2Rk9bJ4dZ.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">5</div>
+    <div class="step-title">Create WKT points and lines</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p>The geographical coordinates are converted into Well-Known Text (WKT) point representations. Each point represents a specific location on the trail using longitude and latitude values. The WKT <code>POINT</code> format makes the geographical data suitable for visualization and spatial analysis.</p></div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1792477299460_Create_WKT_points_and_lines_BRx_1KSbR.png" alt="Step illustration" />
+      
+    </div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT
+    POINT_ID,
+    COORD_PAIR,
+    &#039;POINT(&#039; || COORD_PAIR || &#039;)&#039; AS TRAIL_POINT
+FROM MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.CHERRY_CREEK_TRAIL
+ORDER BY POINT_ID
+LIMIT 100;
+</div>
+    </div><div class="rich-content"><p><span style="color: rgb(0, 0, 0);">A result should look like:</span></p><p><span style="color: rgb(0, 0, 0);">POINT(-105.00836000 39.75430990)</span></p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">6</div>
+    <div class="step-title">Create a 10-point LINESTRING</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT
+    &#039;LINESTRING(&#039; ||
+    LISTAGG(COORD_PAIR, &#039;,&#039;)
+        WITHIN GROUP (ORDER BY POINT_ID)
+    || &#039;)&#039; AS MY_LINESTRING
+FROM MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.CHERRY_CREEK_TRAIL
+WHERE POINT_ID &lt;= 10
+GROUP BY TRAIL_NAME;</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1792477323074_Create_a_10-point_LINESTRING_F7nU6tZQaM.png" alt="Step illustration" />
+      
+    </div><div class="rich-content"><p>The first ten trail coordinates are combined to form a WKT <code>LINESTRING</code>. The <code>LISTAGG()</code> function is used to join coordinate pairs in the order of their point IDs. This creates a connected geographical path that can be visualized using the WKT Playground.</p><p></p><p><span style="color: rgb(0, 0, 0);">Copy the result into WKT Playground.</span></p><p><span style="color: rgb(0, 0, 0);">Go to WKT Playground at: </span><a target="_blank" rel="noopener noreferrer nofollow" href="http://clydedacruz.github.io/openstreetmap-wkt-playground/">clydedacruz.github.io/openstreetmap-wkt-playground/</a><br></p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">7</div>
+    <div class="step-title">Create the longer trail</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT
+    &#039;LINESTRING(&#039; ||
+    LISTAGG(COORD_PAIR, &#039;,&#039;)
+        WITHIN GROUP (ORDER BY POINT_ID)
+    || &#039;)&#039; AS MY_LINESTRING
+FROM MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.CHERRY_CREEK_TRAIL
+WHERE POINT_ID &lt;= 2450
+GROUP BY TRAIL_NAME;
+</div>
+    </div><div class="rich-content"><p><span style="color: rgb(0, 0, 0);">The </span><span style="color: rgb(24, 128, 56);">2450</span><span style="color: rgb(0, 0, 0);"> restriction is for WKT Playground. It is not a Snowflake processing limit.</span></p><p></p><p></p><p>A longer geographical trail is generated by combining up to 2450 coordinate points into a single WKT <code>LINESTRING</code>. This provides a more detailed representation of the trail route. The generated LINESTRING can be used for geographical visualization.</p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">8</div>
+    <div class="step-title">Extract the nested GeoJSON fields</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT
+    $1:features[0]:properties:Name::STRING
+        AS FEATURE_NAME,
+
+    $1:features[0]:geometry:coordinates::STRING
+        AS FEATURE_COORDINATES,
+
+    $1:features[0]:geometry::STRING
+        AS GEOMETRY,
+
+    $1:features[0]:properties::STRING
+        AS FEATURE_PROPERTIES,
+
+    $1:crs:properties:name::STRING
+        AS SPECS,
+
+    $1 AS WHOLE_OBJECT
+
+FROM @MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.TRAILS_GEOJSON
+(
+    FILE_FORMAT =&gt;
+        MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.FF_JSON
+);
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1792477397761_Extract_the_nested_GeoJSON_fields_gKFnbN7M-.png" alt="Step illustration" />
+      
+    </div><div class="rich-content"><p>The GeoJSON file is accessed using Snowflake SQL to extract nested geographical information. Fields such as feature name, coordinates, geometry, feature properties, and coordinate reference system details are retrieved. This step demonstrates how semi-structured JSON data can be processed and transformed into readable information.</p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">9</div>
+    <div class="step-title">Create the DENVER_AREA_TRAILS view</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Create the view</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">CREATE OR REPLACE VIEW
+MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.DENVER_AREA_TRAILS AS
+SELECT
+    $1:features[0]:properties:Name::STRING
+        AS FEATURE_NAME,
+
+    $1:features[0]:geometry:coordinates::STRING
+        AS FEATURE_COORDINATES,
+
+    $1:features[0]:geometry::STRING
+        AS GEOMETRY,
+
+    $1:features[0]:properties::STRING
+        AS FEATURE_PROPERTIES,
+
+    $1:crs:properties:name::STRING
+        AS SPECS,
+
+    $1 AS WHOLE_OBJECT
+
+FROM @MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.TRAILS_GEOJSON
+(
+    FILE_FORMAT =&gt;
+        MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.FF_JSON
+);
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1792477415488_Create_the_DENVER_AREA_TRAILS_view_NeZFgeV1p.png" alt="Step illustration" />
+      
+    </div><div class="rich-content"><p>A view named <code>DENVER_AREA_TRAILS</code> is created using the extracted GeoJSON fields. It organizes the geographical features, coordinates, properties, and related metadata into a structured format. This makes it easier to access and analyse geographical trail information using SQL queries.</p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">10</div>
+    <div class="step-title">Verify the DENVER_AREA_TRAILS View</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p>The <code>DENVER_AREA_TRAILS</code> view is verified by executing a SELECT query. The output is examined to confirm the presence of the required fields, including feature name, coordinates, geometry, properties, specifications, and the complete GeoJSON object.</p><p></p><p><span style="color: rgb(0, 0, 0);">Expected columns:</span></p><p><span style="color: rgb(0, 0, 0);">FEATURE_NAME</span></p><p><span style="color: rgb(0, 0, 0);">FEATURE_COORDINATES</span></p><p><span style="color: rgb(0, 0, 0);">GEOMETRY</span></p><p><span style="color: rgb(0, 0, 0);">FEATURE_PROPERTIES</span></p><p><span style="color: rgb(0, 0, 0);">SPECS</span></p><p><span style="color: rgb(0, 0, 0);">WHOLE_OBJECT</span></p><p><br></p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SELECT *
+FROM MELS_SMOOTHIE_CHALLENGE_DB.TRAILS.DENVER_AREA_TRAILS;
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1792477426043_10.Verify_the_view_Y0ZZtZbLZ.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+
+
+<div class="output-section">
+  <div class="section-tag">🖥 Expected Output</div>
+  <h2 style="font-size: 1.3em; font-weight: 700; color: #0284c7; margin-bottom: 1em;">Output</h2>
+  <div class="rich-content" style="background: #f8fafc; border-radius: 8px; padding: 1em 1.5em; border: 1px solid #e5e7eb;"><p>The DORA grading query is executed to verify whether the two required views, <code>CHERRY_CREEK_TRAIL</code> and <code>DENVER_AREA_TRAILS</code>, have been created successfully. The query compares the actual number of views with the expected count of two. When both views are available, the grading result displays <code>PASSED = TRUE</code>, indicating successful completion of the experiment.</p><p></p><p>The semi-structured Parquet and GeoJSON data was processed using Snowflake SQL queries. Geographical coordinates were extracted, WKT point and line representations were generated, and the two required database views were defined.</p><p></p><p>The expected grading result is:</p><p>This result indicates successful verification of both views when the grading query is executed.</p><p></p><p><span style="color: rgb(0, 0, 0);"><strong>Run DORA </strong></span><span style="color: rgb(24, 128, 56);"><strong>DLKW06</strong></span></p><p><span style="color: rgb(0, 0, 0);">Expected:</span></p><p><span style="color: rgb(0, 0, 0);">Actual &nbsp; = 2</span></p><p><span style="color: rgb(0, 0, 0);">Expected = 2</span></p><p><span style="color: rgb(0, 0, 0);">Passed &nbsp; = TRUE</span></p><p><br></p></div>
+  
+  <div class="code-label">⌨ Output Code</div>
+  <div class="code-block">
+    <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">text</div></div>
+    <div class="code-block-body">select GRADER(step, (actual = expected), actual, expected, description) as graded_results from
+(
+SELECT
+&#039;DLKW06&#039; as step
+ ,( select count(*) as tally
+      from mels_smoothie_challenge_db.information_schema.views 
+      where table_name in (&#039;CHERRY_CREEK_TRAIL&#039;,&#039;DENVER_AREA_TRAILS&#039;)) as actual
+ ,2 as expected
+ ,&#039;Mel\&#039;s views on the geospatial data from Camila&#039; as description
+ );</div>
+  </div>
+  
+  
+  <div class="step-image">
+    <div class="image-label">🖼 Output Image</div>
+    <img src="https://ik.imagekit.io/atominc/labdocs/modules/1792477451791_Dora_06_zpdQctukV.png" alt="Output illustration" />
+    
+  </div>
+  
+</div>
+
+
+</div>
+</body>
+</html>

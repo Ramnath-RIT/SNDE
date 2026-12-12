@@ -1,0 +1,81 @@
+{
+  "version": 2,
+  "source": "atom-labdocs",
+  "exportedAt": "2026-12-12T04:11:14.605Z",
+  "type": "course",
+  "course": {
+    "title": "Test Course",
+    "description": null,
+    "icon": null,
+    "color": null,
+    "order": 19,
+    "hidden": false,
+    "locked": false,
+    "groupName": "Beta Test v7.24",
+    "labs": [
+      {
+        "title": "Test Lab",
+        "description": null,
+        "order": 0,
+        "hidden": false,
+        "locked": false,
+        "linkType": "browse",
+        "linkUrl": "https://www.atomcode.dev",
+        "modules": [
+          {
+            "title": "Test Module",
+            "explanation": "<p>Hide Title &amp; Exp</p>",
+            "overview": "<p>Hide Flow</p>",
+            "flow": "[]",
+            "output": "<p>no o.p</p>",
+            "outputCode": null,
+            "outputCodeLang": "text",
+            "outputImage": null,
+            "outputImageFileId": null,
+            "outputImageCaption": null,
+            "order": 0,
+            "hidden": false,
+            "locked": false,
+            "flowHidden": true,
+            "outputHidden": true,
+            "explanationHidden": true,
+            "downloadButtons": "[{\"id\":\"206134e989\",\"name\":\"Test Download\",\"url\":\"https://www.atomcode.dev/assets/hero-startup.svg\"}]",
+            "steps": [
+              {
+                "title": "New step 1",
+                "description": "<p>test</p>",
+                "code": "console.log('hello')",
+                "codeLang": "javascript",
+                "snippets": "[{\"id\":\"3827478891\",\"lang\":\"javascript\",\"code\":\"console.log('hello')\",\"title\":\"base code\"}]",
+                "blocks": "[{\"type\":\"description\",\"id\":\"0a8c8ea47e\",\"html\":\"<p>test</p>\"},{\"type\":\"snippet\",\"id\":\"3827478891\",\"lang\":\"javascript\",\"code\":\"console.log('hello')\",\"title\":\"base code\"},{\"type\":\"image\",\"id\":\"bb4d249b75\",\"url\":\"https://ik.imagekit.io/atominc/labdocs/steps/1797024132196_Document_gv4A_1VnM.png\",\"fileId\":\"6b1c6984ead997d09a4fb184\",\"caption\":null}]",
+                "image": "https://ik.imagekit.io/atominc/labdocs/steps/1797024132196_Document_gv4A_1VnM.png",
+                "imageFileId": "6b1c6984ead997d09a4fb184",
+                "imageCaption": null,
+                "order": 0
+              },
+              {
+                "title": "New step 3",
+                "description": "<p>t3 -&gt; t2</p>",
+                "code": null,
+                "codeLang": "text",
+                "snippets": "[{\"id\":\"97a96a7a35\",\"lang\":\"text\",\"code\":\"\"}]",
+                "blocks": "[{\"type\":\"description\",\"id\":\"5541e520cc\",\"html\":\"<p>t3 -&gt; t2</p>\"},{\"type\":\"snippet\",\"id\":\"97a96a7a35\",\"lang\":\"text\",\"code\":\"\"},{\"type\":\"image\",\"id\":\"8d7ab2632b\",\"url\":\"\",\"fileId\":null,\"caption\":null}]",
+                "image": null,
+                "imageFileId": null,
+                "imageCaption": null,
+                "order": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "group": {
+    "name": "Beta Test v7.24",
+    "description": null,
+    "icon": null,
+    "color": "#7c3aed",
+    "order": 9
+  }
+}

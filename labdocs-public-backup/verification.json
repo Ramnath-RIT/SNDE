@@ -1,0 +1,162 @@
+{
+  "checkedAt": "2026-12-12T04:14:34.874Z",
+  "ok": false,
+  "checks": [
+    {
+      "name": "export version is 2",
+      "ok": true,
+      "details": 2
+    },
+    {
+      "name": "export source is atom-labdocs",
+      "ok": true,
+      "details": "atom-labdocs"
+    },
+    {
+      "name": "export type is full",
+      "ok": true,
+      "details": "full"
+    },
+    {
+      "name": "exportedAt is an ISO timestamp",
+      "ok": true,
+      "details": "2026-12-12T04:11:14.605Z"
+    },
+    {
+      "name": "course count matches manifest",
+      "ok": true,
+      "details": {
+        "courses": 4,
+        "labs": 10,
+        "modules": 42,
+        "steps": 267
+      }
+    },
+    {
+      "name": "lab count matches manifest",
+      "ok": true,
+      "details": {
+        "courses": 4,
+        "labs": 10,
+        "modules": 42,
+        "steps": 267
+      }
+    },
+    {
+      "name": "module count matches manifest",
+      "ok": true,
+      "details": {
+        "courses": 4,
+        "labs": 10,
+        "modules": 42,
+        "steps": 267
+      }
+    },
+    {
+      "name": "step count matches manifest",
+      "ok": true,
+      "details": {
+        "courses": 4,
+        "labs": 10,
+        "modules": 42,
+        "steps": 267
+      }
+    },
+    {
+      "name": "all included courses are public/open",
+      "ok": true
+    },
+    {
+      "name": "all included labs are public/open",
+      "ok": true
+    },
+    {
+      "name": "all included modules are public/open",
+      "ok": true
+    },
+    {
+      "name": "all course titles are non-empty",
+      "ok": true
+    },
+    {
+      "name": "all lab titles are non-empty",
+      "ok": true
+    },
+    {
+      "name": "all module titles are non-empty",
+      "ok": true
+    },
+    {
+      "name": "all step titles are strings",
+      "ok": true
+    },
+    {
+      "name": "raw course snapshots match included courses",
+      "ok": true
+    },
+    {
+      "name": "raw lab snapshots match included labs",
+      "ok": true
+    },
+    {
+      "name": "raw module snapshots match included modules",
+      "ok": true
+    },
+    {
+      "name": "per-course Markdown count matches",
+      "ok": true
+    },
+    {
+      "name": "per-course JSON count matches",
+      "ok": true
+    },
+    {
+      "name": "source course count matches",
+      "ok": true
+    },
+    {
+      "name": "downloaded media files exist and checksums match",
+      "ok": true,
+      "details": {
+        "localMediaChecked": 214,
+        "localMediaChecksumFailures": 0
+      }
+    },
+    {
+      "name": "media count matches manifest",
+      "ok": true
+    },
+    {
+      "name": "asset error count matches manifest",
+      "ok": true
+    },
+    {
+      "name": "all referenced public assets are downloadable",
+      "ok": false,
+      "details": [
+        {
+          "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785082056101_Screenshot_2026-07-26_213658_c-SNgV-29.png",
+          "sources": [
+            "data-engineering/pipeline-etl-elt/idempotent-merge-task:step-4:image-block"
+          ],
+          "error": "HTTP 404 Not Found for https://ik.imagekit.io/atominc/labdocs/steps/1785082056101_Screenshot_2026-07-26_213658_c-SNgV-29.png"
+        },
+        {
+          "url": "https://ik.imagekit.io/atominc/labdocs/steps/1785082188699_Screenshot_2026-07-26_213911_ER5jF6s5Q.png",
+          "sources": [
+            "data-engineering/pipeline-etl-elt/idempotent-merge-task:step-5:image-block"
+          ],
+          "error": "HTTP 404 Not Found for https://ik.imagekit.io/atominc/labdocs/steps/1785082188699_Screenshot_2026-07-26_213911_ER5jF6s5Q.png"
+        }
+      ]
+    }
+  ],
+  "reCounts": {
+    "courses": 4,
+    "labs": 10,
+    "modules": 42,
+    "steps": 267
+  },
+  "localMediaChecked": 214,
+  "localMediaChecksumFailures": 0
+}

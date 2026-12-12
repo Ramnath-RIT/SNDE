@@ -1,0 +1,68 @@
+{
+  "id": "cmsbor1ne0008kv04cmkl2g27",
+  "groupId": "cmsbor0yz0003kv04seiskvua",
+  "title": "DATA ENGINEERING",
+  "icon": null,
+  "color": null,
+  "order": 0,
+  "hidden": false,
+  "locked": false,
+  "createdAt": "2026-08-02T10:56:56.090Z",
+  "updatedAt": "2026-12-11T08:59:46.182Z",
+  "group": {
+    "id": "cmsbor0yz0003kv04seiskvua",
+    "name": "SnowFlake",
+    "icon": null,
+    "color": "#0284c7",
+    "order": 3,
+    "createdAt": "2026-08-02T10:56:55.211Z",
+    "updatedAt": "2026-08-02T11:07:40.483Z"
+  },
+  "labs": [
+    {
+      "id": "cmsbor1r0000akv047ku9qleu",
+      "courseId": "cmsbor1ne0008kv04cmkl2g27",
+      "title": "Project Kickoff",
+      "order": 0,
+      "hidden": false,
+      "locked": false,
+      "linkType": "browse",
+      "linkUrl": "https://learn.snowflake.com/en/courses/OD-ESS-DNGW/",
+      "createdAt": "2026-08-02T10:56:56.220Z",
+      "updatedAt": "2026-08-02T11:12:55.247Z",
+      "_count": {
+        "modules": 3
+      }
+    },
+    {
+      "id": "cmsbor2u9001ckv0407ih65hc",
+      "courseId": "cmsbor1ne0008kv04cmkl2g27",
+      "title": "IP Geolocation & Local-Time Enhancement",
+      "order": 1,
+      "hidden": false,
+      "locked": false,
+      "linkType": "none",
+      "linkUrl": null,
+      "createdAt": "2026-08-02T10:56:57.634Z",
+      "updatedAt": "2026-08-12T08:56:45.373Z",
+      "_count": {
+        "modules": 1
+      }
+    },
+    {
+      "id": "cmsbor3kx0026kv043grl2zcv",
+      "courseId": "cmsbor1ne0008kv04cmkl2g27",
+      "title": "PIPELINE - ETL , ELT",
+      "order": 2,
+      "hidden": false,
+      "locked": false,
+      "linkType": "none",
+      "linkUrl": null,
+      "createdAt": "2026-08-02T10:56:58.593Z",
+      "updatedAt": "2026-12-11T17:47:33.290Z",
+      "_count": {
+        "modules": 5
+      }
+    }
+  ]
+}

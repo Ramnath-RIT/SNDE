@@ -1,0 +1,61 @@
+{
+  "id": "cmxjho8at0002l907sbvm9r0q",
+  "courseId": "cmxjhnjvv0001lb08ybor6zvp",
+  "title": "Test Lab",
+  "order": 0,
+  "hidden": false,
+  "locked": false,
+  "linkType": "browse",
+  "linkUrl": "https://www.atomcode.dev",
+  "createdAt": "2026-12-11T21:19:28.518Z",
+  "updatedAt": "2026-12-11T21:19:28.518Z",
+  "course": {
+    "id": "cmxjhnjvv0001lb08ybor6zvp",
+    "groupId": "cmxjhmtuz0000js08lqa5gd26",
+    "title": "Test Course",
+    "icon": null,
+    "color": null,
+    "order": 19,
+    "hidden": false,
+    "locked": false,
+    "createdAt": "2026-12-11T21:18:56.875Z",
+    "updatedAt": "2026-12-11T21:18:56.875Z",
+    "group": {
+      "id": "cmxjhmtuz0000js08lqa5gd26",
+      "name": "Beta Test v7.24",
+      "icon": null,
+      "color": "#7c3aed",
+      "order": 9,
+      "createdAt": "2026-12-11T21:18:23.147Z",
+      "updatedAt": "2026-12-11T21:18:23.147Z"
+    }
+  },
+  "modules": [
+    {
+      "id": "cmxjhogvx0003lb08wbj2vw3w",
+      "labId": "cmxjho8at0002l907sbvm9r0q",
+      "title": "Test Module",
+      "explanation": "<p>Hide Title &amp; Exp</p>",
+      "overview": "<p>Hide Flow</p>",
+      "flow": "[]",
+      "output": "<p>no o.p</p>",
+      "outputCode": null,
+      "outputCodeLang": "text",
+      "outputImage": null,
+      "outputImageFileId": null,
+      "outputImageCaption": null,
+      "order": 0,
+      "hidden": false,
+      "locked": false,
+      "flowHidden": true,
+      "outputHidden": true,
+      "explanationHidden": true,
+      "downloadButtons": "[{\"id\":\"206134e989\",\"name\":\"Test Download\",\"url\":\"https://www.atomcode.dev/assets/hero-startup.svg\"}]",
+      "createdAt": "2026-12-11T21:19:39.645Z",
+      "updatedAt": "2026-12-11T21:25:58.848Z",
+      "_count": {
+        "steps": 2
+      }
+    }
+  ]
+}

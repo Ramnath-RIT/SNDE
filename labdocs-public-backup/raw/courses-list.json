@@ -1,0 +1,156 @@
+[
+  {
+    "id": "cmsbor1ne0008kv04cmkl2g27",
+    "groupId": "cmsbor0yz0003kv04seiskvua",
+    "title": "DATA ENGINEERING",
+    "icon": null,
+    "color": null,
+    "order": 0,
+    "hidden": false,
+    "locked": false,
+    "createdAt": "2026-08-02T10:56:56.090Z",
+    "updatedAt": "2026-12-11T08:59:46.182Z",
+    "group": {
+      "id": "cmsbor0yz0003kv04seiskvua",
+      "name": "SnowFlake",
+      "icon": null,
+      "color": "#0284c7",
+      "order": 3,
+      "createdAt": "2026-08-02T10:56:55.211Z",
+      "updatedAt": "2026-08-02T11:07:40.483Z"
+    },
+    "_count": {
+      "labs": 3
+    },
+    "labs": [
+      {
+        "_count": {
+          "modules": 3
+        }
+      },
+      {
+        "_count": {
+          "modules": 1
+        }
+      },
+      {
+        "_count": {
+          "modules": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "cmsbor5so004ikv04tan9uhsx",
+    "groupId": "cmsbor0yz0003kv04seiskvua",
+    "title": "Data WareHousing",
+    "icon": null,
+    "color": null,
+    "order": 1,
+    "hidden": false,
+    "locked": false,
+    "createdAt": "2026-08-02T10:57:01.465Z",
+    "updatedAt": "2026-08-02T10:57:01.465Z",
+    "group": {
+      "id": "cmsbor0yz0003kv04seiskvua",
+      "name": "SnowFlake",
+      "icon": null,
+      "color": "#0284c7",
+      "order": 3,
+      "createdAt": "2026-08-02T10:56:55.211Z",
+      "updatedAt": "2026-08-02T11:07:40.483Z"
+    },
+    "_count": {
+      "labs": 4
+    },
+    "labs": [
+      {
+        "_count": {
+          "modules": 1
+        }
+      },
+      {
+        "_count": {
+          "modules": 6
+        }
+      },
+      {
+        "_count": {
+          "modules": 9
+        }
+      },
+      {
+        "_count": {
+          "modules": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "cmsbq2q2e0003l1048lv3qmzc",
+    "groupId": "cmsbor0yz0003kv04seiskvua",
+    "title": "Data Lake",
+    "icon": null,
+    "color": null,
+    "order": 2,
+    "hidden": false,
+    "locked": false,
+    "createdAt": "2026-08-02T11:34:00.566Z",
+    "updatedAt": "2026-12-09T06:40:55.395Z",
+    "group": {
+      "id": "cmsbor0yz0003kv04seiskvua",
+      "name": "SnowFlake",
+      "icon": null,
+      "color": "#0284c7",
+      "order": 3,
+      "createdAt": "2026-08-02T10:56:55.211Z",
+      "updatedAt": "2026-08-02T11:07:40.483Z"
+    },
+    "_count": {
+      "labs": 2
+    },
+    "labs": [
+      {
+        "_count": {
+          "modules": 6
+        }
+      },
+      {
+        "_count": {
+          "modules": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "cmxjhnjvv0001lb08ybor6zvp",
+    "groupId": "cmxjhmtuz0000js08lqa5gd26",
+    "title": "Test Course",
+    "icon": null,
+    "color": null,
+    "order": 19,
+    "hidden": false,
+    "locked": false,
+    "createdAt": "2026-12-11T21:18:56.875Z",
+    "updatedAt": "2026-12-11T21:18:56.875Z",
+    "group": {
+      "id": "cmxjhmtuz0000js08lqa5gd26",
+      "name": "Beta Test v7.24",
+      "icon": null,
+      "color": "#7c3aed",
+      "order": 9,
+      "createdAt": "2026-12-11T21:18:23.147Z",
+      "updatedAt": "2026-12-11T21:18:23.147Z"
+    },
+    "_count": {
+      "labs": 1
+    },
+    "labs": [
+      {
+        "_count": {
+          "modules": 1
+        }
+      }
+    ]
+  }
+]

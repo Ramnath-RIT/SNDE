@@ -1,0 +1,16 @@
+[
+  {
+    "name": "SnowFlake",
+    "icon": null,
+    "color": "#0284c7",
+    "order": 3,
+    "description": null
+  },
+  {
+    "name": "Beta Test v7.24",
+    "icon": null,
+    "color": "#7c3aed",
+    "order": 9,
+    "description": null
+  }
+]

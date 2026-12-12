@@ -1,0 +1,113 @@
+{
+  "id": "cmsbor1r0000akv047ku9qleu",
+  "courseId": "cmsbor1ne0008kv04cmkl2g27",
+  "title": "Project Kickoff",
+  "order": 0,
+  "hidden": false,
+  "locked": false,
+  "linkType": "browse",
+  "linkUrl": "https://learn.snowflake.com/en/courses/OD-ESS-DNGW/",
+  "createdAt": "2026-08-02T10:56:56.220Z",
+  "updatedAt": "2026-08-02T11:12:55.247Z",
+  "course": {
+    "id": "cmsbor1ne0008kv04cmkl2g27",
+    "groupId": "cmsbor0yz0003kv04seiskvua",
+    "title": "DATA ENGINEERING",
+    "icon": null,
+    "color": null,
+    "order": 0,
+    "hidden": false,
+    "locked": false,
+    "createdAt": "2026-08-02T10:56:56.090Z",
+    "updatedAt": "2026-12-11T08:59:46.182Z",
+    "group": {
+      "id": "cmsbor0yz0003kv04seiskvua",
+      "name": "SnowFlake",
+      "icon": null,
+      "color": "#0284c7",
+      "order": 3,
+      "createdAt": "2026-08-02T10:56:55.211Z",
+      "updatedAt": "2026-08-02T11:07:40.483Z"
+    }
+  },
+  "modules": [
+    {
+      "id": "cmsbor1ul000ckv04hxmydt29",
+      "labId": "cmsbor1r0000akv047ku9qleu",
+      "title": "Set Up DORA!",
+      "explanation": "<p><span style=\"color: rgb(0, 0, 0);\">DORA (Snowflake's </span><strong>D</strong><span style=\"color: rgb(0, 0, 0);\">iagnostic </span><strong>O</strong><span style=\"color: rgb(0, 0, 0);\">nline </span><strong>R</strong><span style=\"color: rgb(0, 0, 0);\">esults </span><strong>A</strong><span style=\"color: rgb(0, 0, 0);\">ssessor) connects your trial account to various Snowflake systems that keep track of your course progress (including tracking DORA tests) and issue completion badges.</span></p>",
+      "overview": "",
+      "flow": "[{\"id\":\"c84d117788\",\"label\":\"Goto DORA Worksheet\",\"type\":\"start\"},{\"id\":\"5b84d95fcd\",\"label\":\"Create DORA API\",\"type\":\"process\"},{\"id\":\"42bd0855fa\",\"label\":\"Create Grader Function\",\"type\":\"process\"},{\"id\":\"541b2aefcc\",\"label\":\"Test DORA\",\"type\":\"io\"},{\"id\":\"889c1f1015\",\"label\":\"Verify the results\",\"type\":\"end\"}]",
+      "output": "<p>🧰 Let's Gooooooooo!</p><p>If you get a message saying the GRADER function doesn't exist , check to make sure your role is set to ACCOUNTADMIN in the upper right corner of the worksheet!</p><p>If you still get an error, search for \"GRADER\" using the search box in the Snowflake Worksheet Picker tab.</p><p>If you still get an error, confirm that you did the steps in the top section to set up the GRADER.</p>",
+      "outputCode": null,
+      "outputCodeLang": "text",
+      "outputImage": null,
+      "outputImageFileId": null,
+      "outputImageCaption": null,
+      "order": 0,
+      "hidden": false,
+      "locked": false,
+      "flowHidden": false,
+      "outputHidden": false,
+      "explanationHidden": false,
+      "downloadButtons": null,
+      "createdAt": "2026-08-02T10:56:56.349Z",
+      "updatedAt": "2026-12-11T17:20:13.630Z",
+      "_count": {
+        "steps": 3
+      }
+    },
+    {
+      "id": "cmsbor23j000ikv04nzov4c7b",
+      "labId": "cmsbor1r0000akv047ku9qleu",
+      "title": "Game Audience Log Ingestion",
+      "explanation": "<p><span style=\"color: rgb(23, 54, 93);\"><strong><mark data-color=\"#ffffff\" style=\"background-color: rgb(255, 255, 255); color: inherit;\">GOAL&nbsp; </mark></strong></span><span style=\"color: rgb(0, 0, 0);\"><mark data-color=\"#ffffff\" style=\"background-color: rgb(255, 255, 255); color: inherit;\">Load 250 JSON game-log records from S3, parse every attribute into typed columns, create RAW.LOGS, and pass DNGW01.</mark></span></p>",
+      "overview": "",
+      "flow": "[{\"id\":\"a25398285f\",\"label\":\"Goto Lab Work Sheet\",\"type\":\"start\"},{\"id\":\"80b911006a\",\"label\":\"Setup 'AGS_GAME_AUDIENCE' DB\",\"type\":\"process\"},{\"id\":\"f74d60c404\",\"label\":\"Create 'game_logs' Table\",\"type\":\"process\"},{\"id\":\"8ddc262975\",\"label\":\"Create External Staging (S3)\",\"type\":\"process\"},{\"id\":\"2a8c2d7d40\",\"label\":\"Create File Format\",\"type\":\"process\"},{\"id\":\"5314f543ec\",\"label\":\"Query Staging File Data\",\"type\":\"decision\"},{\"id\":\"ebca7fa6f7\",\"label\":\"Copy to 'game_logs' Table\",\"type\":\"io\"},{\"id\":\"642d833379\",\"label\":\"Verify Records & Count\",\"type\":\"decision\"},{\"id\":\"d55a93fc53\",\"label\":\"Parse the JSON Attributes\",\"type\":\"process\"},{\"id\":\"70f7ed2cb2\",\"label\":\"Create the LOGS View\",\"type\":\"process\"},{\"id\":\"b7a59ccd0c\",\"label\":\"Validate the view\",\"type\":\"decision\"},{\"id\":\"4a1bf79720\",\"label\":\"Run DORA\",\"type\":\"end\"}]",
+      "output": "<p><span style=\"color: rgb(0, 0, 0);\"><strong>Run the DORA Check</strong></span></p><table style=\"width: 590px;\"><colgroup><col style=\"width: 586px;\"><col style=\"width: 25px;\"></colgroup><tbody><tr><td colspan=\"1\" rowspan=\"1\" colwidth=\"586\" style=\"background-color: rgb(226, 240, 217);\"><p><span style=\"color: rgb(23, 54, 93);\"><strong>CHECKPOINT&nbsp; </strong></span><span style=\"color: rgb(0, 0, 0);\">The GRADER result reports a pass for DNGW01.</span></p></td><td colspan=\"1\" rowspan=\"1\" colwidth=\"4\"><p><span style=\"color: rgb(0, 0, 0);\">&nbsp;</span></p></td></tr></tbody></table><table style=\"width: 586px;\"><colgroup><col style=\"width: 586px;\"></colgroup><tbody><tr><td colspan=\"1\" rowspan=\"1\" colwidth=\"586\" style=\"background-color: rgb(252, 228, 214);\"><p><span style=\"color: rgb(23, 54, 93);\"><strong>DO NOT MODIFY&nbsp; </strong></span><span style=\"color: rgb(0, 0, 0);\">Keep the step code, object path, timestamp test, expected value, and description unchanged. Fix LOGS if grading fails.</span></p></td></tr></tbody></table><p></p>",
+      "outputCode": "-- DO NOT EDIT THIS CODE\n SELECT GRADER(step, (actual = expected), actual, expected, description)\n    \tAS graded_results\n FROM (\n \tSELECT\n     \t'DNGW01' AS step,\n     \t(\n         \tSELECT COUNT(*)\n         \tFROM ags_game_audience.raw.logs\n         \tWHERE IS_TIMESTAMP_NTZ(TO_VARIANT(datetime_iso8601)) = TRUE\n     \t) AS actual,\n     \t250 AS expected,\n     \t'Project DB and Log File Set Up Correctly' AS description\n );",
+      "outputCodeLang": "sql",
+      "outputImage": "https://ik.imagekit.io/atominc/labdocs/modules/1796934907618_DNGW01_dBW2DWdSd.png",
+      "outputImageFileId": "6b1b0cfcead997d09a261f3f",
+      "outputImageCaption": null,
+      "order": 1,
+      "hidden": false,
+      "locked": false,
+      "flowHidden": false,
+      "outputHidden": false,
+      "explanationHidden": false,
+      "downloadButtons": null,
+      "createdAt": "2026-08-02T10:56:56.671Z",
+      "updatedAt": "2026-12-10T20:35:18.345Z",
+      "_count": {
+        "steps": 8
+      }
+    },
+    {
+      "id": "cmsbor2jl0010kv04s7vcra00",
+      "labId": "cmsbor1r0000akv047ku9qleu",
+      "title": "Evolving JSON Feed & Filtered View",
+      "explanation": "<p><span style=\"color: rgb(255, 0, 0);\"><strong>Time Zones&nbsp; •&nbsp; Schema-on-Read&nbsp; •&nbsp; Updated Feed&nbsp; •&nbsp; View Replacement</strong></span></p><p><span style=\"color: rgb(23, 54, 93);\"><strong>GOAL&nbsp; </strong></span><span style=\"color: rgb(0, 0, 0);\">Load the revised 284-row feed without removing the original 250 rows, update LOGS for IP_ADDRESS, and pass DNGW02.</span></p>",
+      "overview": "",
+      "flow": "[{\"id\":\"6512c91e6e\",\"label\":\"Goto Work Sheet\",\"type\":\"start\"},{\"id\":\"b539269f87\",\"label\":\"Verify game_logs & logs table records\",\"type\":\"decision\"},{\"id\":\"d19701b967\",\"label\":\"Verify 'game_logs' Table Structure\",\"type\":\"decision\"},{\"id\":\"4ff56b9c52\",\"label\":\"Explore Session Time Zones\",\"type\":\"process\"},{\"id\":\"48e63d1221\",\"label\":\"Verify External Staging\",\"type\":\"decision\"},{\"id\":\"35efe1d47e\",\"label\":\"Verify 'updated_feed' Data\",\"type\":\"decision\"},{\"id\":\"75c414fb9c\",\"label\":\"Copy Stage data to 'game_logs' Table\",\"type\":\"io\"},{\"id\":\"b02d3b9c31\",\"label\":\"Compare the Two JSON Schemas\",\"type\":\"process\"},{\"id\":\"69e23abec2\",\"label\":\"Replace the LOGS View\",\"type\":\"process\"},{\"id\":\"621cf0ed7f\",\"label\":\"Validate the filtered view\",\"type\":\"decision\"},{\"id\":\"c66fd7677e\",\"label\":\"Investigate Prajina’s Test Events\",\"type\":\"decision\"},{\"id\":\"1e788a8846\",\"label\":\"Run DORA\",\"type\":\"end\"}]",
+      "output": "<p><em>Run the DORA Check</em></p>",
+      "outputCode": "select GRADER(step, (actual = expected), actual, expected, description) as graded_results from\n(\nSELECT\n   'DNGW02' as step\n   ,( select sum(tally) from(\n        select (count(*) * -1) as tally\n        from ags_game_audience.raw.logs \n        union all\n        select count(*) as tally\n        from ags_game_audience.raw.game_logs)     \n     ) as actual\n   ,250 as expected\n   ,'View is filtered' as description\n);",
+      "outputCodeLang": "sql",
+      "outputImage": "https://ik.imagekit.io/atominc/labdocs/modules/1796935567897_DNGW02_yECeLHier.png",
+      "outputImageFileId": "6b1b0f90ead997d09a3fb3f3",
+      "outputImageCaption": null,
+      "order": 2,
+      "hidden": false,
+      "locked": false,
+      "flowHidden": false,
+      "outputHidden": false,
+      "explanationHidden": false,
+      "downloadButtons": null,
+      "createdAt": "2026-08-02T10:56:57.249Z",
+      "updatedAt": "2026-12-11T17:50:10.191Z",
+      "_count": {
+        "steps": 5
+      }
+    }
+  ]
+}

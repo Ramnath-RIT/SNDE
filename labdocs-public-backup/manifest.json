@@ -1,0 +1,198 @@
+{
+  "sourceUrl": "https://labdocs.atomapps.space/",
+  "backupCreatedAt": "2026-12-12T04:11:14.605Z",
+  "scope": {
+    "description": "Only courses returned by public GET /api/courses with hidden === false and locked === false.",
+    "courseFilter": {
+      "hidden": false,
+      "locked": false
+    },
+    "labFilter": {
+      "hidden": false,
+      "locked": false
+    },
+    "moduleFilter": {
+      "hidden": false,
+      "locked": false
+    },
+    "included": [
+      "course/lab/module metadata",
+      "procedure steps",
+      "rich text HTML",
+      "code snippets",
+      "images",
+      "download buttons",
+      "flows",
+      "outputs",
+      "raw API JSON",
+      "rendered Markdown",
+      "referenced public media",
+      "printable per-module HTML",
+      "locally rendered per-module PDFs"
+    ],
+    "excluded": [
+      "hidden courses/labs/modules",
+      "locked courses/labs/modules",
+      "admin-only data",
+      "user/session data",
+      "database internals",
+      "hidden or locked content",
+      "unreferenced remote files"
+    ]
+  },
+  "counts": {
+    "coursesInSource": 11,
+    "coursesIncluded": 4,
+    "coursesExcluded": 7,
+    "courseGroupsIncluded": 2,
+    "labsIncluded": 10,
+    "modulesIncluded": 42,
+    "stepsIncluded": 267,
+    "mediaReferencesFound": 216,
+    "mediaFilesDownloaded": 214,
+    "mediaDownloadsFailed": 2,
+    "rawCourseSnapshots": 4,
+    "rawLabSnapshots": 10,
+    "rawModuleSnapshots": 42,
+    "printableModules": 42,
+    "pdfsCreated": 42,
+    "pdfPages": 403,
+    "pdfRenderingErrors": 0
+  },
+  "includedCourses": [
+    {
+      "title": "DATA ENGINEERING",
+      "groupName": "SnowFlake",
+      "order": 0,
+      "hidden": false,
+      "locked": false,
+      "labs": 3,
+      "modules": 9,
+      "steps": 81
+    },
+    {
+      "title": "Data WareHousing",
+      "groupName": "SnowFlake",
+      "order": 1,
+      "hidden": false,
+      "locked": false,
+      "labs": 4,
+      "modules": 21,
+      "steps": 86
+    },
+    {
+      "title": "Data Lake",
+      "groupName": "SnowFlake",
+      "order": 2,
+      "hidden": false,
+      "locked": false,
+      "labs": 2,
+      "modules": 11,
+      "steps": 98
+    },
+    {
+      "title": "Test Course",
+      "groupName": "Beta Test v7.24",
+      "order": 19,
+      "hidden": false,
+      "locked": false,
+      "labs": 1,
+      "modules": 1,
+      "steps": 2
+    }
+  ],
+  "excludedCourses": [
+    {
+      "id": "cmsbq7oaw0001ie04gy8pyv81",
+      "title": "Cloud Practitioner",
+      "hidden": false,
+      "locked": true,
+      "groupId": "cmsbor0h40000kv04amw752ga",
+      "group": "AWS",
+      "order": 6,
+      "reason": "visible in public but locked from opening"
+    },
+    {
+      "id": "cmsbq81k10001l804blvdit76",
+      "title": "Solution Architect Associate",
+      "hidden": false,
+      "locked": true,
+      "groupId": "cmsbor0h40000kv04amw752ga",
+      "group": "AWS",
+      "order": 7,
+      "reason": "visible in public but locked from opening"
+    },
+    {
+      "id": "cmsbq8ibx0003l804fukun9zy",
+      "title": "Data Engineering Associate",
+      "hidden": false,
+      "locked": true,
+      "groupId": "cmsbor0h40000kv04amw752ga",
+      "group": "AWS",
+      "order": 8,
+      "reason": "visible in public but locked from opening"
+    },
+    {
+      "id": "cmsbq8yv90005l804nsqy1hzj",
+      "title": "PowerBI PL-300",
+      "hidden": false,
+      "locked": true,
+      "groupId": "cmsbor0tq0002kv04tltwc70x",
+      "group": "Microsoft",
+      "order": 9,
+      "reason": "visible in public but locked from opening"
+    },
+    {
+      "id": "cmsbq9eu00003ie04xsuor6xn",
+      "title": "AZURE AI AI-901",
+      "hidden": false,
+      "locked": true,
+      "groupId": "cmsbor0tq0002kv04tltwc70x",
+      "group": "Microsoft",
+      "order": 10,
+      "reason": "visible in public but locked from opening"
+    },
+    {
+      "id": "cmsbq9ux70007l80456bauc4o",
+      "title": "Cloud Engineer (ACE)",
+      "hidden": false,
+      "locked": true,
+      "groupId": "cmsbor0oh0001kv04xsii6mzk",
+      "group": "Google Cloud",
+      "order": 11,
+      "reason": "visible in public but locked from opening"
+    },
+    {
+      "id": "cmtmi65gx0002l704qtnzd298",
+      "title": "Portal Documentation",
+      "hidden": false,
+      "locked": true,
+      "groupId": "cmtmi5rlb0000l704tsyrurc9",
+      "group": "Atom Code",
+      "order": 18,
+      "reason": "visible in public but locked from opening"
+    }
+  ],
+  "apiEndpointsUsed": [
+    "GET /api/courses",
+    "GET /api/courses/:id",
+    "GET /api/labs/:id",
+    "GET /api/modules/:id",
+    "GET /api/course-groups",
+    "GET referenced public media URLs"
+  ],
+  "adminExportNote": "GET /api/export/all was not used; it returned HTTP 401 Unauthorized without admin authentication.",
+  "printableAndPdfBackup": {
+    "sourceEndpoint": "GET /api/modules/:id/pdf",
+    "printableModules": 42,
+    "pdfsCreated": 42,
+    "totalPages": 403,
+    "renderer": "Microsoft Edge headless print-to-pdf (Chrome fallback supported by render-labdocs-pdfs.mjs)",
+    "pdfVerificationOk": true,
+    "pdfsWithNoExtractableText": 0,
+    "pdfsWithAnyEmptyTextPages": 1,
+    "pdfsWithTitleFoundInExtractedText": 36,
+    "checksumsVerified": true,
+    "independentCourseAndMediaVerificationOk": true
+  }
+}

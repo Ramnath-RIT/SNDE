@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>REVIEWING DATA STRUCTURING &amp; STAGE TYPES</title>
+<style>
+@page {
+  size: A4;
+  margin: 20mm 18mm 20mm 18mm;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  color: #1a1a2e;
+  line-height: 1.6;
+  font-size: 11pt;
+}
+
+/* ── Sharp edges everywhere in the PDF ── */
+*, *::before, *::after {
+  border-radius: 0 !important;
+}
+
+/* ── Print overlay bar: visible on screen, hidden when printing ── */
+.print-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background: #0284c7;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  padding: 0.6em 1.5em;
+  font-size: 0.85em;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.print-bar button {
+  background: #fff;
+  color: #0284c7;
+  border: none;
+  border-radius: 6px;
+  padding: 0.4em 1.2em;
+  font-size: 0.85em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.print-bar button:hover { opacity: 0.85; }
+.print-bar .close-btn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.5);
+  padding: 0.3em 0.8em;
+  font-weight: 500;
+}
+
+@media print {
+  .print-bar { display: none !important; }
+  body { padding-top: 0 !important; }
+}
+
+.rich-content { line-height: 1.7; }
+.rich-content p { margin: 0.5em 0; }
+.rich-content h1 { font-size: 1.6em; margin: 0.8em 0 0.4em; font-weight: 700; }
+.rich-content h2 { font-size: 1.3em; margin: 0.6em 0 0.3em; font-weight: 600; }
+.rich-content h3 { font-size: 1.1em; margin: 0.5em 0 0.3em; font-weight: 600; }
+.rich-content ul, .rich-content ol { margin: 0.5em 0; padding-left: 1.5em; }
+.rich-content li { margin: 0.2em 0; }
+.rich-content blockquote { border-left: 3px solid #0284c7; margin: 0.8em 0; padding: 0.4em 1em; background: #0284c711; font-style: italic; }
+.rich-content code { background: #f1f3f5; padding: 0.15em 0.4em; border-radius: 0; font-size: 0.9em; font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace; }
+.rich-content pre { background: #282c34; color: #abb2bf; padding: 1em 1.25em; border-radius: 0; overflow-x: auto; margin: 0.8em 0; font-size: 0.85em; line-height: 1.5; }
+.rich-content pre code { background: transparent; padding: 0; color: inherit; }
+.rich-content a { color: #0284c7; text-decoration: underline; }
+.rich-content strong { font-weight: 700; }
+.rich-content em { font-style: italic; }
+.rich-content img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.5em 0; }
+.rich-content table { width: 100%; border-collapse: collapse; margin: 0.8em 0; }
+.rich-content th, .rich-content td { border: 1px solid #d1d5db; padding: 0.5em 0.75em; text-align: left; }
+.rich-content th { background: #f3f4f6; font-weight: 600; }
+
+.page { max-width: 100%; padding: 0; }
+body { padding-top: 3em; } /* room for the print bar */
+.cover { background: linear-gradient(135deg, #0284c718, #0284c708); border-radius: 12px; padding: 2em 2.5em; margin-bottom: 2em; border: 1px solid #0284c730; }
+.cover h1 { font-size: 1.8em; font-weight: 800; color: #0284c7; margin: 0 0 0.5em; }
+.cover .breadcrumb { display: flex; align-items: center; gap: 0.5em; font-size: 0.85em; color: #6b7280; margin-bottom: 0.8em; }
+.cover .breadcrumb span { background: #f3f4f6; padding: 0.2em 0.6em; border-radius: 4px; }
+.cover .breadcrumb .arrow { background: none; padding: 0; color: #9ca3af; }
+.section-tag { display: inline-flex; align-items: center; gap: 0.5em; background: #0284c715; border: 1px solid #0284c730; color: #6b7280; padding: 0.3em 0.8em; border-radius: 20px; font-size: 0.75em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1em; }
+.step-section { margin: 2em 0; page-break-inside: avoid; }
+.step-header { display: flex; align-items: center; gap: 0.8em; margin-bottom: 1em; }
+.step-number { display: inline-flex; align-items: center; justify-content: center; width: 2.2em; height: 2.2em; border-radius: 50%; background: #0284c7; color: #fff; font-weight: 700; font-size: 0.9em; flex-shrink: 0; }
+.step-title { font-size: 1.2em; font-weight: 700; color: #0284c7; }
+.step-body { background: #f8fafc; border-radius: 8px; padding: 1em 1.5em; border: 1px solid #e5e7eb; }
+.code-block { background: #282c34; border-radius: 8px; overflow: hidden; margin: 0.8em 0; page-break-inside: avoid; }
+.code-block-header { display: flex; align-items: center; justify-content: space-between; background: #1e222a; padding: 0.5em 1em; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.code-block-header .dots { display: flex; gap: 0.4em; }
+.code-block-header .dot { width: 0.75em; height: 0.75em; border-radius: 50%; }
+.code-block-header .dot-red { background: #ff5f56; }
+.code-block-header .dot-yellow { background: #ffbd2e; }
+.code-block-header .dot-green { background: #27c93f; }
+.code-block-header .lang-label { color: #abb2bf; font-size: 0.8em; margin-left: 1em; font-weight: 500; }
+.code-block-body { padding: 1em 1.25em; overflow-x: auto; font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace; font-size: 0.8em; line-height: 1.5; color: #abb2bf; white-space: pre-wrap; word-break: break-word; }
+.code-label { display: flex; align-items: center; gap: 0.5em; font-size: 0.8em; font-weight: 600; color: #6b7280; margin-bottom: 0.5em; }
+.step-image { margin: 1em 0; page-break-inside: avoid; }
+.step-image img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e5e7eb; }
+.step-image .caption { text-align: center; font-size: 0.8em; color: #6b7280; margin-top: 0.3em; }
+.image-label { display: flex; align-items: center; gap: 0.5em; font-size: 0.8em; font-weight: 600; color: #6b7280; margin-bottom: 0.5em; }
+.flow-section { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1em 1.5em; margin: 1em 0; }
+.flow-section h4 { font-size: 0.8em; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.8em; }
+.flow-diagram { display: flex; flex-direction: column; align-items: center; gap: 0.5em; }
+.flow-node { display: inline-flex; align-items: center; justify-content: center; padding: 0.5em 1.5em; border-radius: 8px; font-size: 0.85em; font-weight: 600; min-width: 6em; }
+.flow-node.start { background: #0284c7; color: #fff; border-radius: 20px; }
+.flow-node.end { background: #ef4444; color: #fff; border-radius: 20px; }
+.flow-node.process { background: #f3f4f6; color: #1a1a2e; border: 1px solid #d1d5db; }
+.flow-node.decision { background: #fef3c7; color: #92400e; border: 1px solid #fbbf24; }
+.flow-node.io { background: #dbeafe; color: #1e40af; border: 1px solid #3b82f6; }
+.flow-arrow { color: #9ca3af; font-size: 1.2em; }
+.output-section { margin: 2em 0; page-break-inside: avoid; }
+.explanation-section { margin: 1.5em 0; padding-left: 1.5em; border-left: 3px solid #0284c766; }
+</style>
+</head>
+<body>
+
+<!-- Print / Save-as-PDF overlay bar (hidden when printing) -->
+<div class="print-bar">
+  <span>Save as PDF:</span>
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <button class="close-btn" onclick="this.parentElement.remove(); document.body.style.paddingTop='0';">Close bar</button>
+</div>
+
+<div class="page">
+
+<div class="cover">
+  <div class="breadcrumb">
+    <span>Data Lake</span>
+    <span class="arrow">→</span>
+    <span>Data Lake 1</span>
+  </div>
+  <h1>REVIEWING DATA STRUCTURING &amp; STAGE TYPES</h1>
+  <div class="explanation-section"><div class="rich-content"><p>In this lab, we will review the different data types supported by Snowflake and understand the difference between structured, semi-structured, and unstructured data. We will then create a new database and schema for Zena’s Athleisure project and explore how Snowflake stages can be used as named gateways for working with files.</p><p>The lab also introduces two internal stages for storing product images and metadata files using different encryption settings. Finally, we will verify that the stages were created correctly and run the DORA <code>DLKW01</code> check to validate the completed setup.</p><p>The lab specifically introduces the idea that a Snowflake stage can be treated as a <strong>named gateway to files</strong>, rather than thinking of stages only in connection with <code>COPY INTO</code>.</p><h2><span style="color: rgb(0, 0, 0);">Learning Objectives</span></h2><p><span style="color: rgb(0, 0, 0);">• Review Snowflake data types.<br>• Understand structured, semi-structured and unstructured data.<br>• Create a new database for Zena's Athleisure project.<br>• Create internal stages and upload files.<br>• Understand the modern purpose of Snowflake Stages.</span></p><h2><span style="color: rgb(0, 0, 0);">Prerequisites</span></h2><table style="width: 593px;"><colgroup><col style="width: 295px;"><col style="width: 298px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="295"><p><span style="color: rgb(0, 0, 0);">Item</span></p></td><td colspan="1" rowspan="1" colwidth="298"><p><span style="color: rgb(0, 0, 0);">Value</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="295"><p><span style="color: rgb(0, 0, 0);">Role</span></p></td><td colspan="1" rowspan="1" colwidth="298"><p><span style="color: rgb(0, 0, 0);">SYSADMIN</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="295"><p><span style="color: rgb(0, 0, 0);">Warehouse</span></p></td><td colspan="1" rowspan="1" colwidth="298"><p><span style="color: rgb(0, 0, 0);">COMPUTE_WH</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="295"><p><span style="color: rgb(0, 0, 0);">Database</span></p></td><td colspan="1" rowspan="1" colwidth="298"><p><span style="color: rgb(0, 0, 0);">UTIL_DB then ZENAS_ATHLEISURE_DB</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="295"><p><span style="color: rgb(0, 0, 0);">Schema</span></p></td><td colspan="1" rowspan="1" colwidth="298"><p><span style="color: rgb(0, 0, 0);">PUBLIC then PRODUCTS</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="295"><p><span style="color: rgb(0, 0, 0);">Downloads</span></p></td><td colspan="1" rowspan="1" colwidth="298"><p><a target="_blank" rel="noopener noreferrer nofollow" href="http://sweatsuits.zip"><span style="color: rgb(0, 0, 0);">sweatsuits.zip</span></a><span style="color: rgb(0, 0, 0);">, </span><a target="_blank" rel="noopener noreferrer nofollow" href="http://metadata.zip"><span style="color: rgb(0, 0, 0);">metadata.zip</span></a></p></td></tr></tbody></table><h2><span style="color: rgb(0, 0, 0);"><strong>Bridge Concept: What is a Stage?</strong></span></h2><p><span style="color: rgb(0, 0, 0);">Earlier badges used Stages mainly with COPY INTO. In Badge 4, think of a Stage as a named gateway to files. The files may stay where they are while Snowflake reads them directly. A Stage object stores connection information, not the file contents.</span></p><p><br></p></div></div>
+</div>
+
+
+<div style="margin: 2em 0; page-break-inside: avoid;">
+  <div class="section-tag">📋 Overview &amp; Flow</div>
+  <div class="rich-content"><p> </p></div>
+  
+  <div class="flow-section">
+    <h4>Flow Diagram</h4>
+    <div class="flow-diagram">
+      <div class="flow-node start">Review Data Types</div><div class="flow-arrow">↓</div><div class="flow-node process">Create ZENAS_ATHLEISURE_DB</div><div class="flow-arrow">↓</div><div class="flow-node io">Drop PUBLIC</div><div class="flow-arrow">↓</div><div class="flow-node io">Create PRODUCTS</div><div class="flow-arrow">↓</div><div class="flow-node io">Create SWEATSUITS Stage</div><div class="flow-arrow">↓</div><div class="flow-node process"> Upload Images</div><div class="flow-arrow">↓</div><div class="flow-node process">Create PRODUCT_METADATA Stage</div><div class="flow-arrow">↓</div><div class="flow-node process">Upload Metadata</div><div class="flow-arrow">↓</div><div class="flow-node decision">Verify Stages</div><div class="flow-arrow">↓</div><div class="flow-node end">Run DORA Check</div>
+    </div>
+  </div>
+  
+</div>
+
+
+<div class="section-tag">📝 Lab Procedure</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">1</div>
+    <div class="step-title">Reviewing Data Types</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Open a new worksheet and set the context.</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">USE ROLE SYSADMIN;
+ USE DATABASE UTIL_DB;
+ USE SCHEMA PUBLIC;
+</div>
+    </div><div class="rich-content"><p>This code sets the Snowflake working environment for the lab. It activates the <code>SYSADMIN</code> role and selects the <code>UTIL_DB</code> database and <code>PUBLIC</code> schema.</p><p>Using the correct role, database, and schema ensures that the objects created in the next steps are placed in the intended location.</p><h3>What each command does</h3><ul><li><p><code>USE ROLE SYSADMIN</code> selects the <code>SYSADMIN</code> role.</p></li><li><p><code>USE DATABASE UTIL_DB</code> makes <code>UTIL_DB</code> the active database.</p></li><li><p><code>USE SCHEMA PUBLIC</code> selects the <code>PUBLIC</code> schema.</p></li></ul><p><strong>Purpose:</strong><br>To establish the correct Snowflake context before reviewing and creating different data types.</p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">2</div>
+    <div class="step-title">Create the demonstration table.</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">create or replace table util_db.public.my_data_types
+(
+  my_number number
+, my_text varchar(10)
+, my_bool boolean
+, my_float float
+, my_date date
+, my_timestamp timestamp_tz
+, my_variant variant
+, my_array array
+, my_object object
+, my_geography geography
+, my_geometry geometry
+, my_vector vector(int,16)
+);</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788604349294_Screenshot_2026-09-05_153113_SWeFvX9rc.png" alt="Step illustration" />
+      
+    </div><div class="rich-content"><p>This code creates a demonstration table named <code>MY_DATA_TYPES</code> in <code>UTIL_DB.PUBLIC</code>. The table contains columns representing several Snowflake data types so that learners can review how different kinds of information can be stored.</p><p>The table includes standard relational types such as numbers, text, Boolean values, dates, and timestamps, along with semi-structured types such as <code>VARIANT</code>, <code>ARRAY</code>, and <code>OBJECT</code>. It also includes geographic, geometric, and vector data types.</p><h3>Data types demonstrated</h3><ul><li><p><code>NUMBER</code> for numeric values</p></li><li><p><code>VARCHAR(10)</code> for text values</p></li><li><p><code>BOOLEAN</code> for true/false values</p></li><li><p><code>FLOAT</code> for decimal or floating-point values</p></li><li><p><code>DATE</code> for calendar dates</p></li><li><p><code>TIMESTAMP_TZ</code> for timestamps containing time-zone information</p></li><li><p><code>VARIANT</code> for semi-structured data</p></li><li><p><code>ARRAY</code> for collections of values</p></li><li><p><code>OBJECT</code> for key-value structured information</p></li><li><p><code>GEOGRAPHY</code> for geographic data</p></li><li><p><code>GEOMETRY</code> for geometric data</p></li><li><p><code>VECTOR(INT,16)</code> for a 16-dimensional integer vector</p></li></ul><p><strong>Purpose:</strong><br>To provide a single table that demonstrates the variety of data types Snowflake can handle.</p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">3</div>
+    <div class="step-title">Verify the table.</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p><span style="color: rgb(0, 0, 0);">Expected: All columns appear with their data types.</span></p><h2><span style="color: rgb(0, 0, 0);"><strong>Concept Review</strong></span></h2><table style="width: 593px;"><colgroup><col style="width: 198px;"><col style="width: 197px;"><col style="width: 198px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="198"><p><span style="color: rgb(0, 0, 0);">Category</span></p></td><td colspan="1" rowspan="1" colwidth="197"><p><span style="color: rgb(0, 0, 0);">Examples</span></p></td><td colspan="1" rowspan="1" colwidth="198"><p><span style="color: rgb(0, 0, 0);">Description</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="198"><p><span style="color: rgb(0, 0, 0);">Structured</span></p></td><td colspan="1" rowspan="1" colwidth="197"><p><span style="color: rgb(0, 0, 0);">CSV, Tables</span></p></td><td colspan="1" rowspan="1" colwidth="198"><p><span style="color: rgb(0, 0, 0);">Rows and columns.</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="198"><p><span style="color: rgb(0, 0, 0);">Semi-Structured</span></p></td><td colspan="1" rowspan="1" colwidth="197"><p><span style="color: rgb(0, 0, 0);">JSON, XML</span></p></td><td colspan="1" rowspan="1" colwidth="198"><p><span style="color: rgb(0, 0, 0);">Nested key/value data.</span></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="198"><p><span style="color: rgb(0, 0, 0);">Unstructured</span></p></td><td colspan="1" rowspan="1" colwidth="197"><p><span style="color: rgb(0, 0, 0);">Images, PDFs, Audio, Video</span></p></td><td colspan="1" rowspan="1" colwidth="198"><p><span style="color: rgb(0, 0, 0);">Binary or document files.</span></p></td></tr></tbody></table><p></p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">DESC TABLE MY_DATA_TYPES;
+</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788604461319_Verify_the_table.__9_Mh2e1y.png" alt="Step illustration" />
+      
+    </div><div class="rich-content"><p>This code uses the <code>DESC TABLE</code> command to display the structure of the <code>MY_DATA_TYPES</code> table. The result allows us to verify that all of the columns were created successfully and that each column has the intended Snowflake data type.</p><p>The lab also reviews three broad categories of data:</p><ul><li><p><strong>Structured:</strong> CSV files and tables organized into rows and columns.</p></li><li><p><strong>Semi-structured:</strong> JSON and XML containing nested key-value information.</p></li><li><p><strong>Unstructured:</strong> Images, PDFs, audio, and video files.</p></li></ul><p><strong>Purpose:</strong><br>To confirm the demonstration table structure and reinforce the distinction between structured, semi-structured, and unstructured data.</p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">4</div>
+    <div class="step-title">Zena&#039;s Athleisure Product Catalog!</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Create Zena&#039;s Database</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">USE ROLE SYSADMIN;
+ CREATE DATABASE ZENAS_ATHLEISURE_DB;
+ USE DATABASE ZENAS_ATHLEISURE_DB;
+//Drop the default PUBLIC schema and create a Products schema
+DROP SCHEMA PUBLIC;
+CREATE SCHEMA PRODUCTS;</div>
+    </div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788604853088_Zena_s_Athleisure_Product_Catalog__NqL8ca_ZB.png" alt="Step illustration" />
+      
+    </div><div class="rich-content"><p>This code creates the Snowflake environment that will be used for Zena’s Athleisure product catalog.</p><p>First, the <code>SYSADMIN</code> role is selected. A new database named <code>ZENAS_ATHLEISURE_DB</code> is then created and made the active database. The default <code>PUBLIC</code> schema is removed, and a dedicated <code>PRODUCTS</code> schema is created for storing the objects related to the project.</p><h3>What each command does</h3><ul><li><p><code>USE ROLE SYSADMIN</code> selects the role responsible for creating the database.</p></li><li><p><code>CREATE DATABASE ZENAS_ATHLEISURE_DB</code> creates the new project database.</p></li><li><p><code>USE DATABASE ZENAS_ATHLEISURE_DB</code> makes the new database active.</p></li><li><p><code>DROP SCHEMA PUBLIC</code> removes the automatically created <code>PUBLIC</code> schema.</p></li><li><p><code>CREATE SCHEMA PRODUCTS</code> creates a dedicated schema for product-related objects.</p></li></ul><p></p></div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">5</div>
+    <div class="step-title">Create SWEATSUITS Internal Stage</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><p><span style="color: rgb(0, 0, 0);">Navigation: Data → Databases → ZENAS_ATHLEISURE_DB → PRODUCTS → Stages → + Stage</span></p><p><span style="color: rgb(0, 0, 0);">Configuration:<br>1. Stage Type: Internal Stage<br>2. Name: SWEATSUITS<br>3. Enable Directory Table: Yes<br>4. Encryption: Server-side<br>5. Click Create</span></p><h2><span style="color: rgb(255, 255, 255);"><mark data-color="#000000" style="background-color: rgb(0, 0, 0); color: inherit;">Extract </mark></span><a target="_blank" rel="noopener noreferrer nofollow" href="https://drive.google.com/file/d/18gID-GlnJc2wFiMMa8FhqtjkNJsxvZ2-/view?usp=sharing"><span style="color: rgb(74, 134, 232);"><strong><mark data-color="#000000" style="background-color: rgb(0, 0, 0); color: inherit;">sweatsuits.zip</mark></strong></span><span style="color: rgb(255, 255, 255);"><strong><mark data-color="#000000" style="background-color: rgb(0, 0, 0); color: inherit;"> </mark></strong></span></a><span style="color: rgb(255, 255, 255);"><mark data-color="#000000" style="background-color: rgb(0, 0, 0); color: inherit;">on your computer. Do NOT upload the ZIP file. Upload all extracted PNG images.</mark></span></h2><p></p></div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788604922358_Create_SWEATSUITS_Internal_Stage_jaUTbEDFz.png" alt="Step illustration" />
+      
+    </div><div class="rich-content"><p>In this step, we create an internal stage named <code>SWEATSUITS</code> inside the <code>PRODUCTS</code> schema. The stage is configured with a directory table enabled and uses server-side encryption.</p><p>The <code>sweatsuits.zip</code> file must first be extracted on the local computer. The ZIP file itself should not be uploaded. Instead, all of the extracted PNG product images are uploaded into the <code>SWEATSUITS</code> stage.</p><p>The lab specifies:</p><ul><li><p>Stage Type: <code>Internal Stage</code></p></li><li><p>Name: <code>SWEATSUITS</code></p></li><li><p>Directory Table: Enabled</p></li><li><p>Encryption: Server-side</p></li></ul><p></p></div>
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">LIST @SWEATSUITS;</div>
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">6</div>
+    <div class="step-title">Create PRODUCT_METADATA Stage</div>
+  </div>
+  <div class="step-body">
+    <div class="rich-content"><h3></h3><ol><li><p>Create Another Internal Stage</p></li><li><p>Again, in the PRODUCTS schema of Zena's database, and owned by <strong>SYSADMIN</strong>.</p></li><li><p>This time create an internal stage and call it <strong>PRODUCT_METADATA.</strong></p></li><li><p><span style="color: rgb(192, 57, 43);"><strong>THIS TIME USE CLIENT-SIDE ENCRYPTION.</strong></span></p></li><li><p>Load the files from this zip into the new stage:&nbsp;<a target="_blank" rel="noopener noreferrer nofollow" href="https://drive.google.com/file/d/1O5XR3I6Yxgfknl_Fsu0QTjI6D6AaYpGn/view?usp=sharing"><span style="color: rgb(74, 134, 232);">metadata.zip</span></a></p></li><li><p><span style="color: rgb(0, 0, 0);">Extract</span><span style="color: rgb(74, 134, 232);"> </span><a target="_blank" rel="noopener noreferrer nofollow" href="https://drive.google.com/file/d/1O5XR3I6Yxgfknl_Fsu0QTjI6D6AaYpGn/view?usp=sharing"><span style="color: rgb(74, 134, 232);">metadata.zip</span></a><span style="color: rgb(0, 0, 0);"> and upload the text files to PRODUCT_METADATA.</span></p></li></ol><p></p><p>This step creates another internal stage inside the <code>PRODUCTS</code> schema, this time named <code>PRODUCT_METADATA</code>.</p><p>Unlike the <code>SWEATSUITS</code> stage, this stage must use <strong>client-side encryption</strong>. The <code>metadata.zip</code> file is extracted locally, and the resulting text files are uploaded into the <code>PRODUCT_METADATA</code> stage.</p><p>This gives the project two different internal stages:</p><p><code>SWEATSUITS</code> → PNG product images → Server-side encryption</p><p><code>PRODUCT_METADATA</code> → Text metadata files → Client-side encryption</p><p><br></p></div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788604978339_Create_PRODUCT_METADATA_Stage_Xgt0txF7s.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-number">7</div>
+    <div class="step-title">Verification</div>
+  </div>
+  <div class="step-body">
+    
+    <div class="code-label">⌨ Code</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+      <div class="code-block-body">SHOW STAGES;
+
+ SELECT STAGE_NAME, STAGE_SCHEMA, STAGE_TYPE
+ FROM ZENAS_ATHLEISURE_DB.INFORMATION_SCHEMA.STAGES
+ WHERE STAGE_SCHEMA=&#039;PRODUCTS&#039;;
+</div>
+    </div><div class="rich-content"><p><span style="color: rgb(0, 0, 0);"><mark data-color="#00ff00" style="background-color: rgb(0, 255, 0); color: inherit;">Expected: SWEATSUITS and PRODUCT_METADATA are displayed as Internal Named stages.</mark></span></p><p><br></p></div>
+    <div class="step-image">
+      <div class="image-label">🖼 Image</div>
+      <img src="https://ik.imagekit.io/atominc/labdocs/steps/1788605032622_VERIFICATION_QU05wTkDI.png" alt="Step illustration" />
+      
+    </div>
+  </div>
+</div>
+
+
+
+<div class="output-section">
+  <div class="section-tag">🖥 Expected Output</div>
+  <h2 style="font-size: 1.3em; font-weight: 700; color: #0284c7; margin-bottom: 1em;">Output</h2>
+  <div class="rich-content" style="background: #f8fafc; border-radius: 8px; padding: 1em 1.5em; border: 1px solid #e5e7eb;"><p><span style="color: rgb(0, 0, 0);"><strong>DORA DLKW01</strong></span></p><p></p><p>This code uses the Snowflake <code>GRADER</code> function to validate the stage configuration created in the lab.</p><p>The inner query searches <code>ZENAS_ATHLEISURE_DB.INFORMATION_SCHEMA.STAGES</code> and counts the expected stages in the <code>PRODUCTS</code> schema. The expected result is <code>2</code>, representing the <code>SWEATSUITS</code> and <code>PRODUCT_METADATA</code> stages.</p><p>The values are then passed to the DORA grader:</p><ul><li><p><strong>Step:</strong> <code>DLKW01</code></p></li><li><p><strong>Actual:</strong> Number of qualifying stages found</p></li><li><p><strong>Expected:</strong> <code>2</code></p></li><li><p><strong>Description:</strong> <code>Zena stages look good</code></p></li></ul><p>If the actual count matches the expected count, the DORA check confirms that the required stage setup has been completed successfully.</p></div>
+  
+  <div class="code-label">⌨ Output Code</div>
+  <div class="code-block">
+    <div class="code-block-header"><div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><div class="lang-label">sql</div></div>
+    <div class="code-block-body">select GRADER(step, (actual = expected), actual, expected, description) as graded_results from
+(
+ SELECT
+ &#039;DLKW01&#039; as step
+  ,( select count(*)  
+      from ZENAS_ATHLEISURE_DB.INFORMATION_SCHEMA.STAGES 
+      where stage_schema = &#039;PRODUCTS&#039;
+      and 
+      (stage_type = &#039;Internal Named&#039; 
+      and stage_name = (&#039;PRODUCT_METADATA&#039;))
+      or stage_name = (&#039;SWEATSUITS&#039;)
+   ) as actual
+, 2 as expected
+, &#039;Zena stages look good&#039; as description
+);</div>
+  </div>
+  
+  
+  <div class="step-image">
+    <div class="image-label">🖼 Output Image</div>
+    <img src="https://ik.imagekit.io/atominc/labdocs/modules/1788605000682_DLK02_AGBFUPOej.png" alt="Output illustration" />
+    
+  </div>
+  
+</div>
+
+
+</div>
+</body>
+</html>
